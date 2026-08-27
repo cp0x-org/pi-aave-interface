@@ -1,5 +1,5 @@
 import { Trans } from '@lingui/macro';
-import { Box, Switch, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Box, Divider, Switch, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useState } from 'react';
 import { AssetCategoryMultiSelect } from 'src/components/AssetCategoryMultiselect';
 import { ListWrapper } from 'src/components/lists/ListWrapper';
@@ -59,9 +59,9 @@ export const MarketAssetsListContainer = () => {
 
   const displayGhoBanner = shouldDisplayGhoBanner(currentMarket, searchTerm);
 
-  const filteredData = supplyReserves
-    // Filter out any non-active reserves
-    .filter((res) => !res.isPaused)
+  const [showLowLiquidityToggle, setShowLowLiquidityToggle] = useState(false);
+
+  const baseFilteredData = supplyReserves
     // Filter out any hidden assets
     .filter((res) => !isAssetHidden(currentMarketData.market, res.underlyingToken.address))
     // filter out any that don't meet search term criteria
@@ -86,6 +86,17 @@ export const MarketAssetsListContainer = () => {
             data?.ethCorrelatedSymbols
           )
         )
+    );
+
+  // If every remaining asset is below the $100k supply threshold, showing the
+  // low-liquidity filter would leave the list empty, so show all assets instead.
+  const hasHighLiquidityAssets = baseFilteredData.some((res) => Number(res.size.usd) >= 100_000);
+
+  const filteredData = baseFilteredData
+    // Filter out low-liquidity assets (<$100k supply) unless toggle is enabled
+    // (or unless all assets would otherwise be filtered out)
+    .filter(
+      (res) => showLowLiquidityToggle || !hasHighLiquidityAssets || Number(res.size.usd) >= 100_000
     )
     // Add initial sorting by total supplied in USD descending
     .sort((a, b) => {
@@ -178,43 +189,32 @@ export const MarketAssetsListContainer = () => {
       {/* Unfrozen assets list */}
       <MarketAssetsList reserves={unfrozenReserves} loading={loading} />
 
-      {/* Frozen or paused assets list */}
-      {frozenOrPausedReserves.length > 0 && (
+      {showFrozenMarketsToggle && frozenOrPausedReserves.length > 0 && (
         <Box sx={{ mt: 10, px: { xs: 4, xsm: 6 } }}>
-          <Typography variant="h4" mb={4}>
-            <Trans>Show Frozen or paused assets</Trans>
-
-            <Switch
-              checked={showFrozenMarketsToggle}
-              onChange={handleChange}
-              inputProps={{ 'aria-label': 'controlled' }}
-            />
-          </Typography>
-          {showFrozenMarketsToggle && (
-            <Warning severity="info">
-              <Trans>
-                These assets are temporarily frozen or paused by Aave community decisions, meaning
-                that further supply / borrow, or rate swap of these assets are unavailable.
-                Withdrawals and debt repayments are allowed. Follow the{' '}
-                <Link
-                  onClick={() => {
-                    trackEvent(GENERAL.EXTERNAL_LINK, {
-                      link: 'Frozen Market Markets Page',
-                      frozenMarket: currentNetworkConfig.name,
-                    });
-                  }}
-                  href="https://governance.aave.com"
-                  underline="always"
-                >
-                  Aave governance forum
-                </Link>{' '}
-                for further updates.
-              </Trans>
-            </Warning>
-          )}
+          <Warning severity="info">
+            <Trans>
+              These assets are temporarily frozen or paused by Aave community decisions, meaning
+              that further supply / borrow, or rate swap of these assets are unavailable.
+              Withdrawals and debt repayments are allowed. Follow the{' '}
+              <Link
+                onClick={() => {
+                  trackEvent(GENERAL.EXTERNAL_LINK, {
+                    link: 'Frozen Market Markets Page',
+                    frozenMarket: currentNetworkConfig.name,
+                  });
+                }}
+                href="https://governance.aave.com"
+                underline="always"
+              >
+                Aave governance forum
+              </Link>{' '}
+              for further updates.
+            </Trans>
+          </Warning>
         </Box>
       )}
-      {showFrozenMarketsToggle && (
+
+      {showFrozenMarketsToggle && frozenOrPausedReserves.length > 0 && (
         <MarketAssetsList reserves={frozenOrPausedReserves} loading={loading} />
       )}
 
@@ -230,6 +230,48 @@ export const MarketAssetsListContainer = () => {
           }
         />
       )}
+
+      <Box
+        sx={{
+          mt: 6,
+          px: { xs: 4, xsm: 6 },
+          py: 3,
+          display: 'flex',
+          flexDirection: { xs: 'column', sm: 'row' },
+          alignItems: { xs: 'flex-start', sm: 'center' },
+          gap: { xs: 1, sm: 3 },
+        }}
+      >
+        {frozenOrPausedReserves.length > 0 && (
+          <>
+            <Box sx={{ display: 'flex', alignItems: 'center' }}>
+              <Typography variant="subheader1">
+                <Trans>Show frozen/paused assets</Trans>
+              </Typography>
+              <Switch
+                checked={showFrozenMarketsToggle}
+                onChange={handleChange}
+                inputProps={{ 'aria-label': 'show frozen or paused assets' }}
+              />
+            </Box>
+            <Divider
+              orientation={sm ? 'horizontal' : 'vertical'}
+              flexItem
+              sx={{ width: { xs: '100%', sm: 'auto' } }}
+            />
+          </>
+        )}
+        <Box sx={{ display: 'flex', alignItems: 'center' }}>
+          <Typography variant="subheader1">
+            <Trans>{'Show assets <$100k supply'}</Trans>
+          </Typography>
+          <Switch
+            checked={showLowLiquidityToggle || !hasHighLiquidityAssets}
+            onChange={() => setShowLowLiquidityToggle((prev) => !prev)}
+            inputProps={{ 'aria-label': 'show assets under 100k supply' }}
+          />
+        </Box>
+      </Box>
     </ListWrapper>
   );
 };

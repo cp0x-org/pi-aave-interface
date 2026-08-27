@@ -1,6 +1,6 @@
 import { ChainId } from '@aave/contract-helpers';
 import { NextApiRequest, NextApiResponse } from 'next';
-import { mantle, megaeth, xLayer } from 'viem/chains';
+import { mantle, megaeth, monad, xLayer } from 'viem/chains';
 
 // Documentation: ./server-side-rpc-proxy.md
 const NETWORK_CONFIG: Record<number, { network: string; apiKey: string }> = {
@@ -31,6 +31,7 @@ const NETWORK_CONFIG: Record<number, { network: string; apiKey: string }> = {
   [megaeth.id]: { network: 'megaeth-mainnet', apiKey: process.env.MEGAETH_RPC_API_KEY || '' },
   [mantle.id]: { network: 'mantle-mainnet', apiKey: process.env.MANTLE_RPC_API_KEY || '' },
   [xLayer.id]: { network: 'xlayer-mainnet', apiKey: process.env.XLAYER_RPC_API_KEY || '' },
+  [monad.id]: { network: 'monad-mainnet', apiKey: process.env.MONAD_RPC_API_KEY || '' },
 
   // Testnets
   [ChainId.sepolia]: { network: 'eth-sepolia', apiKey: process.env.MAINNET_RPC_API_KEY || '' },
@@ -90,6 +91,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   try {
     const { chainId, method, params } = req.body;
+
+    if (typeof method !== 'string' || method.startsWith('alchemy_')) {
+      return res.status(400).json({ error: 'Method not allowed' });
+    }
+
     const chainIdNumber = typeof chainId === 'string' ? parseInt(chainId) : chainId;
     const rpcUrl = getRpcUrl(chainIdNumber);
 

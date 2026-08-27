@@ -6,6 +6,7 @@ import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { Link } from 'src/components/primitives/Link';
 import { useRootStore } from 'src/store/root';
 import { GENERAL } from 'src/utils/events';
+import { assetIsBorrowableOnMarket } from 'src/utils/getMaxAmountAvailableToBorrow';
 import { useShallow } from 'zustand/shallow';
 
 import { TopInfoPanelItem } from '../../components/TopInfoPanel/TopInfoPanelItem';
@@ -56,7 +57,11 @@ export const ReserveTopDetails = ({ underlyingAsset }: ReserveTopDetailsProps) =
 
       <TopInfoPanelItem title={<Trans>Available liquidity</Trans>} loading={loading} hideIcon>
         <FormattedNumber
-          value={Math.max(Number(poolReserve?.availableLiquidityUSD), 0)}
+          value={
+            poolReserve && assetIsBorrowableOnMarket(poolReserve)
+              ? Math.max(Number(poolReserve?.availableLiquidityUSD), 0)
+              : 0
+          }
           symbol="USD"
           variant={valueTypographyVariant}
           symbolsVariant={symbolsTypographyVariant}

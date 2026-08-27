@@ -1,9 +1,10 @@
 import { ProtocolAction } from '@aave/contract-helpers';
-import { ReserveIncentiveResponse } from '@aave/math-utils/dist/esm/formatters/incentive/calculate-reserve-incentives';
+import type { ReserveIncentiveResponse } from '@aave/math-utils/dist/esm/formatters/incentive/calculate-reserve-incentives';
 import { useQuery } from '@tanstack/react-query';
 import { useRootStore } from 'src/store/root';
+import { EXTRA_WHITELIST_TOKENS } from 'src/ui-config/merklConfig';
 import { convertAprToApy } from 'src/utils/utils';
-import { Address, checksumAddress } from 'viem';
+import { type Address, checksumAddress } from 'viem';
 
 enum OpportunityAction {
   LEND = 'LEND',
@@ -95,6 +96,7 @@ export type ExtendedReserveIncentiveResponse = ReserveIncentiveResponse &
   ReserveIncentiveAdditionalData & {
     breakdown: MerklIncentivesBreakdown;
     description?: string;
+    isSelf?: boolean;
     rewardsTokensMappedApys?: {
       token: {
         id: string;
@@ -138,14 +140,45 @@ export type MerklIncentivesBreakdown = {
     pointsPerThousandUsd: number;
   };
 };
-type WhitelistApiResponse = {
-  whitelistedRewardTokens: string[];
-  additionalIncentiveInfo: Record<string, ReserveIncentiveAdditionalData>;
-};
 
 const MERKL_ENDPOINT =
   'https://api.merkl.xyz/v4/opportunities?mainProtocolId=aave&items=100&status=LIVE'; // Merkl API
-const WHITELIST_ENDPOINT = 'https://apps.aavechan.com/api/aave/merkl/whitelist-token-list'; // Endpoint to fetch whitelisted tokens
+const AAVE_NET_APR_DISTRIBUTION_TYPE = 'AAVE_NET_APR';
+const convertApyToApr = (apy: number) => 12 * ((1 + apy) ** (1 / 12) - 1);
+
+const getCampaignIncentiveApr = ({
+  targetAprPercent,
+  distributionType,
+  protocolAction,
+  baseProtocolApy,
+}: {
+  targetAprPercent: number;
+  distributionType?: string;
+  protocolAction?: ProtocolAction;
+  baseProtocolApy: number;
+}) => {
+  const campaignApr = targetAprPercent / 100;
+
+  if (distributionType !== AAVE_NET_APR_DISTRIBUTION_TYPE) {
+    return campaignApr;
+  }
+
+  // For net APR campaigns, derive incentive delta in APY so:
+  // supply => base APY + reward APY = target APY
+  // borrow => base APY - reward APY = target APY
+  // Then convert delta APY back to APR to keep the existing global APR pipeline unchanged.
+  const targetApy = convertAprToApy(campaignApr);
+  const targetMinusBase = targetApy - baseProtocolApy;
+
+  if (protocolAction === ProtocolAction.borrow) {
+    return convertApyToApr(Math.max(-targetMinusBase, 0));
+  }
+
+  return convertApyToApr(Math.max(targetMinusBase, 0));
+};
+const isSelfOpportunity = (opp: MerklOpportunity) =>
+  opp.identifier?.toUpperCase().endsWith('SELF_VERIFICATION');
+
 const checkOpportunityAction = (
   opportunityAction: OpportunityAction,
   protocolAction: ProtocolAction
@@ -158,19 +191,6 @@ const checkOpportunityAction = (
     default:
       return false;
   }
-};
-const useWhitelistedTokens = () => {
-  return useQuery({
-    queryFn: async (): Promise<WhitelistApiResponse> => {
-      const response = await fetch(WHITELIST_ENDPOINT);
-      if (!response.ok) {
-        throw new Error('Failed to fetch whitelisted tokens');
-      }
-      return await response.json();
-    },
-    queryKey: ['whitelistedTokens'],
-    staleTime: 1000 * 60 * 5, // 5 minutes
-  });
 };
 
 export const useMerklIncentives = ({
@@ -187,7 +207,6 @@ export const useMerklIncentives = ({
   protocolIncentives?: ReserveIncentiveResponse[];
 }) => {
   const currentChainId = useRootStore((state) => state.currentChainId);
-  const { data: whitelistData } = useWhitelistedTokens();
 
   return useQuery({
     queryFn: async () => {
@@ -217,12 +236,14 @@ export const useMerklIncentives = ({
         (opp) => opp.status === OpportunityStatus.LIVE && opp.apr > 0
       );
 
-      if (!whitelistData?.whitelistedRewardTokens) {
+      if (!EXTRA_WHITELIST_TOKENS?.whitelistedRewardTokens) {
         return null;
       }
 
       const whitelistedTokensSet = new Set(
-        whitelistData.whitelistedRewardTokens.map((token) => token.toLowerCase())
+        [
+          ...EXTRA_WHITELIST_TOKENS.whitelistedRewardTokens.map((token) => token.toLowerCase()),
+        ].filter(Boolean)
       );
 
       const whitelistedOpportunities = validOpportunities.filter((opp) =>
@@ -237,7 +258,19 @@ export const useMerklIncentives = ({
       }
 
       const totalMerklAPR = whitelistedOpportunities.reduce((sum, opp) => {
-        return sum + opp.apr / 100;
+        const oppApr = opp.aprRecord.breakdowns.reduce((breakdownSum, breakdown) => {
+          return (
+            breakdownSum +
+            getCampaignIncentiveApr({
+              targetAprPercent: breakdown.value,
+              distributionType: breakdown.distributionType,
+              protocolAction,
+              baseProtocolApy: protocolAPY,
+            })
+          );
+        }, 0);
+
+        return sum + oppApr;
       }, 0);
 
       const merklIncentivesAPY = convertAprToApy(totalMerklAPR);
@@ -255,7 +288,14 @@ export const useMerklIncentives = ({
           if (matchingReward) {
             return {
               ...matchingReward,
-              apy: convertAprToApy(aprBreakdown.value / 100),
+              apy: convertAprToApy(
+                getCampaignIncentiveApr({
+                  targetAprPercent: aprBreakdown.value,
+                  distributionType: aprBreakdown.distributionType,
+                  protocolAction,
+                  baseProtocolApy: protocolAPY,
+                })
+              ),
             };
           }
           return null;
@@ -263,6 +303,7 @@ export const useMerklIncentives = ({
         .filter((item): item is NonNullable<typeof item> => item !== null);
 
       const primaryOpportunity = whitelistedOpportunities[0];
+      const isSelf = whitelistedOpportunities.some(isSelfOpportunity);
       const rewardToken = primaryOpportunity.rewardsRecord.breakdowns[0].token;
       const description = primaryOpportunity.description;
       const protocolIncentivesAPR = protocolIncentives.reduce((sum, inc) => {
@@ -277,7 +318,8 @@ export const useMerklIncentives = ({
         : protocolAPY + protocolIncentivesAPY + merklIncentivesAPY;
 
       const incentiveKey = `${currentChainId}-${checksumAddress(rewardedAsset as Address)}`;
-      const incentiveAdditionalData = whitelistData?.additionalIncentiveInfo?.[incentiveKey];
+      const incentiveAdditionalData =
+        EXTRA_WHITELIST_TOKENS?.additionalIncentiveInfo?.[incentiveKey];
 
       return {
         incentiveAPR: merklIncentivesAPY.toString(),
@@ -285,6 +327,7 @@ export const useMerklIncentives = ({
         rewardTokenSymbol: rewardToken.symbol,
         description: description,
         ...incentiveAdditionalData,
+        isSelf,
         rewardsTokensMappedApys,
         breakdown: {
           protocolAPY,
