@@ -183,6 +183,11 @@ const IncentivesSymbolMap: {
     symbol: 'aUSDe',
     aToken: true,
   },
+  aPlaUSDT0: {
+    tokenIconSymbol: 'usdt0',
+    symbol: 'aUSDT0',
+    aToken: true,
+  },
   tydroInkPoints: {
     tokenIconSymbol: 'TydroInkPoints',
     symbol: 'TydroInkPoints',
@@ -203,9 +208,19 @@ const IncentivesSymbolMap: {
     symbol: 'aUSDT',
     aToken: true,
   },
+  aUSDT: {
+    tokenIconSymbol: 'usdt',
+    symbol: 'aUSDT',
+    aToken: true,
+  },
   aManUSDe: {
     tokenIconSymbol: 'USDe',
     symbol: 'aUSDe',
+    aToken: true,
+  },
+  aManUSDT0: {
+    tokenIconSymbol: 'usdt0',
+    symbol: 'aUSDT0',
     aToken: true,
   },
   aManWMNT: {
@@ -231,6 +246,31 @@ const IncentivesSymbolMap: {
   aManGHO: {
     tokenIconSymbol: 'GHO',
     symbol: 'aGHO',
+    aToken: true,
+  },
+  aMegUSDe: {
+    tokenIconSymbol: 'USDe',
+    symbol: 'aUSDe',
+    aToken: true,
+  },
+  aBascbETH: {
+    tokenIconSymbol: 'cbETH',
+    symbol: 'acbETH',
+    aToken: true,
+  },
+  MEGA: {
+    tokenIconSymbol: 'MEGA',
+    symbol: 'MEGA',
+    aToken: false,
+  },
+  WMON: {
+    tokenIconSymbol: 'mon',
+    symbol: 'WMON',
+    aToken: false,
+  },
+  aMonUSDe: {
+    tokenIconSymbol: 'USDe',
+    symbol: 'aUSDe',
     aToken: true,
   },
 };
