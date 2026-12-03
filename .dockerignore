@@ -2,3 +2,8 @@ node_modules
 .next
 .git
 *.log
+
+# Local env files hold real keys: never bake them into an image
+.env
+.env.local
+.env.*.local
