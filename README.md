@@ -1,6 +1,6 @@
 # Permissionless Aave Interface by cp0x
 
-An open-source, permissionless interface for the Aave protocol, designed to be fully permissionless and enable direct, unrestricted interaction with smart contracts.
+An open-source, permissionless alternative frontend for the Aave protocol hosted live at [aave.cp0x.com](https://aave.cp0x.com/). It connects directly to Aave smart contracts for supplying, borrowing, repaying and managing positions with no geo-restrictions, no IP screening and no analytics tracking.
 
 ## Application Links
 - Website: [pi.cp0x.com](https://pi.cp0x.com/)
