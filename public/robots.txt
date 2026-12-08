@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aave.cp0x.com/sitemap.xml

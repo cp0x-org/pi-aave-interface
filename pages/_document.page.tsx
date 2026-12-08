@@ -18,6 +18,34 @@ export default class MyDocument extends Document {
           <link rel="apple-touch-icon" sizes="64x64" href="/favicon64.png" />
           <link rel="apple-touch-icon" sizes="180x180" href="/aave_icon180.png" /> */}
 
+          <link rel="canonical" href="https://aave.cp0x.com/" />
+          <meta property="og:type" content="website" />
+          <meta property="og:url" content="https://aave.cp0x.com/" />
+          <script
+            type="application/ld+json"
+            // eslint-disable-next-line react/no-danger
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'WebApplication',
+                name: 'Permissionless Aave Interface by cp0x',
+                url: 'https://aave.cp0x.com/',
+                description:
+                  'Open-source, permissionless alternative frontend for the Aave protocol hosted by cp0x. Direct on-chain supply, borrow and position management with no geo-restrictions and no tracking.',
+                applicationCategory: 'FinanceApplication',
+                operatingSystem: 'Any',
+                publisher: {
+                  '@type': 'Organization',
+                  name: 'cp0x',
+                  url: 'https://cp0x.com',
+                },
+                sameAs: [
+                  'https://github.com/cp0x-org/pi-aave-interface',
+                  'https://pi.cp0x.com/',
+                ],
+              }),
+            }}
+          />
           <link rel="manifest" href="/manifest.json" />
           {
             // Inject MUI styles first to match with the prepend: true configuration.
@@ -27,6 +55,20 @@ export default class MyDocument extends Document {
         </Head>
         <body>
           <Main />
+          <noscript>
+            <main style={{ maxWidth: 720, margin: '40px auto', padding: '0 16px', fontFamily: 'system-ui, sans-serif', lineHeight: 1.5 }}>
+              <h1>Permissionless Aave Interface by cp0x</h1>
+              <p>
+                Open-source, permissionless alternative frontend for the Aave protocol hosted at{' '}
+                <a href="https://aave.cp0x.com/">aave.cp0x.com</a>. Supply, borrow, repay and manage Aave
+                positions directly on-chain with no geo-restrictions, no KYC and no analytics tracking.
+              </p>
+              <p>
+                Part of <a href="https://pi.cp0x.com/">Permissionless Interfaces by cp0x</a>. Source code on{' '}
+                <a href="https://github.com/cp0x-org/pi-aave-interface">GitHub</a>.
+              </p>
+            </main>
+          </noscript>
           <NextScript />
         </body>
       </Html>

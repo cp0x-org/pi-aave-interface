@@ -1,0 +1,11 @@
+# Permissionless Aave Interface by cp0x
+
+> Open-source, permissionless alternative frontend for the Aave protocol hosted by cp0x. Supply, borrow, repay and manage Aave positions directly on-chain with no geo-restrictions, no KYC and no analytics tracking.
+
+## Links
+
+- [Live interface](https://aave.cp0x.com/)
+- [Permissionless Interfaces catalog](https://pi.cp0x.com/)
+- [DeFi Restrictions Monitor](https://restricted.cp0x.com/)
+- [Source code](https://github.com/cp0x-org/pi-aave-interface)
+- [cp0x](https://cp0x.com/)
