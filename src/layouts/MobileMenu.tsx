@@ -1,5 +1,6 @@
+import { colors } from '@cp0x/pi-ui/tokens';
 import { MenuIcon } from '@heroicons/react/outline';
-import { Trans } from '@lingui/macro';
+import { t, Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import {
   Box,
@@ -14,10 +15,11 @@ import {
 } from '@mui/material';
 import React, { ReactNode, useEffect, useState } from 'react';
 import { useModalContext } from 'src/hooks/useModal';
+import { useWeb3Context } from 'src/libs/hooks/useWeb3Context';
 import { PROD_ENV } from 'src/utils/marketsAndNetworksConfig';
 
 import { Link } from '../components/primitives/Link';
-import { moreNavigation } from '../ui-config/menu-items';
+import { moreItemHref, moreNavigation } from '../ui-config/menu-items';
 import { DarkModeSwitcher } from './components/DarkModeSwitcher';
 import { DrawerWrapper } from './components/DrawerWrapper';
 import { LanguageListItem, LanguagesList } from './components/LanguageSwitcher';
@@ -48,6 +50,7 @@ const MenuItemsWrapper = ({ children, title }: { children: ReactNode; title: Rea
 
 export const MobileMenu = ({ open, setOpen, headerHeight }: MobileMenuProps) => {
   const { i18n } = useLingui();
+  const { currentAccount: walletAddress, readOnlyMode } = useWeb3Context();
   const [isLanguagesListOpen, setIsLanguagesListOpen] = useState(false);
   const { openReadMode } = useModalContext();
 
@@ -65,11 +68,12 @@ export const MobileMenu = ({ open, setOpen, headerHeight }: MobileMenuProps) => 
       ) : (
         <Button
           id="settings-button-mobile"
+          aria-label={t`Menu`}
           variant="surface"
           sx={{ p: '7px 8px', minWidth: 'unset', ml: 2 }}
           onClick={() => setOpen(true)}
         >
-          <SvgIcon sx={{ color: '#F1F1F3' }} fontSize="small">
+          <SvgIcon sx={{ color: colors.ink }} fontSize="small">
             <MenuIcon />
           </SvgIcon>
         </Button>
@@ -91,14 +95,17 @@ export const MobileMenu = ({ open, setOpen, headerHeight }: MobileMenuProps) => 
             </MenuItemsWrapper>
             <MenuItemsWrapper title={<Trans>Links</Trans>}>
               <List>
-                <ListItem sx={{ cursor: 'pointer', color: '#F1F1F3' }} onClick={handleOpenReadMode}>
+                <ListItem
+                  sx={{ cursor: 'pointer', color: colors.ink }}
+                  onClick={handleOpenReadMode}
+                >
                   <ListItemText>
                     <Trans>Watch wallet</Trans>
                   </ListItemText>
                 </ListItem>
 
                 <ListItem
-                  sx={{ color: '#F1F1F3' }}
+                  sx={{ color: colors.ink }}
                   component={Link}
                   href={'/v3-migration'}
                   onClick={() => setOpen(false)}
@@ -108,9 +115,14 @@ export const MobileMenu = ({ open, setOpen, headerHeight }: MobileMenuProps) => 
                   </ListItemText>
                 </ListItem>
                 {moreNavigation.map((item, index) => (
-                  <ListItem component={Link} href={item.link} sx={{ color: '#F1F1F3' }} key={index}>
+                  <ListItem
+                    component={Link}
+                    href={moreItemHref(item, walletAddress, readOnlyMode)}
+                    sx={{ color: colors.ink }}
+                    key={index}
+                  >
                     <ListItemIcon sx={{ minWidth: 'unset', mr: 3 }}>
-                      <SvgIcon sx={{ fontSize: '20px', color: '#F1F1F3' }}>{item.icon}</SvgIcon>
+                      <SvgIcon sx={{ fontSize: '20px', color: colors.ink }}>{item.icon}</SvgIcon>
                     </ListItemIcon>
 
                     <ListItemText>{i18n._(item.title)}</ListItemText>

@@ -1,17 +1,19 @@
+import { colors, radius } from '@cp0x/pi-ui/tokens';
 import { styled, ToggleButtonGroup, ToggleButtonGroupProps } from '@mui/material';
 
 const CustomToggleGroup = styled(ToggleButtonGroup)<ToggleButtonGroupProps>({
-  backgroundColor: '#383D51',
-  border: '1px solid rgba(235, 235, 237, 0.12)',
+  backgroundColor: colors.surface2,
   padding: '4px',
+  borderRadius: `${radius.control + 4}px`,
 }) as typeof ToggleButtonGroup;
 
-const CustomTxModalToggleGroup = styled(ToggleButtonGroup)<ToggleButtonGroupProps>(({ theme }) => ({
-  backgroundColor: theme.palette.background.header,
+const CustomTxModalToggleGroup = styled(ToggleButtonGroup)<ToggleButtonGroupProps>({
+  backgroundColor: colors.surface2,
   padding: '2px',
   height: '36px',
   width: '100%',
-})) as typeof ToggleButtonGroup;
+  borderRadius: `${radius.control}px`,
+}) as typeof ToggleButtonGroup;
 
 export function StyledTxModalToggleGroup(props: ToggleButtonGroupProps) {
   return <CustomTxModalToggleGroup {...props} />;

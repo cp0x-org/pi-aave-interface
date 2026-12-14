@@ -136,7 +136,7 @@ const ProposalListSkeleton = () => {
           }}
         >
           <Skeleton variant="rectangular" height={22} width={220} />
-          <Skeleton variant="rectangular" height={24} width={350} />
+          <Skeleton variant="rectangular" height={24} width={350} sx={{ maxWidth: '100%' }} />
         </Stack>
       </Stack>
       <Stack

@@ -44,7 +44,7 @@ export const navigation: Navigation[] = [
 
 interface MoreMenuItem extends Navigation {
   icon: ReactNode;
-  makeLink?: (walletAddress: string) => string;
+  makeLink?: (walletAddress?: string) => string;
 }
 
 const moreMenuItems: MoreMenuItem[] = [
@@ -65,9 +65,14 @@ if (fiatEnabled === 'true') {
   moreMenuItems.push({
     link: 'https://global.transak.com',
     makeLink: (walletAddress) =>
-      `${process.env.NEXT_PUBLIC_TRANSAK_APP_URL}/?apiKey=${process.env.NEXT_PUBLIC_TRANSAK_API_KEY}&walletAddress=${walletAddress}&disableWalletAddressForm=true`,
+      `${process.env.NEXT_PUBLIC_TRANSAK_APP_URL}/?apiKey=${process.env.NEXT_PUBLIC_TRANSAK_API_KEY}` +
+      (walletAddress ? `&walletAddress=${walletAddress}&disableWalletAddressForm=true` : ''),
     title: t`Buy Crypto With Fiat`,
     icon: <CreditCardIcon />,
   });
 }
 export const moreNavigation: MoreMenuItem[] = [...moreMenuItems];
+
+// prettier-ignore
+export const moreItemHref = (item: MoreMenuItem, walletAddress: string, readOnlyMode: boolean) =>
+  item.makeLink ? item.makeLink(walletAddress && !readOnlyMode ? walletAddress : undefined) : item.link;

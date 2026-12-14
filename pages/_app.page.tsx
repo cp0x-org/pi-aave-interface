@@ -1,4 +1,4 @@
-import '/public/fonts/inter/inter.css';
+import '@cp0x/pi-ui/fonts.css';
 import '/src/styles/variables.css';
 // Preflight must come before funkit's own styles so funkit rules win source-order ties.
 import '/src/ui-config/funkit/funkitPreflight.css';
@@ -25,6 +25,7 @@ import { Web3ContextProvider } from 'src/libs/web3-data-provider/Web3Provider';
 import { useRootStore } from 'src/store/root';
 import { SharedDependenciesProvider } from 'src/ui-config/SharedDependenciesProvider';
 import { wagmiConfig } from 'src/ui-config/wagmiConfig';
+import { piConnectKitTheme } from 'src/utils/connectKitTheme';
 import { WagmiProvider } from 'wagmi';
 
 import createEmotionCache from '../src/createEmotionCache';
@@ -142,7 +143,8 @@ export default function MyApp(props: MyAppProps) {
           <LanguageProvider>
             <WagmiProvider config={wagmiConfig}>
               <QueryClientProvider client={queryClient}>
-                <ConnectKitProvider onDisconnect={cleanLocalStorage}>
+                {/* prettier-ignore */}
+                <ConnectKitProvider onDisconnect={cleanLocalStorage} mode="dark" customTheme={piConnectKitTheme}>
                   <Web3ContextProvider>
                     <AppGlobalStyles>
                       <ModalContextProvider>

@@ -1,3 +1,4 @@
+import { colors } from '@cp0x/pi-ui/tokens';
 import { ChevronDownIcon, SearchIcon, XIcon } from '@heroicons/react/outline';
 import { ExternalLinkIcon, StarIcon } from '@heroicons/react/solid';
 import { t, Trans } from '@lingui/macro';
@@ -840,7 +841,7 @@ export const MarketSwitcher = () => {
               {currentMarketData.v3 ? (
                 <Box
                   sx={{
-                    color: '#fff',
+                    color: colors.onAccent,
                     px: 2,
                     borderRadius: '12px',
                     background: (theme) => theme.palette.gradients.aaveGradient,

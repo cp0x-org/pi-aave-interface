@@ -1,12 +1,12 @@
 import { useMediaQuery } from '@mui/material';
 import CssBaseline from '@mui/material/CssBaseline';
-import { createTheme, ThemeProvider } from '@mui/material/styles';
-import { deepmerge } from '@mui/utils';
+import { ThemeProvider } from '@mui/material/styles';
 import React, { ReactNode, useEffect, useMemo, useState } from 'react';
 
-import { getDesignTokens, getThemedComponents } from '../utils/theme';
+import { createAppTheme } from '../utils/theme';
 
 export const ColorModeContext = React.createContext({
+  mode: 'light' as Mode,
   // eslint-disable-next-line @typescript-eslint/no-empty-function
   toggleColorMode: () => {},
 });
@@ -23,6 +23,7 @@ export function AppGlobalStyles({ children }: { children: ReactNode }) {
   const [mode, setMode] = useState<Mode>(prefersDarkMode ? 'dark' : 'light');
   const colorMode = useMemo(
     () => ({
+      mode,
       toggleColorMode: () => {
         setMode((prevMode) => {
           const newMode = prevMode === 'light' ? 'dark' : 'light';
@@ -31,7 +32,7 @@ export function AppGlobalStyles({ children }: { children: ReactNode }) {
         });
       },
     }),
-    []
+    [mode]
   );
 
   useEffect(() => {
@@ -43,10 +44,7 @@ export function AppGlobalStyles({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const theme = useMemo(() => {
-    const themeCreate = createTheme(getDesignTokens(mode));
-    return deepmerge(themeCreate, getThemedComponents(themeCreate));
-  }, [mode]);
+  const theme = useMemo(() => createAppTheme(mode), [mode]);
 
   return (
     <ColorModeContext.Provider value={colorMode}>

@@ -26,13 +26,14 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "incremental": true,
-    "useUnknownInCatchVariables": false,
+    "useUnknownInCatchVariables": false
   },
   "exclude": [
     "dist",
     ".next",
     "out",
     "node_modules",
+    "vendor",
     "next.config.js",
     "postcss.config.js",
     "**/*.spec.ts",
@@ -40,7 +41,7 @@
     "**/*.test.ts",
     "**/*.test.tsx",
     "coverage",
-    "src/components/transactions/Swap/backup/**/*.*",
+    "src/components/transactions/Swap/backup/**/*.*"
   ],
   "include": ["custom.d.ts", "next-env.d.ts", "**/*.ts", "**/*.tsx"]
 }

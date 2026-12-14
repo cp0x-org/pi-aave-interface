@@ -1,3 +1,4 @@
+import { colors } from '@cp0x/pi-ui/tokens';
 import { Trans } from '@lingui/macro';
 import { Box, FormControlLabel, ListItem, ListItemText, MenuItem, Switch } from '@mui/material';
 import { useRootStore } from 'src/store/root';
@@ -21,7 +22,7 @@ export const ShieldSwitcher = ({ component = ListItem }: ShieldSwitcherProps) =>
         trackEvent(SETTINGS.SHIELD_TOGGLE, { enabled: newValue });
       }}
       sx={{
-        color: { xs: '#F1F1F3', md: 'text.primary' },
+        color: { xs: colors.ink, md: 'text.primary' },
         py: { xs: 1.5, md: 2 },
       }}
     >

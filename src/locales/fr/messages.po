@@ -3014,7 +3014,7 @@ msgstr "Entrez un montant"
 
 #: src/modules/governance/RepresentativesInfoPanel.tsx
 msgid "Connect"
-msgstr ""
+msgstr "Connecter"
 
 #: src/components/transactions/Warnings/AAVEWarning.tsx
 msgid "tokens is not the same as staking them. If you wish to stake your"

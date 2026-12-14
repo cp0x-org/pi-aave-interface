@@ -1,3 +1,4 @@
+import { colors } from '@cp0x/pi-ui/tokens';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { Button, List, ListItem, Typography, useMediaQuery, useTheme } from '@mui/material';
@@ -18,7 +19,7 @@ interface NavItemsProps {
 export const NavItems = ({ setOpen }: NavItemsProps) => {
   const { i18n } = useLingui();
   const { breakpoints } = useTheme();
-  const md = useMediaQuery(breakpoints.down('md'));
+  const md = useMediaQuery(breakpoints.down('lg'));
   const [trackEvent, currentMarketData] = useRootStore(
     useShallow((store) => [store.trackEvent, store.currentMarketData])
   );
@@ -34,8 +35,8 @@ export const NavItems = ({ setOpen }: NavItemsProps) => {
     <List
       sx={{
         display: 'flex',
-        alignItems: { xs: 'flex-start', md: 'center' },
-        flexDirection: { xs: 'column', md: 'row' },
+        alignItems: { xs: 'flex-start', lg: 'center' },
+        flexDirection: { xs: 'column', lg: 'row' },
       }}
       disablePadding
     >
@@ -44,8 +45,8 @@ export const NavItems = ({ setOpen }: NavItemsProps) => {
         .map((item, index) => (
           <ListItem
             sx={{
-              width: { xs: '100%', md: 'unset' },
-              mr: { xs: 0, md: 2 },
+              width: { xs: '100%', lg: 'unset' },
+              mr: { xs: 0, lg: 2 },
             }}
             data-cy={item.dataCy}
             disablePadding
@@ -56,7 +57,7 @@ export const NavItems = ({ setOpen }: NavItemsProps) => {
                 component={Link}
                 href={item.link}
                 variant="h2"
-                color="#F1F1F3"
+                color={colors.ink}
                 sx={{ width: '100%', p: 4 }}
                 onClick={() => handleClick(item.title, true)}
               >
@@ -67,27 +68,14 @@ export const NavItems = ({ setOpen }: NavItemsProps) => {
                 component={Link}
                 onClick={() => handleClick(item.title, false)}
                 href={item.link}
-                sx={(theme) => ({
-                  color: '#F1F1F3',
+                sx={{
+                  color: colors.muted,
                   p: '6px 8px',
-                  position: 'relative',
-                  '.active&:after, &:hover&:after': {
-                    transform: 'scaleX(1)',
-                    transformOrigin: 'bottom left',
-                  },
-                  '&:after': {
-                    content: "''",
-                    position: 'absolute',
-                    width: '100%',
-                    transform: 'scaleX(0)',
-                    height: '2px',
-                    bottom: '-6px',
-                    left: '0',
-                    background: theme.palette.gradients.aaveGradient,
-                    transformOrigin: 'bottom right',
-                    transition: 'transform 0.25s ease-out',
-                  },
-                })}
+                  fontSize: '15px',
+                  fontWeight: 500,
+                  '&:hover': { color: colors.ink2, bgcolor: 'transparent' },
+                  '&.active': { color: colors.ink },
+                }}
               >
                 {i18n._(item.title)}
               </Button>
@@ -97,8 +85,8 @@ export const NavItems = ({ setOpen }: NavItemsProps) => {
 
       <ListItem
         sx={{
-          width: { xs: '100%', md: 'unset' },
-          mr: { xs: 0, md: 2 },
+          width: { xs: '100%', lg: 'unset' },
+          mr: { xs: 0, lg: 2 },
         }}
         disablePadding
       >
@@ -107,7 +95,7 @@ export const NavItems = ({ setOpen }: NavItemsProps) => {
             component={Link}
             href={ROUTES.sGHO}
             variant="h2"
-            color="#F1F1F3"
+            color={colors.ink}
             sx={{ width: '100%', p: 4 }}
             onClick={() => handleClick('sGHO', true)}
           >
@@ -118,27 +106,14 @@ export const NavItems = ({ setOpen }: NavItemsProps) => {
             component={Link}
             onClick={() => handleClick('sGHO', false)}
             href={ROUTES.sGHO}
-            sx={(theme) => ({
-              color: '#F1F1F3',
+            sx={{
+              color: colors.muted,
               p: '6px 8px',
-              position: 'relative',
-              '.active&:after, &:hover&:after': {
-                transform: 'scaleX(1)',
-                transformOrigin: 'bottom left',
-              },
-              '&:after': {
-                content: "''",
-                position: 'absolute',
-                width: '100%',
-                transform: 'scaleX(0)',
-                height: '2px',
-                bottom: '-6px',
-                left: '0',
-                background: theme.palette.gradients.aaveGradient,
-                transformOrigin: 'bottom right',
-                transition: 'transform 0.25s ease-out',
-              },
-            })}
+              fontSize: '15px',
+              fontWeight: 500,
+              '&:hover': { color: colors.ink2, bgcolor: 'transparent' },
+              '&.active': { color: colors.ink },
+            }}
           >
             <Trans>Savings</Trans>
           </Button>
@@ -147,8 +122,8 @@ export const NavItems = ({ setOpen }: NavItemsProps) => {
 
       <ListItem
         sx={{
-          width: { xs: '100%', md: 'unset' },
-          mr: { xs: 0, md: 2 },
+          width: { xs: '100%', lg: 'unset' },
+          mr: { xs: 0, lg: 2 },
         }}
         disablePadding
       >
@@ -158,7 +133,7 @@ export const NavItems = ({ setOpen }: NavItemsProps) => {
               component={Link}
               href={ROUTES.staking}
               variant="h2"
-              color="#F1F1F3"
+              color={colors.ink}
               sx={{ width: '100%', p: 4 }}
               onClick={() => handleClick('Staking', true)}
             >
@@ -173,8 +148,8 @@ export const NavItems = ({ setOpen }: NavItemsProps) => {
       {md && (
         <ListItem
           sx={{
-            width: { xs: '100%', md: 'unset' },
-            mr: { xs: 0, md: 2 },
+            width: { xs: '100%', lg: 'unset' },
+            mr: { xs: 0, lg: 2 },
           }}
           disablePadding
         >
@@ -182,7 +157,7 @@ export const NavItems = ({ setOpen }: NavItemsProps) => {
             component={Link}
             href={ROUTES.safetyModule}
             variant="h2"
-            color="#F1F1F3"
+            color={colors.ink}
             sx={{ width: '100%', p: 4 }}
             onClick={() => handleClick('Safety Module', true)}
           >
@@ -191,7 +166,7 @@ export const NavItems = ({ setOpen }: NavItemsProps) => {
         </ListItem>
       )}
 
-      <ListItem sx={{ display: { xs: 'none', md: 'flex' }, width: 'unset' }} disablePadding>
+      <ListItem sx={{ display: { xs: 'none', lg: 'flex' }, width: 'unset' }} disablePadding>
         <MoreMenu />
       </ListItem>
     </List>
