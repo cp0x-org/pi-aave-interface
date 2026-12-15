@@ -1,6 +1,7 @@
 import { Identify, identify, setUserId } from '@amplitude/analytics-browser';
+import { radius } from '@cp0x/pi-ui/tokens';
 import { Trans } from '@lingui/macro';
-import { Button } from '@mui/material';
+import { Box, Button } from '@mui/material';
 import { ConnectKitButton } from 'connectkit';
 import { useEffect, useRef, useState } from 'react';
 import { useRootStore } from 'src/store/root';
@@ -101,6 +102,8 @@ export const ConnectWalletButton: React.FC<ConnectWalletProps> = ({ funnel, onCl
           return (
             <Button
               variant={isConnected ? 'surface' : 'gradient'}
+              /* prettier-ignore */
+              sx={{ borderRadius: `${radius.pill}px`, whiteSpace: { xs: 'nowrap', xsm: 'normal' }, minWidth: 'min-content' }}
               onClick={() => {
                 // Track initial button click
                 trackEvent(AUTH.CONNECT_WALLET, {
@@ -117,10 +120,30 @@ export const ConnectWalletButton: React.FC<ConnectWalletProps> = ({ funnel, onCl
                 <UserDisplay
                   avatarProps={{ size: AvatarSize.SM }}
                   oneLiner={true}
-                  titleProps={{ variant: 'buttonM' }}
+                  titleProps={{
+                    variant: 'buttonM',
+                    sx: {
+                      '@media (max-width:639.95px)': {
+                        position: 'absolute',
+                        width: '1px',
+                        height: '1px',
+                        overflow: 'hidden',
+                        clip: 'rect(0 0 0 0)',
+                        clipPath: 'inset(50%)',
+                        whiteSpace: 'nowrap',
+                      },
+                    },
+                  }}
                 />
               ) : (
-                <Trans>Connect wallet</Trans>
+                <>
+                  <Box component="span" sx={{ display: { xs: 'none', xsm: 'inline' } }}>
+                    <Trans>Connect wallet</Trans>
+                  </Box>
+                  <Box component="span" sx={{ display: { xs: 'inline', xsm: 'none' } }}>
+                    <Trans>Connect</Trans>
+                  </Box>
+                </>
               )}
             </Button>
           );

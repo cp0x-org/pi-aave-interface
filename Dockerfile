@@ -17,6 +17,8 @@ ENV HUSKY=0 NEXT_TELEMETRY_DISABLED=1
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
 COPY patches ./patches
+# The pi-ui design package is vendored as a local path: it must be in place before pnpm install.
+COPY vendor/pi-ui ./vendor/pi-ui
 RUN pnpm install --frozen-lockfile
 
 COPY . .
@@ -49,6 +51,7 @@ ENV HUSKY=0
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
 COPY patches ./patches
+COPY vendor/pi-ui ./vendor/pi-ui
 # dev dependencies too: `next start` loads next.config.js, which requires @next/bundle-analyzer
 RUN pnpm install --frozen-lockfile --prod=false
 

@@ -1,3 +1,4 @@
+import { colors } from '@cp0x/pi-ui/tokens';
 import { DotsHorizontalIcon } from '@heroicons/react/solid';
 import { Trans } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
@@ -10,11 +11,11 @@ import { useRootStore } from 'src/store/root';
 import { NAV_BAR } from 'src/utils/events';
 
 import { Link } from '../components/primitives/Link';
-import { moreNavigation } from '../ui-config/menu-items';
+import { moreItemHref, moreNavigation } from '../ui-config/menu-items';
 
 export function MoreMenu() {
   const { i18n } = useLingui();
-  const { currentAccount: walletAddress } = useWeb3Context();
+  const { currentAccount: walletAddress, readOnlyMode } = useWeb3Context();
   const trackEvent = useRootStore((store) => store.trackEvent);
 
   const [anchorEl, setAnchorEl] = React.useState<Element | null>(null);
@@ -37,12 +38,13 @@ export function MoreMenu() {
         aria-haspopup="true"
         onClick={handleClick}
         sx={{
-          color: '#F1F1F3',
+          color: colors.muted,
           minWidth: 'unset',
           p: '6px 8px',
-          '&:hover': {
-            bgcolor: 'rgba(250, 251, 252, 0.08)',
-          },
+          fontSize: '15px',
+          fontWeight: 500,
+          '&:hover': { color: colors.ink2, bgcolor: 'transparent' },
+          '&[aria-expanded="true"]': { color: colors.ink },
         }}
       >
         <Trans>More</Trans>
@@ -69,7 +71,7 @@ export function MoreMenu() {
         {moreNavigation.map((item, index) => (
           <MenuItem
             component={Link}
-            href={item.makeLink ? item.makeLink(walletAddress) : item.link}
+            href={moreItemHref(item, walletAddress, readOnlyMode)}
             key={index}
             onClick={() => trackEvent(NAV_BAR.MORE_NAV, { nav_link: item.title })}
           >

@@ -1,13 +1,6 @@
+import { colors } from '@cp0x/pi-ui/tokens';
 import { Trans } from '@lingui/macro';
-import {
-  Box,
-  FormControlLabel,
-  ListItem,
-  ListItemText,
-  MenuItem,
-  Switch,
-  useTheme,
-} from '@mui/material';
+import { Box, FormControlLabel, ListItem, ListItemText, MenuItem, Switch } from '@mui/material';
 import React from 'react';
 import { useRootStore } from 'src/store/root';
 import { SETTINGS } from 'src/utils/events';
@@ -19,8 +12,8 @@ interface DarkModeSwitcherProps {
 }
 
 export const DarkModeSwitcher = ({ component = ListItem }: DarkModeSwitcherProps) => {
-  const theme = useTheme();
   const colorMode = React.useContext(ColorModeContext);
+  const { mode } = colorMode;
   const trackEvent = useRootStore((store) => store.trackEvent);
 
   return (
@@ -28,7 +21,7 @@ export const DarkModeSwitcher = ({ component = ListItem }: DarkModeSwitcherProps
       component={component}
       onClick={colorMode.toggleColorMode}
       sx={{
-        color: { xs: '#F1F1F3', md: 'text.primary' },
+        color: { xs: colors.ink, md: 'text.primary' },
         py: { xs: 1.5, md: 2 },
       }}
     >
@@ -40,13 +33,13 @@ export const DarkModeSwitcher = ({ component = ListItem }: DarkModeSwitcherProps
         value="darkmode"
         control={
           <Switch
-            onClick={() => trackEvent(SETTINGS.DARK_MODE, { mode: theme.palette.mode })}
+            onClick={() => trackEvent(SETTINGS.DARK_MODE, { mode })}
             disableRipple
-            checked={theme.palette.mode === 'dark'}
+            checked={mode === 'dark'}
             sx={{ '.MuiSwitch-track': { bgcolor: { xs: '#FFFFFF1F', md: 'primary.light' } } }}
           />
         }
-        label={theme.palette.mode === 'dark' ? 'On' : 'Off'}
+        label={mode === 'dark' ? 'On' : 'Off'}
         labelPlacement="start"
       />
     </Box>

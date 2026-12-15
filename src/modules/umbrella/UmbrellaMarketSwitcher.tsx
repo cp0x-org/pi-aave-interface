@@ -307,9 +307,7 @@ export const MarketSwitcher = () => {
                 sx={
                   selectedMarketVersion === SelectedMarketVersion.V3
                     ? {
-                        backgroundImage: (theme) => theme.palette.gradients.aaveGradient,
-                        backgroundClip: 'text',
-                        color: 'transparent',
+                        color: (theme) => theme.palette.text.highlight,
                       }
                     : {
                         color: theme.palette.mode === 'dark' ? '#0F121D' : '#FFFFFF',
@@ -336,9 +334,7 @@ export const MarketSwitcher = () => {
                 sx={
                   selectedMarketVersion === SelectedMarketVersion.V2
                     ? {
-                        backgroundImage: (theme) => theme.palette.gradients.aaveGradient,
-                        backgroundClip: 'text',
-                        color: 'transparent',
+                        color: (theme) => theme.palette.text.highlight,
                       }
                     : {
                         color: theme.palette.mode === 'dark' ? '#0F121D' : '#FFFFFF',

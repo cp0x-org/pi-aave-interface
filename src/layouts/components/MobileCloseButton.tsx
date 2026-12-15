@@ -1,3 +1,4 @@
+import { colors } from '@cp0x/pi-ui/tokens';
 import { XIcon } from '@heroicons/react/outline';
 import { IconButton, SvgIcon } from '@mui/material';
 import React from 'react';
@@ -9,7 +10,7 @@ interface MobileCloseButtonProps {
 export const MobileCloseButton = ({ setOpen }: MobileCloseButtonProps) => {
   return (
     <IconButton onClick={() => setOpen(false)} sx={{ p: 0, mr: { xs: -2, xsm: 1 } }}>
-      <SvgIcon sx={{ color: '#F1F1F3', fontSize: '32px' }}>
+      <SvgIcon sx={{ color: colors.ink, fontSize: '32px' }}>
         <XIcon />
       </SvgIcon>
     </IconButton>

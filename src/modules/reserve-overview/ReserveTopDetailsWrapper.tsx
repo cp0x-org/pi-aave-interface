@@ -1,3 +1,4 @@
+import { colors } from '@cp0x/pi-ui/tokens';
 import { Trans } from '@lingui/macro';
 import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackOutlined';
 import {
@@ -138,7 +139,7 @@ export const ReserveTopDetailsWrapper = ({ underlyingAsset }: ReserveTopDetailsP
               {market.v3 && (
                 <Box
                   sx={{
-                    color: '#fff',
+                    color: colors.onAccent,
                     px: 2,
                     mx: 2,
                     borderRadius: '12px',

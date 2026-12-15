@@ -29,7 +29,7 @@ export const SGHOHeader: React.FC = () => {
 
   const valueTypographyVariant = downToSM ? 'main16' : 'main21';
   const symbolsTypographyVariant = downToSM ? 'secondary16' : 'secondary21';
-  const symbolsColor = theme.palette.text.muted;
+  const symbolsColor = 'text.muted';
   const iconSize = valueTypographyVariant === 'main21' ? 20 : 16;
 
   const apr = vault?.targetRate ? +vault.targetRate.value : 0;

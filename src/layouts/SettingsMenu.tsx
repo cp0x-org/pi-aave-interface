@@ -1,3 +1,4 @@
+import { colors } from '@cp0x/pi-ui/tokens';
 import { CogIcon } from '@heroicons/react/solid';
 import { Trans } from '@lingui/macro';
 import { Button, ListItemText, Menu, MenuItem, SvgIcon, Typography } from '@mui/material';
@@ -73,7 +74,7 @@ export function SettingsMenu() {
         onClick={handleSettingsClick}
         sx={{ p: '7px 8px', minWidth: 'unset', ml: 2 }}
       >
-        <SvgIcon sx={{ color: '#F1F1F3' }} fontSize="small">
+        <SvgIcon sx={{ color: colors.ink }} fontSize="small">
           <CogIcon />
         </SvgIcon>
       </Button>

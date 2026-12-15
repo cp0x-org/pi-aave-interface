@@ -16,6 +16,7 @@ cypress/videos
 
 # production
 /build
+/public/licenses/pi-ui/
 
 # misc
 .DS_Store

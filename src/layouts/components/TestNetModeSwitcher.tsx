@@ -1,3 +1,4 @@
+import { colors } from '@cp0x/pi-ui/tokens';
 import { Trans } from '@lingui/macro';
 import { Box, FormControlLabel, ListItem, ListItemText, MenuItem, Switch } from '@mui/material';
 import React, { useState } from 'react';
@@ -28,7 +29,7 @@ export const TestNetModeSwitcher = ({ component = ListItem }: TestNetModeSwitche
       onClick={toggleTestnetsEnabled}
       sx={{
         cursor: 'pointer',
-        color: { xs: '#F1F1F3', md: 'text.primary' },
+        color: { xs: colors.ink, md: 'text.primary' },
         py: { xs: 1.5, md: 2 },
       }}
     >

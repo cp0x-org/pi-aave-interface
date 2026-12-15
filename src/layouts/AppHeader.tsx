@@ -1,9 +1,10 @@
+import { colors } from '@cp0x/pi-ui/tokens';
 import {
   InformationCircleIcon,
   SparklesIcon,
   SwitchHorizontalIcon,
 } from '@heroicons/react/outline';
-import { Trans } from '@lingui/macro';
+import { t, Trans } from '@lingui/macro';
 import {
   Badge,
   Button,
@@ -35,6 +36,7 @@ import { useShallow } from 'zustand/shallow';
 import { Link } from '../components/primitives/Link';
 import { uiConfig } from '../uiConfig';
 import { NavItems } from './components/NavItems';
+import { DarkBand } from './DarkBand';
 import { MobileMenu } from './MobileMenu';
 import { SettingsMenu } from './SettingsMenu';
 
@@ -77,7 +79,7 @@ const StyledBadge = styled(Badge)(({ theme }) => ({
 
 function HideOnScroll({ children }: Props) {
   const { breakpoints } = useTheme();
-  const md = useMediaQuery(breakpoints.down('md'));
+  const md = useMediaQuery(breakpoints.down('lg'));
   const trigger = useScrollTrigger({ threshold: md ? 160 : 80 });
 
   return (
@@ -91,9 +93,9 @@ const SWITCH_VISITED_KEY = 'switchVisited';
 
 export function AppHeader() {
   const { breakpoints } = useTheme();
-  const md = useMediaQuery(breakpoints.down('md'));
+  const md = useMediaQuery(breakpoints.down('lg'));
   const sm = useMediaQuery(breakpoints.down('sm'));
-  const smd = useMediaQuery('(max-width:1120px)');
+  const smd = useMediaQuery('(max-width:1439.95px)');
 
   const [, setVisitedSwitch] = useState(() => {
     if (typeof window === 'undefined') return true;
@@ -117,8 +119,9 @@ export function AppHeader() {
   const { hasActiveOrders } = useSwapOrdersTracking();
 
   useEffect(() => {
-    if (mobileDrawerOpen && !md) {
-      setMobileDrawerOpen(false);
+    if (!md) {
+      setMobileMenuOpen(false);
+      if (mobileDrawerOpen) setMobileDrawerOpen(false);
     }
     if (walletWidgetOpen) {
       setWalletWidgetOpen(false);
@@ -126,7 +129,7 @@ export function AppHeader() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [md]);
 
-  const headerHeight = 48;
+  const headerHeight = 64;
 
   const toggleMobileMenu = (state: boolean) => {
     if (md) setMobileDrawerOpen(state);
@@ -194,205 +197,213 @@ export function AppHeader() {
   );
 
   return (
-    <HideOnScroll>
-      <Box
-        component="header"
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
-        sx={(theme) => ({
-          height: headerHeight,
-          position: 'sticky',
-          top: 0,
-          transition: theme.transitions.create('top'),
-          zIndex: theme.zIndex.appBar,
-          bgcolor: theme.palette.background.header,
-          padding: {
-            xs: mobileMenuOpen || walletWidgetOpen ? '8px 20px' : '8px 8px 8px 20px',
-            xsm: '8px 20px',
-          },
-          display: 'flex',
-          alignItems: 'center',
-          flexDirection: 'space-between',
-          boxShadow: 'inset 0px -1px 0px rgba(242, 243, 247, 0.16)',
-        })}
-      >
+    <DarkBand>
+      <HideOnScroll>
         <Box
-          component={Link}
-          href="/"
-          aria-label="Go to homepage"
-          sx={{
-            lineHeight: 0,
-            mr: 3,
-            transition: '0.3s ease all',
-            '&:hover': { opacity: 0.7 },
-          }}
-          onClick={() => setMobileMenuOpen(false)}
+          component="header"
+          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+          // @ts-ignore
+          sx={(theme) => ({
+            height: headerHeight,
+            position: 'sticky',
+            top: 0,
+            transition: theme.transitions.create('top'),
+            zIndex: theme.zIndex.appBar,
+            bgcolor: theme.palette.background.header,
+            padding: {
+              xs: mobileMenuOpen || walletWidgetOpen ? '0 20px' : '0 8px 0 20px',
+              xsm: '0 20px',
+              md: '0 32px',
+            },
+            display: 'flex',
+            alignItems: 'center',
+            flexDirection: 'space-between',
+          })}
         >
-          <img src={uiConfig.appLogo} alt="AAVE" width={72} height={20} /> <br />
-          <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-            <img src={uiConfig.cp0xLogo} alt="AAVE" width={36} height={10} />
-          </Box>
-        </Box>
-        <Box sx={{ mr: sm ? 1 : 3 }}>
-          {ENABLE_TESTNET && (
-            <ContentWithTooltip tooltipContent={testnetTooltip} offset={[0, -4]} withoutHover>
-              <Button
-                variant="surface"
-                size="small"
-                color="primary"
-                sx={{
-                  backgroundColor: '#B6509E',
-                  '&:hover, &.Mui-focusVisible': { backgroundColor: 'rgba(182, 80, 158, 0.7)' },
-                }}
-              >
-                TESTNET
-                <SvgIcon sx={{ marginLeft: '2px', fontSize: '16px' }}>
-                  <InformationCircleIcon />
-                </SvgIcon>
-              </Button>
-            </ContentWithTooltip>
-          )}
-        </Box>
-        <Box sx={{ mr: sm ? 1 : 3 }}>
-          {FORK_ENABLED && currentMarketData?.isFork && (
-            <ContentWithTooltip tooltipContent={forkTooltip} offset={[0, -4]} withoutHover>
-              <Button
-                variant="surface"
-                size="small"
-                color="primary"
-                sx={{
-                  backgroundColor: '#B6509E',
-                  '&:hover, &.Mui-focusVisible': { backgroundColor: 'rgba(182, 80, 158, 0.7)' },
-                }}
-              >
-                FORK
-                <SvgIcon sx={{ marginLeft: '2px', fontSize: '16px' }}>
-                  <InformationCircleIcon />
-                </SvgIcon>
-              </Button>
-            </ContentWithTooltip>
-          )}
-        </Box>
-
-        <Box sx={{ display: { xs: 'none', md: 'block' } }}>
-          <NavItems />
-        </Box>
-
-        <Box sx={{ flexGrow: 1 }} />
-
-        <NoSsr>
-          <Button
+          <Box
             component={Link}
-            href={AAVE_PRO_URL}
-            variant="surface"
+            href="/"
+            aria-label="Go to homepage"
             sx={{
-              p: '7px 8px',
-              minWidth: 'unset',
+              display: 'flex',
               alignItems: 'center',
-              mr: 2,
-              whiteSpace: 'nowrap',
+              gap: '8px',
+              mr: 3,
+              transition: '0.3s ease all',
+              '&:hover': { opacity: 0.7 },
             }}
+            onClick={() => setMobileMenuOpen(false)}
           >
-            <Typography component="span" typography="subheader1">
-              {smd ? 'V4' : 'Aave V4'}
-            </Typography>
-          </Button>
-        </NoSsr>
-
-        <NoSsr>
-          <StyledBadge
-            invisible={true}
-            // variant="dot"
-            badgeContent=""
-            color="secondary"
-            sx={{ mr: 2 }}
-          >
-            <Button
-              onClick={handleBridgeClick}
-              variant="surface"
-              sx={{ p: '7px 8px', minWidth: 'unset', gap: 2, alignItems: 'center' }}
-            >
-              {!smd && (
-                <Typography component="span" typography="subheader1">
-                  Bridge GHO
-                </Typography>
-              )}
-              <SvgIcon fontSize="small">
-                <SparklesIcon />
-              </SvgIcon>
-            </Button>
-          </StyledBadge>
-        </NoSsr>
-
-        <NoSsr>
-          <StyledBadge
-            invisible={true}
-            variant="dot"
-            badgeContent=""
-            color="secondary"
-            sx={{ mr: 2 }}
-          >
-            <Button
-              onClick={handleSwitchClick}
-              variant="surface"
-              sx={{ p: '7px 8px', minWidth: 'unset', gap: 2, alignItems: 'center' }}
-              aria-label="Switch tool"
-              disabled={!showSwitchButton}
-            >
-              {!smd && (
-                <Typography component="span" typography="subheader1">
-                  Swap
-                </Typography>
-              )}
-              <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                {hasActiveOrders ? (
-                  <CircularProgress
-                    size={20}
-                    sx={{
-                      color: (theme) => theme.palette.grey[200],
-                    }}
-                  />
-                ) : (
-                  <SvgIcon fontSize="small">
-                    <SwitchHorizontalIcon />
-                  </SvgIcon>
-                )}
-              </Box>
-            </Button>
-          </StyledBadge>
-        </NoSsr>
-
-        {readOnlyMode ? (
-          <Button
-            variant="surface"
-            onClick={() => {
-              openReadMode();
-            }}
-          >
-            <UserDisplay
-              avatarProps={{ size: AvatarSize.SM }}
-              oneLiner={true}
-              titleProps={{ variant: 'buttonM' }}
-            />
-          </Button>
-        ) : (
-          <ConnectWalletButton />
-        )}
-
-        <Box sx={{ display: { xs: 'none', md: 'block' } }}>
-          <SettingsMenu />
-        </Box>
-
-        {!walletWidgetOpen && (
-          <Box sx={{ display: { xs: 'flex', md: 'none' } }}>
-            <MobileMenu
-              open={mobileMenuOpen}
-              setOpen={toggleMobileMenu}
-              headerHeight={headerHeight}
-            />
+            <img src={uiConfig.cp0xLogo} alt="cp0x" width={53} height={22} />
+            {/* prettier-ignore */}
+            <Box
+              component="span"
+              sx={{ display: { xs: 'none', xsm: 'inline' }, color: colors.muted, fontSize: '13px' }}>
+              Aave
+            </Box>
           </Box>
-        )}
-      </Box>
-    </HideOnScroll>
+          <Box sx={{ mr: sm ? 1 : 3 }}>
+            {ENABLE_TESTNET && (
+              <ContentWithTooltip tooltipContent={testnetTooltip} offset={[0, -4]} withoutHover>
+                <Button
+                  variant="surface"
+                  size="small"
+                  color="primary"
+                  sx={{
+                    backgroundColor: '#B6509E',
+                    '&:hover, &.Mui-focusVisible': { backgroundColor: 'rgba(182, 80, 158, 0.7)' },
+                  }}
+                >
+                  TESTNET
+                  <SvgIcon sx={{ marginLeft: '2px', fontSize: '16px' }}>
+                    <InformationCircleIcon />
+                  </SvgIcon>
+                </Button>
+              </ContentWithTooltip>
+            )}
+          </Box>
+          <Box sx={{ mr: sm ? 1 : 3 }}>
+            {FORK_ENABLED && currentMarketData?.isFork && (
+              <ContentWithTooltip tooltipContent={forkTooltip} offset={[0, -4]} withoutHover>
+                <Button
+                  variant="surface"
+                  size="small"
+                  color="primary"
+                  sx={{
+                    backgroundColor: '#B6509E',
+                    '&:hover, &.Mui-focusVisible': { backgroundColor: 'rgba(182, 80, 158, 0.7)' },
+                  }}
+                >
+                  FORK
+                  <SvgIcon sx={{ marginLeft: '2px', fontSize: '16px' }}>
+                    <InformationCircleIcon />
+                  </SvgIcon>
+                </Button>
+              </ContentWithTooltip>
+            )}
+          </Box>
+
+          <Box sx={{ display: { xs: 'none', lg: 'block' } }}>
+            <NavItems />
+          </Box>
+
+          <Box sx={{ flexGrow: 1 }} />
+
+          <NoSsr>
+            <Button
+              component={Link}
+              href={AAVE_PRO_URL}
+              variant="surface"
+              sx={{
+                p: '7px 8px',
+                minWidth: 'unset',
+                alignItems: 'center',
+                mr: 2,
+                whiteSpace: 'nowrap',
+              }}
+            >
+              <Typography component="span" typography="subheader1">
+                {smd ? 'V4' : 'Aave V4'}
+              </Typography>
+            </Button>
+          </NoSsr>
+
+          <NoSsr>
+            <StyledBadge
+              invisible={true}
+              // variant="dot"
+              badgeContent=""
+              color="secondary"
+              sx={{ mr: 2 }}
+            >
+              <Button
+                onClick={handleBridgeClick}
+                aria-label={t`Bridge GHO`}
+                variant="surface"
+                sx={{ p: '7px 8px', minWidth: 'unset', gap: 2, alignItems: 'center' }}
+              >
+                {!smd && (
+                  <Typography component="span" typography="subheader1">
+                    Bridge GHO
+                  </Typography>
+                )}
+                <SvgIcon fontSize="small">
+                  <SparklesIcon />
+                </SvgIcon>
+              </Button>
+            </StyledBadge>
+          </NoSsr>
+
+          <NoSsr>
+            <StyledBadge
+              invisible={true}
+              variant="dot"
+              badgeContent=""
+              color="secondary"
+              sx={{ mr: 2 }}
+            >
+              <Button
+                onClick={handleSwitchClick}
+                variant="surface"
+                sx={{ p: '7px 8px', minWidth: 'unset', gap: 2, alignItems: 'center' }}
+                aria-label="Switch tool"
+                disabled={!showSwitchButton}
+              >
+                {!smd && (
+                  <Typography component="span" typography="subheader1">
+                    Swap
+                  </Typography>
+                )}
+                <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                  {hasActiveOrders ? (
+                    <CircularProgress
+                      size={20}
+                      sx={{
+                        color: (theme) => theme.palette.grey[200],
+                      }}
+                    />
+                  ) : (
+                    <SvgIcon fontSize="small">
+                      <SwitchHorizontalIcon />
+                    </SvgIcon>
+                  )}
+                </Box>
+              </Button>
+            </StyledBadge>
+          </NoSsr>
+
+          {readOnlyMode ? (
+            <Button
+              variant="surface"
+              onClick={() => {
+                openReadMode();
+              }}
+            >
+              <UserDisplay
+                avatarProps={{ size: AvatarSize.SM }}
+                oneLiner={true}
+                titleProps={{ variant: 'buttonM' }}
+              />
+            </Button>
+          ) : (
+            <ConnectWalletButton />
+          )}
+
+          <Box sx={{ display: { xs: 'none', md: 'block' } }}>
+            <SettingsMenu />
+          </Box>
+
+          {!walletWidgetOpen && (
+            <Box sx={{ display: { xs: 'flex', lg: 'none' } }}>
+              <MobileMenu
+                open={mobileMenuOpen}
+                setOpen={toggleMobileMenu}
+                headerHeight={headerHeight}
+              />
+            </Box>
+          )}
+        </Box>
+      </HideOnScroll>
+    </DarkBand>
   );
 }
