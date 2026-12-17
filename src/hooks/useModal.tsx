@@ -20,7 +20,6 @@ export enum ModalType {
   StakeRewardClaim,
   ClaimRewards,
   Emode,
-  Faucet,
   GovDelegation,
   GovVote,
   V3Migration,
@@ -135,7 +134,6 @@ export interface ModalContextType<T extends ModalArgsType> {
   ) => void;
   openClaimRewards: () => void;
   openEmode: () => void;
-  openFaucet: (underlyingAsset: string) => void;
   openCollateralSwap: (underlyingAsset: string) => void;
   openDebtSwitch: (underlyingAsset: string) => void;
   openGovDelegation: () => void;
@@ -363,11 +361,6 @@ export const ModalContextProvider: React.FC<PropsWithChildren> = ({ children }) 
         openEmode: () => {
           trackEvent(GENERAL.OPEN_MODAL, { modal: 'eMode' });
           setType(ModalType.Emode);
-        },
-        openFaucet: (underlyingAsset) => {
-          trackEvent(GENERAL.OPEN_MODAL, { modal: 'Faucet' });
-          setType(ModalType.Faucet);
-          setArgs({ underlyingAsset });
         },
         openCollateralSwap: (underlyingAsset) => {
           trackEvent(GENERAL.OPEN_MODAL, { modal: 'Collateral Swap' });

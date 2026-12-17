@@ -5,7 +5,6 @@ import { Typography } from '@mui/material';
 import React, { useRef, useState } from 'react';
 import { useGeneralStakeUiData } from 'src/hooks/stake/useGeneralStakeUiData';
 import { useUserStakeUiData } from 'src/hooks/stake/useUserStakeUiData';
-import { useMeritIncentives } from 'src/hooks/useMeritIncentives';
 import { useModalContext } from 'src/hooks/useModal';
 import { useWeb3Context } from 'src/libs/hooks/useWeb3Context';
 import { useRootStore } from 'src/store/root';
@@ -18,7 +17,7 @@ import { AssetInput } from '../AssetInput';
 import { TxErrorView } from '../FlowCommons/Error';
 import { GasEstimationError } from '../FlowCommons/GasEstimationError';
 import { TxSuccessView } from '../FlowCommons/Success';
-import { DetailsNumberLine, TxModalDetails } from '../FlowCommons/TxModalDetails';
+import { TxModalDetails } from '../FlowCommons/TxModalDetails';
 import { SavingsGhoDepositActions } from './SavingsGhoDepositActions';
 
 export enum ErrorType {
@@ -35,10 +34,6 @@ export const SavingsGhoModalDepositContent = () => {
       store.currentChainId,
     ])
   );
-  const { data: meritIncentives } = useMeritIncentives({
-    symbol: 'GHO',
-    market: currentMarketData.market,
-  });
   const [_amount, setAmount] = useState('');
   const amountRef = useRef<string>();
 
@@ -117,13 +112,7 @@ export const SavingsGhoModalDepositContent = () => {
           {handleBlocked()}
         </Typography>
       )}
-      <TxModalDetails gasLimit={gasLimit} chainId={ChainId.mainnet}>
-        <DetailsNumberLine
-          description={<Trans>APR</Trans>}
-          value={meritIncentives?.incentiveAPR || '0'}
-          percent
-        />
-      </TxModalDetails>
+      <TxModalDetails gasLimit={gasLimit} chainId={ChainId.mainnet} />
 
       {txError && <GasEstimationError txError={txError} />}
 

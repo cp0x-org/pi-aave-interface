@@ -1,12 +1,16 @@
 {
-  "short_name": "Aave",
-  "name": "Aave",
-  "description": "Non-custodial liquidity protocol",
-  "iconPath": "aave.svg",
+  "short_name": "cp0x Aave",
+  "name": "cp0x Aave",
+  "description": "Interface to the Aave protocol by cp0x",
   "icons": [
     {
-      "src": "favicon32.png",
-      "sizes": "32x32",
+      "src": "/cp0x-icon-256.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "src": "/cp0x_180.png",
+      "sizes": "180x180",
       "type": "image/png"
     }
   ],

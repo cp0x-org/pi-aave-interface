@@ -47,16 +47,18 @@ if (FORK_ENABLED) {
 
 const defaultConfig = {
   walletConnectProjectId: process.env.NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID as string,
-  appName: 'Aave',
+  appName: 'cp0x Aave',
   appDescription: 'Non-custodial liquidity protocol',
-  appUrl: 'https://app.aave.com',
-  appIcon: 'https://avatars.githubusercontent.com/u/47617460?s=200&v=4',
+  appUrl: 'https://aave.cp0x.com',
+  appIcon: 'https://aave.cp0x.com/cp0x-icon-256.png',
 };
 
 const cypressConfig = createConfig(
   getDefaultConfig({
     chains: [forkChain],
     connectors: [injected()],
+    coinbaseWalletPreference: { options: 'all', telemetry: false },
+    enableAaveAccount: false,
     ...defaultConfig,
   })
 );
@@ -71,6 +73,8 @@ const buildTransports = (chains: CreateConfigParameters['chains']) =>
 const prodCkConfig = getDefaultConfig({
   chains: ENABLE_TESTNET ? testnetChains : prodChains,
   transports: ENABLE_TESTNET ? undefined : buildTransports(prodChains),
+  coinbaseWalletPreference: { options: 'all', telemetry: false },
+  enableAaveAccount: false,
   ...defaultConfig,
 });
 

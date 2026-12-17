@@ -125,16 +125,9 @@ export const ROUTES = {
   dashboard: '/dashboard',
   markets: '/markets',
   staking: '/staking',
-  governance: '/governance',
-  faucet: '/faucet',
-  migrationTool: '/v3-migration',
-  marketMigrationTool: (marketName: CustomMarket) => `/v3-migration/?market=${marketName}`,
-  dynamicRenderedProposal: (proposalId: number) =>
-    `/governance/v3/proposal?proposalId=${proposalId}`,
   reserveOverview: (underlyingAsset: string, marketName: CustomMarket) =>
     `/reserve-overview/?underlyingAsset=${underlyingAsset}&marketName=${marketName}`,
-  history: '/history',
-  bridge: '/bridge',
   safetyModule: '/safety-module',
-  sGHO: '/sgho',
+  getAbpt: '/get-abpt',
+  getAbptReturnV1: '/get-abpt#return-v1',
 };

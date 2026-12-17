@@ -18,7 +18,6 @@ import { displayGhoForMintableMarket } from 'src/utils/ghoUtilities';
 import { MarketDataType, NetworkConfig } from 'src/utils/marketsAndNetworksConfig';
 
 import { mapAaveProtocolIncentives } from '../../components/incentives/incentives.helper';
-import { BorrowApyGraph } from './graphs/ApyGraphContainer';
 import { ReserveFactorOverview } from './ReserveFactorOverview';
 import { PanelItem } from './ReservePanels';
 
@@ -26,7 +25,6 @@ interface BorrowInfoProps {
   reserve: ReserveWithId;
   currentMarketData: MarketDataType;
   currentNetworkConfig: NetworkConfig;
-  renderCharts: boolean;
   showBorrowCapStatus: boolean;
   borrowCap: AssetCapHookData;
 }
@@ -35,7 +33,6 @@ export const BorrowInfo = ({
   reserve,
   currentMarketData,
   currentNetworkConfig,
-  renderCharts,
   showBorrowCapStatus,
   borrowCap,
 }: BorrowInfoProps) => {
@@ -110,10 +107,7 @@ export const BorrowInfo = ({
                         Borrowing of this asset is limited to a certain amount to minimize liquidity
                         pool insolvency.
                       </Trans>{' '}
-                      <Link
-                        href="https://docs.aave.com/developers/whats-new/supply-borrow-caps"
-                        underline="always"
-                      >
+                      <Link href="/help#caps" target="_blank" underline="always">
                         <Trans>Learn more</Trans>
                       </Link>
                     </>
@@ -203,13 +197,6 @@ export const BorrowInfo = ({
           </PanelItem>
         )}
       </Box>
-      {renderCharts && (
-        <BorrowApyGraph
-          chain={currentMarketData.chainId}
-          underlyingToken={reserve.underlyingToken.address}
-          market={currentMarketData.addresses.LENDING_POOL}
-        />
-      )}
       <Box
         sx={{ display: 'inline-flex', alignItems: 'center', pt: '42px', pb: '12px' }}
         paddingTop={'42px'}

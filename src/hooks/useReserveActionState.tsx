@@ -1,6 +1,5 @@
-import { ExternalLinkIcon } from '@heroicons/react/solid';
 import { Trans } from '@lingui/macro';
-import { Button, Stack, SvgIcon, Typography } from '@mui/material';
+import { Stack } from '@mui/material';
 import { Link, ROUTES } from 'src/components/primitives/Link';
 import { Warning } from 'src/components/primitives/Warning';
 import { getEmodeMessage } from 'src/components/transactions/Emode/EmodeNaming';
@@ -17,8 +16,6 @@ import { displayGhoForMintableMarket } from 'src/utils/ghoUtilities';
 import { replaceUnderscoresWithSpaces } from 'src/utils/utils';
 import { useShallow } from 'zustand/shallow';
 
-import { useModalContext } from './useModal';
-
 interface ReserveActionStateProps {
   balance: string;
   maxAmountToSupply: string;
@@ -34,17 +31,11 @@ export const useReserveActionState = ({
 }: ReserveActionStateProps) => {
   const { user, eModes } = useAppDataContext();
   const { supplyCap, borrowCap, debtCeiling } = useAssetCaps();
-  const [currentMarket, currentNetworkConfig, currentChainId, currentMarketData] = useRootStore(
-    useShallow((store) => [
-      store.currentMarket,
-      store.currentNetworkConfig,
-      store.currentChainId,
-      store.currentMarketData,
-    ])
+  const [currentMarket, currentNetworkConfig, currentChainId] = useRootStore(
+    useShallow((store) => [store.currentMarket, store.currentNetworkConfig, store.currentChainId])
   );
-  const { openFaucet } = useModalContext();
 
-  const { bridge, name: networkName } = currentNetworkConfig;
+  const { name: networkName } = currentNetworkConfig;
 
   const assetCanBeBorrowedFromPool = user ? assetCanBeBorrowedByUser(reserve, user) : false;
   const userHasNoCollateralSupplied = user?.totalCollateralMarketReferenceCurrency === '0';
@@ -73,52 +64,12 @@ export const useReserveActionState = ({
     alerts: (
       <Stack gap={3}>
         {balance === '0' && !isGho && (
-          <>
-            {currentNetworkConfig.isTestnet ? (
-              <Warning sx={{ mb: 0 }} severity="info" icon={false}>
-                <Trans>
-                  Your {networkName} wallet is empty. Get free test {reserve.name} at
-                </Trans>{' '}
-                {!currentMarketData.addresses.FAUCET ? (
-                  <Button
-                    variant="text"
-                    href="https://faucet.circle.com/"
-                    component={Link}
-                    sx={{ verticalAlign: 'top' }}
-                    disableRipple
-                    endIcon={
-                      <SvgIcon sx={{ width: 14, height: 14 }}>
-                        <ExternalLinkIcon />
-                      </SvgIcon>
-                    }
-                  >
-                    <Typography variant="caption">
-                      <Trans>{networkName} Faucet</Trans>
-                    </Typography>
-                  </Button>
-                ) : (
-                  <Button
-                    variant="text"
-                    sx={{ verticalAlign: 'top' }}
-                    onClick={() => openFaucet(reserve.underlyingAsset)}
-                    disableRipple
-                  >
-                    <Typography variant="caption">
-                      <Trans>{networkName} Faucet</Trans>
-                    </Typography>
-                  </Button>
-                )}
-              </Warning>
-            ) : (
-              <WalletEmptyInfo
-                sx={{ mb: 0 }}
-                name={networkName}
-                bridge={bridge}
-                icon={false}
-                chainId={currentChainId}
-              />
-            )}
-          </>
+          <WalletEmptyInfo
+            sx={{ mb: 0 }}
+            name={networkName}
+            icon={false}
+            chainId={currentChainId}
+          />
         )}
 
         {(balance !== '0' || isGho) && user?.totalCollateralMarketReferenceCurrency === '0' && (

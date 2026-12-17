@@ -155,7 +155,8 @@ export const StakeCooldownModalContent = ({ stakeData }: { stakeData: MergedStak
             })
           }
           variant="description"
-          href="https://docs.aave.com/faq/migration-and-staking"
+          href="/help#cooldown"
+          target="_blank"
           sx={{ textDecoration: 'underline' }}
         >
           <Trans>Learn more</Trans>

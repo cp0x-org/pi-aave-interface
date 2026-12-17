@@ -7,12 +7,10 @@ import { useModalContext } from 'src/hooks/useModal';
 import { DEFAULT_LOCALE } from 'src/libs/LanguageProvider';
 import { useRootStore } from 'src/store/root';
 import { SETTINGS } from 'src/utils/events';
-import { PROD_ENV } from 'src/utils/marketsAndNetworksConfig';
 
 import { DarkModeSwitcher } from './components/DarkModeSwitcher';
 import { LanguageListItem, LanguagesList } from './components/LanguageSwitcher';
 import { ShieldSwitcher } from './components/ShieldSwitcher';
-import { TestNetModeSwitcher } from './components/TestNetModeSwitcher';
 
 export const LANG_MAP = {
   en: 'English',
@@ -98,7 +96,6 @@ export function SettingsMenu() {
 
         <DarkModeSwitcher component={MenuItem} />
         <ShieldSwitcher component={MenuItem} />
-        {PROD_ENV && <TestNetModeSwitcher />}
         <LanguageListItem onClick={handleLanguageClick} component={MenuItem} />
         <MenuItem onClick={handleOpenReadMode}>
           <ListItemText>

@@ -63,7 +63,8 @@ export const LiquidationRiskParametresInfoModal = ({
               Link: 'HF Risk Link',
             });
           }}
-          href="https://docs.aave.com/faq/"
+          href="/help#liquidation"
+          target="_blank"
           sx={{ textDecoration: 'underline' }}
           color="text.primary"
           variant="description"

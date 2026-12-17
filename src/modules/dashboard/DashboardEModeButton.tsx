@@ -196,7 +196,8 @@ export const DashboardEModeButton = ({ userEmodeCategoryId }: DashboardEModeButt
             <Trans>
               E-Mode increases your LTV for a selected category of assets.{' '}
               <Link
-                href="https://aave.com/help/borrowing/e-mode"
+                href="/help#e-mode"
+                target="_blank"
                 sx={{ textDecoration: 'underline' }}
                 variant="caption"
                 color="text.secondary"

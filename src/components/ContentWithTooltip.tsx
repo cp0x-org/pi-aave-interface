@@ -1,5 +1,6 @@
+import { t } from '@lingui/macro';
 import { Box, ClickAwayListener, Popper, styled, Tooltip } from '@mui/material';
-import { JSXElementConstructor, ReactElement, ReactNode, useState } from 'react';
+import { JSXElementConstructor, ReactElement, ReactNode, useEffect, useRef, useState } from 'react';
 
 interface ContentWithTooltipProps {
   children: ReactNode;
@@ -10,6 +11,7 @@ interface ContentWithTooltipProps {
   open?: boolean;
   setOpen?: (value: boolean) => void;
   offset?: [number, number];
+  ariaLabel?: string;
 }
 
 export const PopperComponent = styled(Popper)(({ theme }) =>
@@ -39,21 +41,39 @@ export const ContentWithTooltip = ({
   open,
   setOpen,
   offset,
+  ariaLabel,
 }: ContentWithTooltipProps) => {
   const [openTooltip, setOpenTooltip] = useState(false);
+  const [needsTabStop, setNeedsTabStop] = useState(false);
+  const triggerRef = useRef<HTMLDivElement>(null);
 
-  const formattedOpen = typeof open !== 'undefined' ? open : openTooltip;
+  useEffect(() => {
+    const trigger = triggerRef.current;
+    if (trigger) {
+      setNeedsTabStop(
+        !trigger.querySelector(
+          'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        )
+      );
+    }
+  }, [children]);
+
+  const formattedOpen = setOpen && open !== undefined ? open : open || openTooltip;
   const toggleOpen = () =>
-    typeof setOpen !== 'undefined' ? setOpen(!formattedOpen) : setOpenTooltip(!formattedOpen);
+    setOpen ? setOpen(!formattedOpen) : setOpenTooltip((isOpen) => !isOpen);
+  const handleOpen = () => (typeof setOpen !== 'undefined' ? setOpen(true) : setOpenTooltip(true));
   const handleClose = () =>
     typeof setOpen !== 'undefined' ? setOpen(false) : setOpenTooltip(false);
 
   return (
     <Tooltip
       open={formattedOpen}
+      describeChild={needsTabStop}
+      onOpen={handleOpen}
       onClose={handleClose}
-      disableFocusListener
-      disableHoverListener
+      enterDelay={300}
+      enterNextDelay={300}
+      leaveDelay={150}
       disableTouchListener
       placement={placement}
       PopperComponent={PopperComponent}
@@ -105,6 +125,11 @@ export const ContentWithTooltip = ({
       arrow
     >
       <Box
+        ref={triggerRef}
+        data-tooltip-trigger=""
+        tabIndex={needsTabStop ? 0 : undefined}
+        role={needsTabStop ? 'button' : undefined}
+        aria-label={needsTabStop ? ariaLabel ?? t`Show details` : undefined}
         sx={{
           display: 'inline-flex',
           cursor: 'pointer',
@@ -115,6 +140,17 @@ export const ContentWithTooltip = ({
           e.preventDefault();
           e.stopPropagation();
           toggleOpen();
+        }}
+        onKeyDown={(e) => {
+          if (
+            needsTabStop &&
+            e.target === e.currentTarget &&
+            (e.key === 'Enter' || e.key === ' ')
+          ) {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleOpen();
+          }
         }}
       >
         {children}

@@ -21,16 +21,6 @@ import { useRootStore } from 'src/store/root';
 
 import { ContentContainer } from '../src/components/ContentContainer';
 
-const SavingsGhoDepositModal = dynamic(() =>
-  import('../src/components/transactions/SavingsGho/SavingsGhoDepositModal').then(
-    (module) => module.SavingsGhoDepositModal
-  )
-);
-const SavingsGhoWithdrawModal = dynamic(() =>
-  import('../src/components/transactions/SavingsGho/SavingsGhoWithdrawModal').then(
-    (module) => module.SavingsGhoWithdrawModal
-  )
-);
 const StakeModal = dynamic(() =>
   import('../src/components/transactions/Stake/StakeModal').then((module) => module.StakeModal)
 );
@@ -159,8 +149,6 @@ ReserveOverview.getLayout = function getLayout(page: React.ReactElement) {
       <StakeModal />
       <StakeCooldownModal />
       <UnStakeModal />
-      <SavingsGhoDepositModal />
-      <SavingsGhoWithdrawModal />
     </MainLayout>
   );
 };

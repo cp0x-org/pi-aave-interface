@@ -18,9 +18,7 @@ export function Meta({ title, description, imageUrl, timestamp }: MetaProps) {
       <meta property="og:description" content={description} key="ogdescription" />
       {imageUrl && <meta property="og:image" content={imageUrl} key="ogimage" />}
       {imageUrl && <meta name="twitter:image" content={imageUrl} key="twitterimage" />}
-      {imageUrl && (
-        <meta name="twitter:image:alt" content={`aave governance image`} key="twitteralt" />
-      )}
+      {imageUrl && <meta name="twitter:image:alt" content={`cp0x Aave`} key="twitteralt" />}
       <meta name="twitter:site" content="@AaveAave" key="twittersite" />
       <meta
         property="twitter:card"
@@ -35,8 +33,8 @@ export function Meta({ title, description, imageUrl, timestamp }: MetaProps) {
         key="keywords"
         content="Decentralized Finance, DeFi, lending, borrowing, stablecoins, Ethereum, assets, erc-20, smart contracts, open finance, trustless"
       />
-      <link rel="apple-touch-icon" href="/aave_180.png" />
-      <meta name="apple-mobile-web-app-title" content={`Aave`} />
+      <link rel="apple-touch-icon" href="/cp0x_180.png" />
+      <meta name="apple-mobile-web-app-title" content={`cp0x Aave`} />
       <meta name="mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     </Head>

@@ -1,18 +1,21 @@
 import { normalize, valueToBigNumber } from '@aave/math-utils';
-import { Trans } from '@lingui/macro';
+import { t, Trans } from '@lingui/macro';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { Accordion, AccordionDetails, AccordionSummary, Box } from '@mui/material';
+import { Accordion, AccordionDetails, AccordionSummary, Box, Typography } from '@mui/material';
 import { useState } from 'react';
 import { EstimatedCostsForLimitSwapTooltip } from 'src/components/infoTooltips/EstimatedCostsForLimitSwap';
 import { ExecutionFeeTooltip } from 'src/components/infoTooltips/ExecutionFeeTooltip';
 import { NetworkCostTooltip } from 'src/components/infoTooltips/NetworkCostTooltip';
 import { SwapFeeTooltip } from 'src/components/infoTooltips/SwapFeeTooltip';
 import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
+import { Link } from 'src/components/primitives/Link';
 import { Row } from 'src/components/primitives/Row';
 import { ExternalTokenIcon } from 'src/components/primitives/TokenIcon';
 
 import { calculateFlashLoanAmounts } from '../helpers/cow/adapters.helpers';
-import { isCowProtocolRates, OrderType, SwapState } from '../types';
+import { getAssetGroup } from '../helpers/shared/assetCorrelation.helpers';
+import { isCowProtocolRates, OrderType, SwapState, SwapType } from '../types';
+import { originalInterfaceFeeBps } from './originalInterfaceFee';
 
 export const CowCostsDetails = ({ state }: { state: SwapState }) => {
   const [costBreakdownExpanded, setCostBreakdownExpanded] = useState(false);
@@ -41,42 +44,14 @@ export const CowCostsDetails = ({ state }: { state: SwapState }) => {
 
   if (!state.buyAmountToken || !state.sellAmountToken) return null;
 
-  // Partner fee is applied to the surplus token:
-  // - For sell orders: fee in buy token (destinationToken), deducted from buy amount
-  // - For buy orders: fee in sell token (sourceToken), added to sell amount
-  // For Debt and Repay with collateral, the swap is inverted to our UI
-  const invertedSide = state.processedSide;
-  let partnerFeeFormatted: string,
-    partnerFeeUsd: number,
-    partnerFeeToken: typeof state.buyAmountToken | typeof state.sellAmountToken;
-  if (invertedSide === 'buy') {
-    // Fee in destination token (buy token)
-    partnerFeeFormatted = state.partnerFeeAmountFormatted ?? '0';
-    const partnerFeeAmountPriceUnitUsd =
-      state.sellAmountFormatted == '0'
-        ? 0
-        : valueToBigNumber(state.sellAmountUSD ?? '0')
-            .dividedBy(valueToBigNumber(state.sellAmountFormatted ?? '0'))
-            .toNumber();
-    partnerFeeUsd = Number(partnerFeeFormatted) * partnerFeeAmountPriceUnitUsd;
-    partnerFeeToken = state.sellAmountToken;
-  } else {
-    // Fee in source token (sell token)
-    partnerFeeFormatted = state.partnerFeeAmountFormatted || '0';
+  const originalFeeBps = originalInterfaceFeeBps({
+    sameAssetGroup:
+      getAssetGroup(state.sourceToken.symbol) === getAssetGroup(state.destinationToken.symbol),
+    isDebtSwap: state.swapType === SwapType.DebtSwap,
+  });
+  const originalFeePercent = originalFeeBps / 100;
 
-    const partnerFeeAmountPriceUnitUsd =
-      state.buyAmountFormatted == '0'
-        ? 0
-        : valueToBigNumber(state.buyAmountUSD ?? '0')
-            .dividedBy(valueToBigNumber(state.buyAmountFormatted ?? '0'))
-            .toNumber();
-
-    partnerFeeUsd = Number(partnerFeeFormatted) * partnerFeeAmountPriceUnitUsd;
-    partnerFeeToken = state.buyAmountToken;
-  }
-
-  const totalCostsInUsd =
-    networkFeeUsd + partnerFeeUsd + (isFlashloanUsed ? flashloanFeeUsd ?? 0 : 0); // + costs.slippageInUsd;
+  const totalCostsInUsd = networkFeeUsd + (isFlashloanUsed ? flashloanFeeUsd ?? 0 : 0);
 
   return (
     <Accordion
@@ -223,35 +198,30 @@ export const CowCostsDetails = ({ state }: { state: SwapState }) => {
             </Box>
           </Row>
         )}
-        <Row mx={2} mb={2} caption={<SwapFeeTooltip />} captionVariant="caption" align="flex-start">
-          <Box
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'flex-end',
-              justifyContent: 'center',
-            }}
-          >
-            <Box sx={{ display: 'flex', alignItems: 'center' }}>
-              <ExternalTokenIcon
-                symbol={partnerFeeToken.symbol}
-                logoURI={partnerFeeToken.logoURI}
-                height="16px"
-                width="16px"
-                sx={{ mr: 2, ml: 4, fontSize: '16px' }}
-              />
-              <FormattedNumber value={partnerFeeFormatted} variant="secondary12" compact />
-            </Box>
-            <FormattedNumber
-              value={partnerFeeUsd}
-              variant="helperText"
-              compact
-              symbol="USD"
-              symbolsColor="text.secondary"
-              color="text.secondary"
-            />
-          </Box>
+        <Row
+          mx={2}
+          mb={2}
+          caption={<SwapFeeTooltip provider="cow" />}
+          captionVariant="caption"
+          align="flex-start"
+        >
+          <Typography variant="secondary12">
+            <Trans>None</Trans>
+          </Typography>
         </Row>
+        {originalFeeBps > 0 && (
+          <Typography
+            component="div"
+            variant="caption"
+            color="text.secondary"
+            sx={{ mx: 2, mb: 2 }}
+          >
+            <Trans>The original Aave interface charges {originalFeePercent}% on this swap.</Trans>{' '}
+            <Link href="/help#fees" target="_blank" rel="noopener">
+              {t`Why?`}
+            </Link>
+          </Typography>
+        )}
       </AccordionDetails>
     </Accordion>
   );

@@ -122,7 +122,7 @@ const IsolationModeTooltipTemplate = ({ content }: { content: ReactNode }) => {
       <Typography variant="subheader2" color="text.secondary">
         <Trans>
           Learn more in our{' '}
-          <Link href="https://docs.aave.com/faq/aave-v3-features#isolation-mode" fontWeight={500}>
+          <Link href="/help#isolation-mode" target="_blank" fontWeight={500}>
             FAQ guide
           </Link>
         </Trans>

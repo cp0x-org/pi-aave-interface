@@ -96,14 +96,12 @@ export const ListItemWrapper = ({
         {showExternalIncentivesTooltips.superFestRewards && <SuperFestTooltip />}
         {showExternalIncentivesTooltips.spkAirdrop && <SpkAirdropTooltip />}
         {showExternalIncentivesTooltips.kernelPoints && <KernelAirdropTooltip />}
-        {showFrozenTooltip && <FrozenTooltip symbol={symbol} currentMarket={currentMarket} />}
+        {showFrozenTooltip && <FrozenTooltip />}
         {showRenFilTooltip && <RenFILToolTip />}
         {showAmplTooltip && <AMPLToolTip />}
         {showstETHTooltip && <StETHCollateralToolTip />}
-        {offboardingDiscussion && <OffboardingTooltip discussionLink={offboardingDiscussion} />}
-        {showBorrowDisabledTooltip && (
-          <BorrowDisabledToolTip symbol={symbol} currentMarket={currentMarket} />
-        )}
+        {offboardingDiscussion && <OffboardingTooltip />}
+        {showBorrowDisabledTooltip && <BorrowDisabledToolTip />}
         {showSupplyCapTooltips && supplyCap.displayMaxedTooltip({ supplyCap })}
         {showBorrowCapTooltips && borrowCap.displayMaxedTooltip({ borrowCap })}
         {showDebtCeilingTooltips && debtCeiling.displayMaxedTooltip({ debtCeiling })}

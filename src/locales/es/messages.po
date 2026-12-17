@@ -23,6 +23,11 @@ msgstr ""
 msgid "If you DO NOT unstake within {0} of unstake window, you will need to activate cooldown process again."
 msgstr "Si NO unstakeas entre {0} de la ventana de unstakeo, necesitarás activar el proceso de cooldown de nuevo."
 
+#: src/modules/abpt/GetAbptContent.tsx
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "Waiting for the transaction…"
+msgstr "Esperando la transacción…"
+
 #: src/modules/umbrella/StakeAssets/StakeAssetName.tsx
 msgid "Reward APY at target liquidity"
 msgstr ""
@@ -31,20 +36,9 @@ msgstr ""
 msgid "Thank you for submitting your inquiry!"
 msgstr ""
 
-#: src/modules/markets/Gho/GhoBanner.tsx
-#: src/modules/markets/Gho/GhoBanner.tsx
-msgid "Save with sGHO"
-msgstr ""
-
-#: src/components/incentives/EthenaIncentivesTooltipContent.tsx
-#: src/components/incentives/EtherfiIncentivesTooltipContent.tsx
-#: src/components/incentives/SonicIncentivesTooltipContent.tsx
-msgid "Aave Labs does not guarantee the program and accepts no liability."
-msgstr ""
-
-#: src/modules/reserve-overview/AddTokenDropdown.tsx
-msgid "Savings GHO token"
-msgstr ""
+#: src/modules/help/HelpContent.tsx
+msgid "Supply and borrow caps"
+msgstr "Límites de suministro y préstamo"
 
 #: src/components/incentives/IncentivesTooltipContent.tsx
 msgid "Participating in this {symbol} reserve gives annualized rewards."
@@ -54,9 +48,13 @@ msgstr "Participar en esta reserva de {symbol} da recompensas anuales."
 msgid "E-Mode increases your LTV for a selected category of assets, meaning that when E-mode is enabled, you will have higher borrowing power over assets of the same E-mode category which are defined by Aave Governance. You can enter E-Mode from your <0>Dashboard</0>. To learn more about E-Mode and applied restrictions, see the <1>help guide</1> or the <2>Aave V3 Technical Paper</2>."
 msgstr ""
 
-#: src/modules/governance/DelegatedInfoPanel.tsx
-msgid "Use your AAVE, stkAAVE, or aAave balance to delegate your voting and proposition powers. You will not be sending any tokens, only the rights to vote and propose changes to the protocol. You can re-delegate or revoke power to self at any time."
-msgstr "Utiliza tu balance de AAVE, stkAAVE o aAava para delegar tu voto y poder de proposición. No enviarás ningún token, solo los derechos de votar y proponer cambios en el protocolo. Puedes volver a delegar o revocar el poder de vuelta en cualquier momento."
+#: src/modules/reserve-overview/ReserveConfiguration.tsx
+msgid "This asset is frozen due to an Aave community decision."
+msgstr "Este activo está congelado debido a una decisión de la comunidad de Aave."
+
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "If you hold stkABPT v1, unstake it in the <0>Safety Module</0> before returning ABPT v1. There is no cooldown."
+msgstr "Si tienes stkABPT v1, retíralo del staking en el <0>módulo de seguridad</0> antes de devolver ABPT v1. No hay periodo de espera."
 
 #: src/modules/reserve-overview/BorrowInfo.tsx
 msgid "Borrow cap"
@@ -65,6 +63,14 @@ msgstr "Límite del préstamo"
 #: src/components/transactions/Bridge/BridgeModalContent.tsx
 msgid "Estimated time"
 msgstr ""
+
+#: src/components/incentives/MerklIncentivesTooltipContent.tsx
+msgid "This is a program initiated by the Aave DAO and implemented by Merkl."
+msgstr "Este es un programa iniciado por la DAO de Aave e implementado por Merkl."
+
+#: src/components/incentives/MerklIncentivesTooltipContent.tsx
+msgid "Double your yield by verifying your humanity through Self."
+msgstr "Duplica tu rendimiento al verificar con Self que eres una persona."
 
 #: src/components/transactions/StakeCooldown/StakeCooldownModalContent.tsx
 #: src/modules/umbrella/StakeCooldownModalContent.tsx
@@ -84,10 +90,6 @@ msgstr ""
 #: src/modules/umbrella/helpers/ApyTooltip.tsx
 msgid "Reward APY adjusts with total staked amount, following a curve that targets optimal staking levels."
 msgstr ""
-
-#: src/components/transactions/StakingMigrate/StakingMigrateModalContent.tsx
-msgid "Amount to migrate"
-msgstr "Cantidad para migrar"
 
 #: src/components/transactions/Borrow/BorrowAmountWarning.tsx
 msgid "Borrowing this amount will reduce your health factor and increase risk of liquidation."
@@ -109,15 +111,6 @@ msgstr ""
 msgid "To"
 msgstr ""
 
-#: src/modules/reserve-overview/Gho/GhoReserveConfiguration.tsx
-#: src/ui-config/menu-items/index.tsx
-msgid "FAQ"
-msgstr "Preguntas frecuentes"
-
-#: src/modules/sGho/SavingsGhoCard.tsx
-msgid "Deposit GHO and earn up to <0>{0}%</0> APY"
-msgstr ""
-
 #: src/ui-config/errorMapping.tsx
 msgid "Stable borrowing is not enabled"
 msgstr "El préstamo estable no está habilitado"
@@ -136,10 +129,6 @@ msgstr "El usuario no tomó prestado el activo especificado"
 msgid "We suggest you go back to the home page."
 msgstr ""
 
-#: src/modules/history/HistoryFilterMenu.tsx
-msgid "Rate change"
-msgstr "Cambio de tasa"
-
 #: pages/404.page.tsx
 msgid "Sorry, we couldn't find the page you were looking for."
 msgstr "Lo sentimos, no hemos podido encontrar la página que estabas buscando."
@@ -148,54 +137,36 @@ msgstr "Lo sentimos, no hemos podido encontrar la página que estabas buscando."
 msgid "Select token"
 msgstr ""
 
-#: src/modules/bridge/BridgeWrapper.tsx
-msgid "Recent Transactions"
-msgstr ""
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "You received ABPT V2."
+msgstr "Has recibido ABPT V2."
 
 #: src/components/transactions/Emode/EmodeModalContent.tsx
+#: src/modules/help/HelpContent.tsx
 msgid "Liquidation risk"
 msgstr "Riesgo de liquidación"
-
-#: src/modules/migration/MigrationListMobileItem.tsx
-msgid "Current v2 Balance"
-msgstr "Balance actual v2"
-
-#: src/components/incentives/MeritIncentivesTooltipContent.tsx
-msgid "Reward Token"
-msgstr ""
-
-#: src/modules/history/HistoryFilterMenu.tsx
-#: src/modules/migration/MigrationList.tsx
-#: src/modules/migration/MigrationListMobileItem.tsx
-msgid "Collateral change"
-msgstr "Cambio de garantía"
 
 #: src/components/infoTooltips/AvailableTooltip.tsx
 msgid "This is the total amount that you are able to supply to in this reserve. You are able to supply your wallet balance up until the supply cap is reached."
 msgstr "Esta es la cantidad total que puedes suministrar en esta reserva. Puedes suministrar el balance de tu cartera hasta que se alcance el límite de suministro."
 
-#: src/components/incentives/EthenaIncentivesTooltipContent.tsx
-msgid "This asset is eligible for {0} Ethena Rewards."
-msgstr ""
+#: src/modules/help/HelpContent.tsx
+msgid "50% to ParaSwap, 50% to you"
+msgstr "50% para ParaSwap y 50% para ti"
 
 #: src/components/transactions/Swap/actions/RepayWithCollateral/RepayWithCollateralActionsViaParaswap.tsx
 #: src/components/transactions/Swap/actions/RepayWithCollateral/RepayWithCollateralActionsViaParaswap.tsx
 msgid "Repay {0}"
 msgstr ""
 
-#: src/modules/history/PriceUnavailable.tsx
-msgid "Price data is not currently available for this reserve on the protocol subgraph"
-msgstr "Los datos de los precios no están disponibles actualmente para esta reserva en el subgraph del protocolo"
-
-#: src/modules/history/HistoryTopPanel.tsx
-msgid "Transaction history"
-msgstr "Historial de transacciones"
+#: src/modules/help/HelpContent.tsx
+msgid "About this interface"
+msgstr "Acerca de esta interfaz"
 
 #: src/modules/umbrella/UmbrellaHeader.tsx
 msgid "Learn more about the risks."
 msgstr ""
 
-#: src/modules/governance/UserGovernanceInfo.tsx
 #: src/modules/reserve-overview/ReserveActions.tsx
 msgid "Please connect a wallet to view your personal information here."
 msgstr "Por favor conecta una cartera para ver tu información personal aquí."
@@ -214,6 +185,10 @@ msgstr ""
 msgid "..."
 msgstr "..."
 
+#: src/modules/help/HelpContent.tsx
+msgid "Sections that only work through Aave's servers are not here: Governance, sGHO savings, Merit reward rates, rate history and transaction history."
+msgstr "No se incluyen las secciones que solo funcionan a través de los servidores de Aave: Gobernanza, ahorro en sGHO, tasas de recompensas de Merit, historial de tasas e historial de transacciones."
+
 #: src/modules/dashboard/LiquidationRiskParametresModal/components/LTVContent.tsx
 msgid "Liquidation <0/> threshold"
 msgstr "Umbral <0/> de liquidación"
@@ -221,6 +196,14 @@ msgstr "Umbral <0/> de liquidación"
 #: src/modules/reserve-overview/SupplyInfo.tsx
 msgid "Asset supply is limited to a certain amount to reduce protocol exposure to the asset and to help manage risks involved."
 msgstr "El suministro de activos está limitado a una cierta cantidad para reducir la exposición del protocolo a este activo y ayudar a manejar los riesgos implicados."
+
+#: src/components/incentives/EthenaIncentivesTooltipContent.tsx
+msgid "Ethena points programme"
+msgstr "Programa de puntos Ethena"
+
+#: src/modules/help/HelpContent.tsx
+msgid "Supply caps limit the amount of an asset that can be supplied, to reduce protocol exposure to the asset and help manage risks involved. Borrow caps limit the amount of an asset that can be borrowed, to minimize liquidity pool insolvency. When a cap is at 100% for an asset, further supply or borrowing of that asset is unavailable."
+msgstr "Los límites de suministro limitan la cantidad de un activo que puede suministrarse, para reducir la exposición del protocolo al activo y ayudar a gestionar los riesgos implicados. Los límites de préstamo limitan la cantidad de un activo que puede tomarse prestada, para minimizar la insolvencia del fondo de liquidez. Cuando un límite está al 100% para un activo, no es posible suministrar ni tomar prestado más de ese activo."
 
 #: src/components/transactions/CancelCowOrder/CancelCowOrderModalContent.tsx
 msgid "Cancellation submited"
@@ -230,8 +213,6 @@ msgstr ""
 msgid "This transaction will switch E-Mode from {0} to {1}. Borrowing will be restricted to assets within the new category."
 msgstr ""
 
-#: src/modules/markets/Gho/GhoBanner.tsx
-#: src/modules/markets/Gho/GhoBanner.tsx
 #: src/modules/markets/MarketAssetsListMobileItem.tsx
 msgid "View details"
 msgstr "Ver detalles"
@@ -256,18 +237,6 @@ msgstr "Este activo no se puede migrar debido a una restricción del límite de 
 msgid "Need help? Our support team can assist."
 msgstr ""
 
-#: src/modules/sGho/SavingsGhoCard.tsx
-msgid "Initiate Withdraw"
-msgstr ""
-
-#: src/components/incentives/EtherfiIncentivesTooltipContent.tsx
-msgid "This asset is eligible for the Ether.fi Loyalty program with a <0>x{multiplier} multiplier</0>."
-msgstr ""
-
-#: src/modules/governance/GovernanceTopPanel.tsx
-msgid "Aave is a fully decentralized, community governed protocol by the AAVE token-holders. AAVE token-holders collectively discuss, propose, and vote on upgrades to the protocol. AAVE token-holders (Ethereum network only) can either vote themselves on new proposals or delagate to an address of choice. To learn more check out the Governance"
-msgstr "Aave es un protocolo totalmente descentralizado, gobernado por la comunidad de poseedores de tokens AAVE. Los poseedores de tokens AAVE discuten, proponen y votan colectivamente sobre las actualizaciones del protocolo. Los poseedores de tokens AAVE (solo en la red Ethereum) pueden votar ellos mismos sobre nuevas propuestas o delegarse a una dirección de su elección. Para aprender más, consulta la"
-
 #: src/components/WalletConnection/ReadOnlyModal.tsx
 msgid "Please enter a valid wallet address."
 msgstr "Por favor introduce una dirección de cartera válida."
@@ -278,8 +247,7 @@ msgstr "Por favor introduce una dirección de cartera válida."
 msgid "I acknowledge the risks involved."
 msgstr "Acepto los riesgos involucadros."
 
-#: src/modules/sGho/SGhoDepositPanel.tsx
-#: src/modules/sGho/SGhoHeader.tsx
+#: src/modules/stkGho/StkGhoSavingsRate.tsx
 msgid "Total Deposited"
 msgstr ""
 
@@ -329,10 +297,12 @@ msgstr ""
 msgid "Supply {symbol}"
 msgstr "Suministrar {symbol}"
 
+#: src/components/transactions/Swap/details/CowCostsDetails.tsx
+msgid "The original Aave interface charges {originalFeePercent}% on this swap."
+msgstr "La interfaz original de Aave cobra un {originalFeePercent} % por este intercambio."
+
 #: src/components/transactions/Emode/EmodeModalContent.tsx
 #: src/components/transactions/Emode/EmodeModalContent.tsx
-#: src/modules/migration/MigrationList.tsx
-#: src/modules/migration/MigrationListMobileItem.tsx
 #: src/modules/reserve-overview/ReserveEModePanel.tsx
 #: src/modules/reserve-overview/SupplyInfo.tsx
 msgid "Max LTV"
@@ -341,8 +311,6 @@ msgstr "LTV máximo"
 #: src/components/transactions/Repay/RepayModal.tsx
 #: src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsListItem.tsx
 #: src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsListItem.tsx
-#: src/modules/history/actions/ActionDetails.tsx
-#: src/modules/history/HistoryFilterMenu.tsx
 msgid "Repay"
 msgstr "Pagar"
 
@@ -350,45 +318,36 @@ msgstr "Pagar"
 msgid "The weighted average of APY for all supplied assets, including incentives."
 msgstr "El promedio ponderado de APY para todos los activos suministrados, incluidos los incentivos."
 
-#: src/modules/sGho/SGhoDepositPanel.tsx
 #: src/modules/staking/GhoStakingPanel.tsx
 #: src/modules/staking/StakingPanel.tsx
 msgid "You can only withdraw your assets from the Security Module after the cooldown period ends and the unstake window is active."
 msgstr "Solo puedes retirar tus activos del Módulo de Seguridad después de que finalice el período de cooldown y la ventana de unstakeo esté activa."
 
-#: src/modules/dashboard/DashboardTopPanel.tsx
-msgid "Migrate to {0} v3 Market"
-msgstr "Migrar al mercado V3 de {0}"
-
-#: src/modules/governance/proposal/VotingResults.tsx
-msgid "Voting results"
-msgstr "Resultados de la votación"
-
-#: src/modules/dashboard/DashboardContentWrapper.tsx
-#: src/modules/dashboard/DashboardContentWrapper.tsx
-msgid "View Transactions"
-msgstr "Ver Transacciones"
+#: src/components/infoTooltips/SwapFeeTooltip.tsx
+#: src/components/transactions/Swap/details/ParaswapCostsDetails.tsx
+#: src/modules/help/HelpContent.tsx
+msgid "Interface fee"
+msgstr "Cargo de la interfaz"
 
 #: src/modules/dashboard/LiquidationRiskParametresModal/components/LTVContent.tsx
 msgid "MAX"
 msgstr "MAX"
 
-#: src/layouts/AppFooter.tsx
-msgid "Terms"
-msgstr "Términos"
+#: src/modules/help/HelpContent.tsx
+msgid "Open source:"
+msgstr "Código abierto:"
 
 #: src/modules/reserve-overview/Gho/GhoReserveTopDetails.tsx
 msgid "Maximum available to borrow"
 msgstr "Máximo disponible para tomar prestado"
 
-#: src/components/incentives/MeritIncentivesTooltipContent.tsx
-#: src/components/incentives/MeritIncentivesTooltipContent.tsx
-msgid "or from the"
-msgstr ""
+#: src/modules/help/HelpContent.tsx
+msgid "Ampleforth (AMPL) is a rebasing asset. Your AMPL balance is adjusted automatically, so the number of tokens you hold changes over time."
+msgstr "Ampleforth (AMPL) es un activo con rebase. Tu saldo de AMPL se ajusta automáticamente, por lo que la cantidad de tokens que tienes cambia con el tiempo."
 
-#: src/components/transactions/DelegationTxsWrapper.tsx
-msgid "Sign to continue"
-msgstr "Firma para continuar"
+#: src/modules/help/HelpContent.tsx
+msgid "E-Mode increases your LTV for a selected category of assets. Enabling E-Mode allows you to maximize your borrowing power, however, borrowing is restricted to assets within the selected category. You can enter E-Mode from your dashboard."
+msgstr "El E-Mode incrementa tu LTV para una categoría seleccionada de activos. Activar E-Mode te permite maximizar tu capacidad de préstamo; sin embargo, los préstamos se limitan a los activos dentro de la categoría seleccionada. Puedes entrar en E-Mode desde tu panel."
 
 #: src/modules/umbrella/UmbrellaHeader.tsx
 #: src/modules/umbrella/UmbrellaHeader.tsx
@@ -396,8 +355,6 @@ msgid "Total amount staked"
 msgstr ""
 
 #: src/components/transactions/Bridge/BridgeModalContent.tsx
-#: src/modules/history/HistoryWrapper.tsx
-#: src/modules/history/HistoryWrapperMobile.tsx
 msgid "Transactions"
 msgstr "Transacciones"
 
@@ -409,24 +366,13 @@ msgstr ""
 msgid "High price impact (<0>{0}%</0>)! This route will return {1} due to low liquidity or small order size."
 msgstr ""
 
-#: src/components/infoTooltips/SwapFeeTooltip.tsx
-msgid "Fees help support the user experience and security of the Aave application. <0>Learn more.</0>"
-msgstr ""
-
-#: src/modules/dashboard/lists/SupplyAssetsList/SupplyAssetsList.tsx
-msgid "Your {networkName} wallet is empty. Get free test assets at"
-msgstr "Tu cartera de {networkName} está vacía. Consigue activos de prueba gratis en"
-
 #: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsList.tsx
 #: src/modules/dashboard/lists/SupplyAssetsList/SupplyAssetsList.tsx
 msgid "We couldn't find any assets related to your search. Try again with a different category."
 msgstr ""
 
-#: src/modules/governance/GovernanceTopPanel.tsx
-msgid "documentation"
-msgstr "documentación"
-
 #: src/components/caps/DebtCeilingStatus.tsx
+#: src/modules/help/HelpContent.tsx
 msgid "Debt ceiling limits the amount possible to borrow against this asset by protocol users. Debt ceiling is specific to assets in isolation mode and is denoted in USD."
 msgstr "El límite de deuda limita la cantidad posible que los usuarios del protocolo pueden tomar prestado contra este activo. El límite de deuda es específico para los activos en isolation mode y se indica en USD."
 
@@ -456,7 +402,6 @@ msgid "Allowance required action"
 msgstr "Acción de permiso requerida"
 
 #: src/modules/dashboard/DashboardTopPanel.tsx
-#: src/modules/sGho/SGhoHeader.tsx
 #: src/modules/umbrella/UmbrellaHeader.tsx
 msgid "Available rewards"
 msgstr "Recompensas disponibles"
@@ -469,18 +414,13 @@ msgstr ""
 msgid "To continue, you need to grant smart contracts permission to move your funds from your wallet. Depending on the asset and wallet you use, it is done by signing the permission message (gas free), or by submitting an approval transaction (requires gas). <0>Learn more</0>"
 msgstr ""
 
-#: src/modules/governance/proposal/VotersListContainer.tsx
-msgid "View all votes"
-msgstr "Ver todos los votos"
+#: src/modules/markets/MarketAssetsListContainer.tsx
+msgid "Show assets <$100k supply"
+msgstr ""
 
 #: pages/reserve-overview.page.tsx
 msgid "Overview"
 msgstr "Resumen"
-
-#: src/modules/history/HistoryFilterMenu.tsx
-#: src/modules/history/HistoryFilterMenu.tsx
-msgid "All transactions"
-msgstr "Todas las transacciones"
 
 #: src/components/transactions/Repay/RepayTypeSelector.tsx
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsList.tsx
@@ -496,9 +436,13 @@ msgstr "Español"
 msgid "Withdrawing GHO"
 msgstr ""
 
-#: src/components/transactions/DelegationTxsWrapper.tsx
-msgid "Signing"
-msgstr "Firmando"
+#: src/components/infoTooltips/FrozenTooltip.tsx
+msgid "This asset is frozen due to an Aave Protocol Governance decision."
+msgstr "Este activo está congelado debido a una decisión del Gobierno del Protocolo Aave."
+
+#: src/modules/help/HelpContent.tsx
+msgid "Where the fee goes"
+msgstr "Adónde va la comisión"
 
 #: src/components/transactions/Repay/RepayActions.tsx
 msgid "Repay {symbol}"
@@ -508,28 +452,23 @@ msgstr "Pagar {symbol}"
 msgid "Disable {0} as collateral to use this category. These assets would have 0% LTV."
 msgstr ""
 
-#: src/modules/sGho/SavingsGhoCard.tsx
-#: src/modules/sGho/SGhoDepositPanel.tsx
+#: src/modules/help/HelpContent.tsx
+msgid "This interface works with Aave's smart contracts and does not send you to Aave's own sites or services. So:"
+msgstr "Esta interfaz funciona con los contratos inteligentes de Aave y no te redirige a los sitios o servicios de Aave. Por eso:"
+
 #: src/modules/staking/GhoStakingPanel.tsx
 #: src/modules/staking/StakingPanel.tsx
 msgid "Cooling down..."
 msgstr "Cooling down..."
 
-#: src/components/transactions/GovVote/GovVoteModalContent.tsx
-#: src/modules/governance/proposal/VoteInfo.tsx
-msgid "Voting power"
-msgstr "Poder de votación"
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "Read-only mode: connect a wallet to continue"
+msgstr "Modo de solo lectura: conecta una cartera para continuar"
 
 #: src/modules/markets/MarketsTopPanel.tsx
 #: src/ui-config/menu-items/index.tsx
 msgid "Markets"
 msgstr "Mercados"
-
-#: pages/governance/index.governance.tsx
-#: src/modules/governance/ProposalListHeader.tsx
-#: src/modules/governance/ProposalListHeader.tsx
-msgid "Proposals"
-msgstr "Propuestas"
 
 #: pages/500.page.tsx
 msgid "Copy error message"
@@ -551,10 +490,9 @@ msgstr ""
 msgid "Switch Network"
 msgstr "Cambiar de red"
 
-#: src/components/transactions/SavingsGho/SavingsGhoModalDepositContent.tsx
-#: src/modules/reserve-overview/Gho/SavingsGho.tsx
-msgid "APR"
-msgstr "APR"
+#: src/components/Warnings/OffboardingWarning.tsx
+msgid "This asset is planned to be offboarded due to an Aave Protocol Governance decision."
+msgstr "Está previsto que este activo se desvincule debido a una decisión del Gobierno del Protocolo Aave."
 
 #: src/modules/umbrella/helpers/Helpers.tsx
 #: src/modules/umbrella/StakingApyItem.tsx
@@ -563,10 +501,9 @@ msgstr "APR"
 msgid "Total"
 msgstr ""
 
-#: src/modules/governance/proposal/ProposalLifecycle.tsx
-#: src/modules/governance/proposal/ProposalLifecycleCache.tsx
-msgid "{stepName}"
-msgstr ""
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "The transaction was replaced in your wallet. Check it there."
+msgstr "La transacción se reemplazó en tu cartera. Compruébala allí."
 
 #: src/components/transactions/FlowCommons/TxModalDetails.tsx
 #: src/modules/dashboard/DashboardTopPanel.tsx
@@ -578,11 +515,6 @@ msgstr "Factor de salud"
 msgid "The cooldown period is the time required prior to unstaking your tokens (<0/>). You can only withdraw your assets from the Security Module after the cooldown period and within the unstake window. <1>Learn more</1>"
 msgstr ""
 
-#: src/modules/governance/proposal/VotingResults.tsx
-#: src/modules/governance/proposal/VotingResults.tsx
-msgid "Reached"
-msgstr "Alcanzado"
-
 #: src/layouts/AppHeader.tsx
 msgid "Fork mode is ON"
 msgstr "El fork mode está activado"
@@ -591,24 +523,14 @@ msgstr "El fork mode está activado"
 msgid "Borrowing is unavailable because you’re using Isolation mode. To manage Isolation mode visit your <0>Dashboard</0>."
 msgstr "Tomar prestado no está disponible porque estás usando el Isolation mode. Para administrar el Isolation mode, visita tu <0>Panel de control</0>."
 
-#: src/components/transactions/GovVote/GovVoteModalContent.tsx
-#: src/modules/governance/proposal/ProposalOverview.tsx
-msgid "Share on Lens"
-msgstr "Compartir en Lens"
-
 #: src/modules/umbrella/UnstakeModalContent.tsx
 msgid "Redeem as aToken"
-msgstr ""
-
-#: src/components/incentives/SonicIncentivesTooltipContent.tsx
-msgid "Learn more about Sonic Rewards program"
 msgstr ""
 
 #: src/components/transactions/ClaimRewards/ClaimRewardsActions.tsx
 msgid "Claim all"
 msgstr "Reclamar todo"
 
-#: src/modules/sGho/SGhoDepositPanel.tsx
 #: src/modules/staking/GhoStakingPanel.tsx
 #: src/modules/staking/StakingPanel.tsx
 #: src/modules/umbrella/AmountSharesItem.tsx
@@ -618,10 +540,6 @@ msgstr ""
 #: src/components/transactions/Swap/actions/WithdrawAndSwap/WithdrawAndSwapActionsViaParaswap.tsx
 msgid "Withdrawing and Swapping"
 msgstr ""
-
-#: src/modules/reserve-overview/graphs/MeritApyGraphContainer.tsx
-msgid "Data couldn't be fetched, please reload graph."
-msgstr "No se pudieron recuperar los datos, por favor recarga el gráfico."
 
 #: src/modules/dashboard/DashboardTopPanel.tsx
 #: src/ui-config/menu-items/index.tsx
@@ -636,24 +554,19 @@ msgstr "Ten cuidado - Estás muy cerca de la liquidación. Considera depositar m
 msgid "Your {name} wallet is empty. Purchase or transfer assets."
 msgstr "Tu cartera de {name} está vacía. Compra o transfiere activos."
 
+#: src/modules/abpt/GetAbptContent.tsx
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "You receive"
+msgstr "Recibes"
+
 #: pages/404.page.tsx
 msgid "Page not found"
 msgstr "Página no encontrada"
-
-#: src/modules/reserve-overview/graphs/ApyGraphContainer.tsx
-#: src/modules/reserve-overview/graphs/MeritApyGraphContainer.tsx
-msgid "Loading data..."
-msgstr "Cargando datos..."
 
 #: src/components/transactions/SavingsGho/SavingsGhoWithdrawModalContent.tsx
 #: src/components/transactions/Withdraw/WithdrawModalContent.tsx
 msgid "withdrew"
 msgstr "retirado"
-
-#: src/modules/governance/ProposalListHeader.tsx
-#: src/modules/governance/ProposalListHeader.tsx
-msgid "All proposals"
-msgstr "Todas las propuestas"
 
 #: src/components/transactions/FlowCommons/Success.tsx
 msgid "Add to wallet"
@@ -676,27 +589,20 @@ msgstr "Desconectar cartera"
 msgid "assets"
 msgstr "activos"
 
-#: src/components/transactions/GovDelegation/GovDelegationModalContent.tsx
-msgid "Balance to revoke"
-msgstr "Balance a revocar"
-
 #: src/modules/reserve-overview/graphs/InterestRateModelGraph.tsx
 #: src/modules/reserve-overview/ReserveConfiguration.tsx
 #: src/modules/reserve-overview/ReserveTopDetails.tsx
 msgid "Utilization Rate"
 msgstr "Tasa de uso"
 
-#: src/components/MarketSwitcher.tsx
-msgid "The Ink instance is governed by the Ink Foundation"
-msgstr ""
-
 #: src/modules/reserve-overview/ReserveFactorOverview.tsx
 msgid "View contract"
 msgstr "Ver contrato"
 
 #: src/components/transactions/FlowCommons/BaseCancelled.tsx
+#: src/modules/abpt/GetAbptContent.tsx
 msgid "Transaction cancelled"
-msgstr ""
+msgstr "Transacción cancelada"
 
 #: src/components/transactions/Bridge/BridgeModalContent.tsx
 msgid "Please connect your wallet to be able to bridge your tokens."
@@ -713,15 +619,14 @@ msgstr ""
 msgid "Show"
 msgstr "Mostrar"
 
-#: src/modules/markets/Gho/GhoBanner.tsx
-#: src/modules/markets/Gho/GhoBanner.tsx
-#: src/modules/reserve-overview/Gho/SavingsGho.tsx
-msgid "Total deposited"
-msgstr ""
-
 #: src/components/transactions/Warnings/IsolationModeWarning.tsx
 msgid "You are entering Isolation mode"
 msgstr "Estás entrando en el Isolation mode"
+
+#: src/components/transactions/Swap/details/CowCostsDetails.tsx
+#: src/components/transactions/Swap/details/ParaswapCostsDetails.tsx
+msgid "Why?"
+msgstr "¿Por qué?"
 
 #: src/components/transactions/Borrow/BorrowModalContent.tsx
 msgid "Borrowing is currently unavailable for {0}."
@@ -740,55 +645,34 @@ msgstr ""
 msgid "Staking balance"
 msgstr "Balance stakeado"
 
-#: src/modules/governance/proposal/VotingResults.tsx
-msgid "Quorum"
-msgstr "Quorum"
-
-#: src/modules/governance/proposal/VotingResults.tsx
-msgid "Current votes"
-msgstr "Votos actuales"
-
 #: src/components/caps/CapsTooltip.tsx
 msgid "This asset has almost reached its borrow cap. There is only {messageValue} available to be borrowed from this market."
 msgstr "Este activo casi ha alcanzado su límite de préstamo. Solo hay {messageValue} disponibles para ser prestado de este mercado."
-
-#: src/modules/migration/MigrationList.tsx
-msgid "Some migrated assets will not be used as collateral due to enabled isolation mode in {marketName} V3 Market. Visit <0>{marketName} V3 Dashboard</0> to manage isolation mode."
-msgstr "Algunos activos migrados no se utilizarán como garantía debido al isolation mode habilitado en el mercado V3 de {marketName}. Visita el <0>Panel de control de {marketName} V3</0> para administrar el isolation mode."
 
 #: src/components/AssetCategoryMultiselect.tsx
 msgid "Select Categories"
 msgstr ""
 
+#: src/components/infoTooltips/KernelAirdropTooltip.tsx
+msgid "Kernel points"
+msgstr "Puntos Kernel"
+
 #: src/components/caps/CapsTooltip.tsx
 msgid "This asset has reached its supply cap. Nothing is available to be supplied from this market."
 msgstr "Este activo ha alcanzado su límite de suministro. No queda nada disponible para ser suministrado desde este mercado."
-
-#: src/modules/history/actions/ActionDetails.tsx
-#: src/modules/history/HistoryFilterMenu.tsx
-msgid "Collateral Swap"
-msgstr ""
-
-#: src/modules/reserve-overview/ReserveConfiguration.tsx
-msgid "MAI has been paused due to a community decision. Supply, borrows and repays are impacted. <0>More details</0>"
-msgstr "MAI ha sido pausado debido a una decisión de la comunidad. Los suministros, préstamos y pagos se han visto afectados. <0>Más información</0>"
 
 #: src/modules/reserve-overview/AddTokenDropdown.tsx
 #: src/modules/reserve-overview/TokenLinkDropdown.tsx
 msgid "Underlying token"
 msgstr "Token subyacente"
 
-#: src/modules/dashboard/lists/ListBottomText.tsx
-msgid "Since this is a test network, you can get any of the assets if you have ETH on your wallet"
-msgstr "Puesto que esta es una red de pruebas, puedes obtener cualquiera de los activos si tienes ETH en tu cartera"
-
 #: src/components/transactions/Swap/errors/shared/InsufficientLiquidityBlockingError.tsx
 msgid "There is not enough liquidity in {symbol} to complete this swap. Try lowering the amount."
 msgstr ""
 
-#: src/components/incentives/MerklIncentivesTooltipContent.tsx
-msgid "This is a program initiated by the Aave DAO and implemented by Merkl. Aave Labs does not guarantee the program and accepts no liability."
-msgstr ""
+#: src/modules/help/HelpContent.tsx
+msgid "github.com/cp0x-org/pi-aave-interface"
+msgstr "github.com/cp0x-org/pi-aave-interface"
 
 #: src/modules/staking/BuyWithFiatModal.tsx
 msgid "Choose one of the on-ramp services"
@@ -815,9 +699,9 @@ msgstr "Revisa los detalles del approve"
 msgid "Fetching data..."
 msgstr "Recuperando datos..."
 
-#: src/components/transactions/Warnings/MarketWarning.tsx
-msgid "Join the community discussion"
-msgstr "Únete a la discusión de la comunidad"
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "Not enough {symbol}"
+msgstr "Saldo insuficiente de {symbol}"
 
 #: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsList.tsx
 msgid "Borrowing power and assets are limited due to Isolation mode."
@@ -835,28 +719,12 @@ msgstr ""
 msgid "stETH supplied as collateral will continue to accrue staking rewards provided by daily rebases."
 msgstr "stETH suministrado como garantía continuará acumulando recompensas de staking proporcionadas por rebases diarios."
 
-#: src/modules/migration/MigrationLists.tsx
-msgid "Borrowed assets"
-msgstr ""
-
 #: src/modules/dashboard/lists/SupplyAssetsList/SupplyAssetsList.tsx
 msgid "Collateral usage is limited because of isolation mode. <0>Learn More</0>"
 msgstr "El uso como garantía está limitado debido al isolation mode. <0>Aprende más</0>"
 
-#: src/components/transactions/Swap/modals/result/SwapResultView.tsx
-msgid "Swap saved in your <0>history</0> section."
-msgstr ""
-
-#: src/modules/migration/MigrationBottomPanel.tsx
-msgid "Migrate your assets"
-msgstr ""
-
 #: src/modules/staking/StakingHeader.tsx
 msgid "AAVE and ABPT holders (Ethereum network only) can stake their assets in the Safety Module to add more security to the protocol and earn Safety Incentives. In the case of a shortfall event, your stake can be slashed to cover the deficit, providing an additional layer of protection for the protocol."
-msgstr ""
-
-#: src/layouts/components/NavItems.tsx
-msgid "Savings"
 msgstr ""
 
 #: src/components/transactions/Emode/EmodeModalContent.tsx
@@ -869,19 +737,9 @@ msgstr "Categoría de activos"
 msgid "Withdraw GHO"
 msgstr ""
 
-#: src/modules/reserve-overview/ReserveConfiguration.tsx
-msgid "This asset is frozen due to an Aave community decision. <0>More details</0>"
-msgstr "Este activo está congelado debido a una decisión de la comunidad de Aave. <0>Más información</0>"
-
-#: src/components/transactions/Faucet/FaucetModal.tsx
-#: src/modules/dashboard/lists/ListBottomText.tsx
-#: src/modules/faucet/FaucetAssetsList.tsx
-#: src/modules/faucet/FaucetAssetsList.tsx
-#: src/modules/faucet/FaucetItemLoader.tsx
-#: src/modules/faucet/FaucetMobileItemLoader.tsx
-#: src/ui-config/menu-items/index.tsx
-msgid "Faucet"
-msgstr "Faucet"
+#: src/components/ContentWithTooltip.tsx
+msgid "Show details"
+msgstr "Mostrar detalles"
 
 #: src/components/MarketSwitcher.tsx
 msgid "Optimized for efficiency and risk by supporting blue-chip collateral assets"
@@ -906,11 +764,6 @@ msgstr ""
 #: src/components/transactions/Swap/actions/RepayWithCollateral/RepayWithCollateralActionsViaCoW.tsx
 #: src/components/transactions/Swap/actions/RepayWithCollateral/RepayWithCollateralActionsViaCoW.tsx
 msgid "Repay {0} with {1}"
-msgstr ""
-
-#: src/modules/sGho/SGhoDepositPanel.tsx
-#: src/modules/sGho/SGhoDepositPanel.tsx
-msgid "GHO Balance"
 msgstr ""
 
 #: src/layouts/SupportModal.tsx
@@ -946,16 +799,6 @@ msgstr "Reclamar {symbol}"
 msgid "Position swaps are disabled for this asset due to security reasons."
 msgstr ""
 
-#: pages/v3-migration.page.tsx
-msgid "Please connect your wallet to see migration tool."
-msgstr "Por favor conecta tu cartera para ver la herramienta de migración."
-
-#: src/hooks/useReserveActionState.tsx
-#: src/hooks/useReserveActionState.tsx
-#: src/modules/dashboard/lists/SupplyAssetsList/SupplyAssetsList.tsx
-msgid "{networkName} Faucet"
-msgstr "Faucet {networkName}"
-
 #: src/components/incentives/MerklIncentivesTooltipContent.tsx
 msgid "Protocol Incentives"
 msgstr ""
@@ -965,17 +808,12 @@ msgstr ""
 msgid "Watch wallet"
 msgstr ""
 
-#: src/modules/migration/MigrationBottomPanel.tsx
-msgid "This action will reduce health factor of V3 below liquidation threshold. Increase migrated collateral or reduce migrated borrow to continue."
-msgstr "Esta acción reducirá el factor de salud de V3 por debajo del umbral de liquidación. Aumenta la garantía migrada o reduce el préstamo migrado para continuar."
-
 #: src/components/transactions/Swap/errors/shared/GasEstimationError.tsx
 msgid "Gas estimation error"
 msgstr ""
 
-#: src/modules/reserve-overview/Gho/SavingsGho.tsx
-#: src/modules/sGho/SGhoDepositPanel.tsx
 #: src/modules/staking/GhoStakingPanel.tsx
+#: src/modules/stkGho/StkGhoWithdrawRow.tsx
 msgid "Instant"
 msgstr ""
 
@@ -991,22 +829,9 @@ msgstr "Este activo ha sido pausado debido a una decisión de la comunidad. El s
 msgid "Collateral is (mostly) the same currency that is being borrowed"
 msgstr "La garantía es (en su mayoría) el mismo activo que se está tomando prestado"
 
-#: src/modules/governance/proposal/VotersListModal.tsx
-#: src/modules/governance/proposal/VotersListModal.tsx
-msgid "Addresses ({0})"
-msgstr "Direcciones ({0})"
-
-#: src/modules/migration/MigrationBottomPanel.tsx
-msgid "I fully understand the risks of migrating."
-msgstr "Entiendo completamente los riesgos de migrar."
-
 #: src/ui-config/errorMapping.tsx
 msgid "The underlying asset cannot be rescued"
 msgstr "El activo base no puede ser rescatado"
-
-#: src/components/transactions/Swap/details/CollateralSwapDetails.tsx
-msgid "Supply balance after switch"
-msgstr "Balance del suministro después del cambio"
 
 #: src/components/infoTooltips/MigrationDisabledTooltip.tsx
 msgid "Asset cannot be migrated to {marketName} V3 Market due to E-mode restrictions. You can disable or manage E-mode categories in your <0>V3 Dashboard</0>"
@@ -1015,6 +840,10 @@ msgstr "Este activo no se puede migrar al mercado V3 de {marketName} debido a la
 #: src/modules/umbrella/UmbrellaHeader.tsx
 msgid "Stake your Aave aTokens or underlying assets to earn rewards. In case of a shortfall event, your stake may be slashed to cover the deficit."
 msgstr ""
+
+#: src/components/Warnings/BorrowDisabledWarning.tsx
+msgid "Borrowing is disabled due to an Aave community decision."
+msgstr "Tomar prestado está deshabilitado debido a una decisión de la comunidad de Aave."
 
 #: src/modules/staking/StakingPanel.tsx
 msgid "Aave per month"
@@ -1026,7 +855,6 @@ msgstr ""
 
 #: src/components/transactions/FlowCommons/TxModalDetails.tsx
 #: src/components/transactions/Swap/details/CollateralSwapDetails.tsx
-#: src/modules/history/actions/ActionDetails.tsx
 msgid "Collateralization"
 msgstr "Colateralización"
 
@@ -1044,6 +872,10 @@ msgstr "Deshabilitado"
 msgid "Estimated compounding interest rate, that is determined by Aave Governance. This rate may be changed over time depending on the need for the GHO supply to contract/expand."
 msgstr ""
 
+#: src/modules/help/HelpContent.tsx
+msgid "Setting"
+msgstr "Configuración"
+
 #: src/layouts/SupportModal.tsx
 msgid "Share my wallet address to help the support team resolve my issue"
 msgstr ""
@@ -1057,13 +889,9 @@ msgid "Withdrawing {symbol}"
 msgstr "Retirando {symbol}"
 
 #: src/components/transactions/FlowCommons/TxModalDetails.tsx
-#: src/modules/governance/RepresentativesInfoPanel.tsx
+#: src/components/transactions/Swap/details/CowCostsDetails.tsx
 msgid "None"
 msgstr "Ninguno"
-
-#: src/modules/history/actions/ActionDetails.tsx
-msgid "Unknown"
-msgstr ""
 
 #: src/components/transactions/Swap/actions/DebtSwap/DebtSwapActionsViaCoW.tsx
 msgid "Swapping {0} debt"
@@ -1073,22 +901,12 @@ msgstr ""
 msgid "We couldn't detect a wallet. Connect a wallet to stake and view your balance."
 msgstr ""
 
-#: src/modules/bridge/BridgeWrapper.tsx
-msgid "Destination"
-msgstr ""
-
-#: src/modules/sGho/SGhoDepositPanel.tsx
-#: src/modules/sGho/SGhoDepositPanel.tsx
 #: src/modules/staking/GhoStakingPanel.tsx
 #: src/modules/staking/GhoStakingPanel.tsx
 #: src/modules/staking/StakingPanel.tsx
 #: src/modules/staking/StakingPanel.tsx
 msgid "Reactivate cooldown period to unstake {0} {stakedToken}"
 msgstr "Reactivar el periodo de cooldown para unstakear {0} {stakedToken}"
-
-#: src/modules/dashboard/DashboardTopPanel.tsx
-msgid "Migrate to v3"
-msgstr "Migrar a V3"
 
 #: src/components/transactions/FlowCommons/Error.tsx
 msgid "Get support"
@@ -1098,22 +916,9 @@ msgstr ""
 msgid "The source chain time to finality is the main factor that determines the time to destination. <0>Learn more</0>"
 msgstr ""
 
-#: src/ui-config/menu-items/index.tsx
-msgid "Legacy Markets"
-msgstr ""
-
-#: src/modules/governance/DelegatedInfoPanel.tsx
-msgid "Learn more."
-msgstr "Aprende más."
-
 #: src/components/transactions/Supply/CollateralOptionsSelector.tsx
 msgid "Active"
 msgstr ""
-
-#: src/modules/migration/MigrationList.tsx
-#: src/modules/migration/MigrationList.tsx
-msgid "Current v2 balance"
-msgstr "Balance actual v2"
 
 #: src/components/infoTooltips/ReserveFactorTooltip.tsx
 msgid "Reserve factor is a percentage of interest which goes to a {0} that is controlled by Aave governance to promote ecosystem growth."
@@ -1131,14 +936,6 @@ msgstr "Operación no soportada"
 msgid "L2 Networks"
 msgstr ""
 
-#: src/modules/governance/RepresentativesInfoPanel.tsx
-msgid "Linked addresses"
-msgstr "Direcciones vinculadas"
-
-#: src/modules/governance/FormattedProposalTime.tsx
-msgid "on"
-msgstr "en"
-
 #: src/modules/dashboard/lists/SupplyAssetsList/SupplyAssetsList.tsx
 #: src/modules/dashboard/lists/SupplyAssetsList/SupplyAssetsList.tsx
 msgid "Assets to supply"
@@ -1147,6 +944,15 @@ msgstr "Activos a suministrar"
 #: src/modules/staking/StakingPanel.tsx
 msgid "Restake"
 msgstr "Restakear"
+
+#: src/modules/abpt/GetAbptContent.tsx
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "Return ABPT V2"
+msgstr "Devolver ABPT V2"
+
+#: src/modules/help/HelpContent.tsx
+msgid "No partner, no fee"
+msgstr "Sin socio ni comisión"
 
 #: src/components/transactions/CancelCowOrder/CancelCowOrderActions.tsx
 msgid "Sending cancel..."
@@ -1165,18 +971,20 @@ msgid "This asset is frozen due to an Aave Protocol Governance decision. On the 
 msgstr "Este activo está congelado debido a una decisión del Gobierno del Protocolo Aave. El 20 de diciembre de 2022, renFIL ya no será compatible y no se podrá conectar de nuevo a su red nativa. Se recomienda retirar las posiciones de suministro y pagar las posiciones de préstamo para que renFIL se pueda convertir de nuevo a FIL antes de la fecha límite. Después de esta fecha, ya no será posible convertir renFIL a FIL. <0>Más detalles</0>"
 
 #: src/modules/dashboard/lists/SupplyAssetsList/SupplyAssetsList.tsx
-#: src/modules/migration/MigrationList.tsx
 msgid "Assets"
 msgstr "Activos"
 
-#: src/components/transactions/DelegationTxsWrapper.tsx
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "Slippage tolerance"
+msgstr "Tolerancia al deslizamiento"
+
 #: src/components/transactions/TxActionsWrapper.tsx
 msgid "Read-only mode. Connect to a wallet to perform transactions."
 msgstr "Modo de solo lectura. Conéctate a una cartera para realizar transacciones."
 
-#: src/modules/governance/FormattedProposalTime.tsx
-msgid "ends"
-msgstr "finaliza"
+#: src/modules/help/HelpContent.tsx
+msgid "Staking cooldown"
+msgstr "Cooldown de staking"
 
 #: src/hooks/useReserveActionState.tsx
 msgid "Borrowing is unavailable because you’ve enabled Efficiency Mode (E-Mode) for {0} category. To manage E-Mode categories visit your <0>Dashboard</0>."
@@ -1199,9 +1007,10 @@ msgstr "{tooltipText}"
 msgid "Swapping {0} collateral"
 msgstr ""
 
-#: src/components/infoTooltips/SuperFestTooltip.tsx
-msgid "Rewards can be claimed through"
-msgstr ""
+#: src/modules/abpt/GetAbptContent.tsx
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "Minimum received"
+msgstr "Mínimo a recibir"
 
 #: pages/500.page.tsx
 msgid "Sorry, an unexpected error happened. In the meantime you may try reloading the page, or come back later."
@@ -1222,17 +1031,13 @@ msgstr ""
 msgid "Unstake window"
 msgstr "Ventana de unstakeo"
 
-#: src/modules/reserve-overview/graphs/MeritApyGraphContainer.tsx
-msgid "Reload"
-msgstr "Recargar"
-
-#: src/layouts/components/NavItems.tsx
-#: src/modules/reserve-overview/Gho/SavingsGho.tsx
-#: src/modules/reserve-overview/Gho/SavingsGho.tsx
-#: src/modules/sGho/SGhoDepositPanel.tsx
 #: src/modules/staking/GhoStakingPanel.tsx
 msgid "sGHO"
 msgstr ""
+
+#: src/modules/help/HelpContent.tsx
+msgid "Help links lead to this page instead of Aave's documentation."
+msgstr "Los enlaces de ayuda llevan a esta página en lugar de a la documentación de Aave."
 
 #: src/components/transactions/Swap/modals/SwapModal.tsx
 msgid "Please connect your wallet to swap tokens."
@@ -1245,6 +1050,10 @@ msgstr "Este activo no se puede migrar al mercado v3 de {marketName}, ya que el 
 #: src/components/transactions/Warnings/SupplyCapWarning.tsx
 msgid "Maximum amount available to supply is limited because protocol supply cap is at {0}%."
 msgstr "La cantidad máxima disponible para suministrar está limitada porque el límite de suministro del protocolo está al {0}%."
+
+#: src/modules/stkGho/StkGhoDepositRow.tsx
+msgid "Available to deposit:"
+msgstr ""
 
 #: src/components/transactions/CollateralChange/CollateralChangeModalContent.tsx
 msgid "E-Mode required"
@@ -1270,22 +1079,19 @@ msgstr ""
 msgid "All done"
 msgstr ""
 
-#: src/components/Warnings/OffboardingWarning.tsx
-msgid "This asset is planned to be offboarded due to an Aave Protocol Governance decision. <0>More details</0>"
-msgstr "Está previsto que este activo se desvincule debido a una decisión del Gobierno del Protocolo Aave. <0>Más detalles</0>"
-
 #: src/components/transactions/StakeCooldown/StakeCooldownModalContent.tsx
-#: src/modules/reserve-overview/Gho/SavingsGho.tsx
-#: src/modules/sGho/SavingsGhoCard.tsx
-#: src/modules/sGho/SGhoDepositPanel.tsx
 #: src/modules/staking/GhoStakingPanel.tsx
 #: src/modules/staking/StakingPanel.tsx
+#: src/modules/stkGho/StkGhoWithdrawRow.tsx
 #: src/modules/umbrella/StakeCooldownModalContent.tsx
 msgid "Cooldown period"
 msgstr "Periodo de cooldown"
 
+#: src/modules/help/HelpContent.tsx
+msgid "Umbrella staking"
+msgstr "Staking en Umbrella"
+
 #: src/components/transactions/FlowCommons/TxModalDetails.tsx
-#: src/modules/migration/HFChange.tsx
 msgid "Liquidation at"
 msgstr "Liquidación en"
 
@@ -1301,21 +1107,15 @@ msgstr ""
 msgid "You have assets with zero LTV that are blocking this operation. Please withdraw them or disable them as collateral first."
 msgstr ""
 
-#: src/components/incentives/MeritIncentivesTooltipContent.tsx
-#: src/components/incentives/MeritIncentivesTooltipContent.tsx
+#: src/components/infoTooltips/SwapFeeTooltip.tsx
+msgid "This interface adds no fee to CoW swaps. <0>Learn more.</0>"
+msgstr "Esta interfaz no cobra comisión por los intercambios con CoW. <0>Más información.</0>"
+
 #: src/components/incentives/MerklIncentivesTooltipContent.tsx
 #: src/components/incentives/MerklIncentivesTooltipContent.tsx
 #: src/components/incentives/MerklIncentivesTooltipContent.tsx
-#: src/components/MarketSwitcher.tsx
-#: src/components/transactions/DelegationTxsWrapper.tsx
-#: src/components/transactions/DelegationTxsWrapper.tsx
-#: src/components/transactions/DelegationTxsWrapper.tsx
-#: src/components/transactions/DelegationTxsWrapper.tsx
-#: src/components/transactions/DelegationTxsWrapper.tsx
 #: src/components/transactions/FlowCommons/ApprovalMethodToggleButton.tsx
 #: src/components/transactions/FlowCommons/ApprovalMethodToggleButton.tsx
-#: src/components/transactions/GovDelegation/GovDelegationModalContent.tsx
-#: src/components/transactions/GovDelegation/GovDelegationModalContent.tsx
 #: src/components/transactions/StakeCooldown/StakeCooldownModalContent.tsx
 #: src/components/transactions/StakeCooldown/StakeCooldownModalContent.tsx
 #: src/components/transactions/Swap/inputs/primitives/SwapAssetInput.tsx
@@ -1328,16 +1128,19 @@ msgstr ""
 #: src/layouts/TopBarNotify.tsx
 #: src/modules/dashboard/DashboardEModeButton.tsx
 #: src/modules/reserve-overview/ReserveTopDetailsWrapper.tsx
-#: src/modules/staking/SavingsGhoProgram.tsx
 #: src/modules/umbrella/StakeCooldownModalContent.tsx
 #: src/modules/umbrella/StakeCooldownModalContent.tsx
 #: src/modules/umbrella/UmbrellaMarketSwitcher.tsx
 msgid "{0}"
 msgstr "{0}"
 
-#: src/layouts/AppFooter.tsx
-msgid "Manage analytics"
-msgstr "Administrar analíticas"
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "The transaction was mined, but it did not move the expected tokens. If you use a Safe, check the transaction there."
+msgstr "La transacción se incluyó en un bloque, pero no movió los tokens esperados. Si usas un Safe, comprueba la transacción allí."
+
+#: src/components/transactions/Swap/warnings/postInputs/ZeroLTVDestinationWarning.tsx
+msgid "{0} has a Loan-to-Value of 0, so it will not be enabled as collateral automatically after the swap."
+msgstr ""
 
 #: src/components/AssetCategoryMultiselect.tsx
 #: src/components/MarketAssetCategoryFilter.tsx
@@ -1378,10 +1181,9 @@ msgstr "Stakear"
 msgid "Not enough balance on your wallet"
 msgstr "No hay suficiente balance en tu cartera"
 
-#: src/modules/sGho/SavingsGhoCard.tsx
-#: src/modules/sGho/SGhoDepositPanel.tsx
 #: src/modules/staking/GetGhoToken.tsx
 #: src/modules/staking/GhoStakingPanel.tsx
+#: src/modules/stkGho/StkGhoDepositRow.tsx
 msgid "Get GHO"
 msgstr "Obtener GHO"
 
@@ -1389,11 +1191,12 @@ msgstr "Obtener GHO"
 #: src/components/transactions/Repay/RepayTypeSelector.tsx
 #: src/components/transactions/SavingsGho/SavingsGhoModalDepositContent.tsx
 #: src/components/transactions/Stake/StakeModalContent.tsx
-#: src/components/transactions/StakingMigrate/StakingMigrateModalContent.tsx
 #: src/components/transactions/Supply/SupplyModalContent.tsx
 #: src/components/transactions/Supply/SupplyModalContent.tsx
+#: src/modules/abpt/GetAbptContent.tsx
+#: src/modules/abpt/GetAbptContent.tsx
+#: src/modules/abpt/GetAbptContent.tsx
 #: src/modules/dashboard/lists/SupplyAssetsList/SupplyAssetsList.tsx
-#: src/modules/faucet/FaucetAssetsList.tsx
 #: src/modules/umbrella/UmbrellaModalContent.tsx
 msgid "Wallet balance"
 msgstr "Balance de la cartera"
@@ -1402,29 +1205,32 @@ msgstr "Balance de la cartera"
 msgid "Borrow balance after repay"
 msgstr "Balance tomado prestado tras pagar"
 
-#: src/modules/migration/MigrationLists.tsx
-msgid "Supplied assets"
-msgstr ""
-
 #: src/components/transactions/Warnings/DebtCeilingWarning.tsx
 msgid "Protocol debt ceiling is at 100% for this asset. Further borrowing against this asset is unavailable."
 msgstr "El límite de deuda del protocolo está al 100% para este activo. No es posible tomar más prestado usando este activo como garantía."
 
-#: src/modules/migration/StETHMigrationWarning.tsx
-msgid "stETH tokens will be migrated to Wrapped stETH using Lido Protocol wrapper which leads to supply balance change after migration: {0}"
-msgstr "Los tokens stETH se migrarán a Wrapped stETH usando el wrapper del protocolo de Lido, lo que provoca un cambio en el balance de suministro después de la migración: {0}"
-
 #: src/components/transactions/Bridge/BridgeDestinationInput.tsx
 msgid "Use connected account"
 msgstr ""
+
+#: src/modules/help/HelpContent.tsx
+msgid "In isolation mode, you cannot supply other assets as collateral. A global debt ceiling limits the borrowing power of the isolated asset. To exit isolation mode, disable the isolated asset as collateral before borrowing another asset."
+msgstr "En isolation mode, no puedes suministrar otros activos como garantía. Un límite de deuda global limita la capacidad de préstamo del activo aislado. Para salir del isolation mode, deshabilita el activo aislado como garantía antes de tomar prestado otro activo."
 
 #: src/components/infoTooltips/LiquidationThresholdTooltip.tsx
 msgid "This represents the threshold at which a borrow position will be considered undercollateralized and subject to liquidation for each collateral. For example, if a collateral has a liquidation threshold of 80%, it means that the position will be liquidated when the debt value is worth 80% of the collateral value."
 msgstr "Esto representa el umbral en el que un préstamo será considerado sin garantía suficiente y sujeto a la liquidación de la misma. Por ejemplo, si una garantía tiene un umbral de liquidación del 80 %, significa que el préstamo será liquidado cuando el valor de la deuda alcanze el 80% del valor de la garantía."
 
 #: src/components/isolationMode/IsolatedBadge.tsx
+#: src/components/transactions/Emode/EmodeModalContent.tsx
+#: src/components/transactions/Emode/EmodeModalContent.tsx
+#: src/components/transactions/Supply/CollateralOptionsSelector.tsx
 msgid "Isolated"
 msgstr "Aislado"
+
+#: src/modules/help/HelpContent.tsx
+msgid "Fees and positive slippage"
+msgstr "Comisiones y deslizamiento positivo"
 
 #: src/components/transactions/Supply/CollateralOptionsSelector.tsx
 msgid "Borrow:"
@@ -1434,22 +1240,13 @@ msgstr ""
 msgid "Switching E-Mode"
 msgstr "Cambiando E-Mode"
 
-#: src/modules/governance/FormattedProposalTime.tsx
-msgid "Expires"
-msgstr "Caduca"
-
 #: src/components/Warnings/StETHCollateralWarning.tsx
 msgid "Due to internal stETH mechanics required for rebasing support, it is not possible to perform a collateral switch where stETH is the source token."
 msgstr "Debido a mecánicas internas de stETH requeridas para el soporte del rebase, no es posible realizar un cambio de garantía donde stETH es el token de origen."
 
-#: src/components/transactions/DelegationTxsWrapper.tsx
 #: src/components/transactions/TxActionsWrapper.tsx
 msgid "Wrong Network"
 msgstr "Red incorrecta"
-
-#: src/components/incentives/MerklIncentivesTooltipContent.tsx
-msgid "Merkl rewards are claimed through the"
-msgstr ""
 
 #: src/components/transactions/Stake/StakeActions.tsx
 #: src/layouts/components/NavItems.tsx
@@ -1458,11 +1255,6 @@ msgstr ""
 #: src/modules/umbrella/UmbrellaHeader.tsx
 msgid "Staking"
 msgstr "Staking"
-
-#: src/components/transactions/GovDelegation/GovDelegationModalContent.tsx
-#: src/components/transactions/GovRepresentatives/GovRepresentativesModalContent.tsx
-msgid "Enter ETH address"
-msgstr "Introduce la dirección ETH"
 
 #: src/components/transactions/ClaimRewards/ClaimRewardsActions.tsx
 #: src/modules/umbrella/UmbrellaClaimActions.tsx
@@ -1478,21 +1270,17 @@ msgstr "LTV actual"
 msgid "Market"
 msgstr "Mercado"
 
-#: src/components/incentives/EthenaIncentivesTooltipContent.tsx
-msgid "Learn more about Ethena Rewards program"
-msgstr ""
-
 #: src/components/transactions/Swap/inputs/primitives/SwapAssetInput.tsx
 msgid "{popularSectionTitle}"
 msgstr ""
 
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "The pool cannot take this amount"
+msgstr "El pool no puede aceptar este importe"
+
 #: src/components/transactions/ClaimRewards/RewardsSelect.tsx
 msgid "Rewards to claim"
 msgstr ""
-
-#: src/components/transactions/GovVote/GovVoteModalContent.tsx
-msgid "No voting power"
-msgstr "Sin poder de voto"
 
 #: src/modules/dashboard/lists/SupplyAssetsList/SupplyAssetsList.tsx
 #: src/modules/dashboard/lists/SupplyAssetsList/SupplyAssetsListItem.tsx
@@ -1500,9 +1288,9 @@ msgstr "Sin poder de voto"
 msgid "Can be collateral"
 msgstr "Puede ser garantía"
 
-#: src/modules/sGho/SGhoDepositPanel.tsx
 #: src/modules/staking/GhoStakingPanel.tsx
 #: src/modules/staking/StakingPanel.tsx
+#: src/modules/stkGho/StkGhoWithdrawRow.tsx
 msgid "Claimable AAVE"
 msgstr "AAVE Reclamable"
 
@@ -1530,12 +1318,6 @@ msgstr "Modo E"
 msgid "This will cancel the order via an on-chain transaction. Note that the order will not be marked as cancelled in the CoW Protocol system, but will remain open and expire naturally. Keep in mind that a solver may already have filled your order."
 msgstr ""
 
-#: src/modules/history/actions/ActionDetails.tsx
-#: src/modules/history/actions/ActionDetails.tsx
-#: src/modules/history/actions/ActionDetails.tsx
-msgid "Expired"
-msgstr ""
-
 #: src/components/transactions/Swap/errors/shared/GasEstimationError.tsx
 #: src/components/transactions/Warnings/ParaswapErrorDisplay.tsx
 msgid "Tip: Try increasing slippage or reduce input amount"
@@ -1549,13 +1331,13 @@ msgstr ""
 msgid "Comparing best rates..."
 msgstr ""
 
+#: src/modules/help/HelpContent.tsx
+msgid "What positive slippage is"
+msgstr "Qué es el deslizamiento positivo"
+
 #: src/components/transactions/Supply/SupplyModalContent.tsx
 msgid "This will require two separate transactions: one to change E-Mode and one to supply."
 msgstr ""
-
-#: src/components/transactions/GovDelegation/GovDelegationModalContent.tsx
-msgid "Recipient address"
-msgstr "Dirección del destinatario"
 
 #: src/components/transactions/Swap/inputs/primitives/SwapAssetInput.tsx
 msgid "No results found."
@@ -1564,12 +1346,6 @@ msgstr ""
 #: src/components/transactions/Warnings/AAVEWarning.tsx
 msgid "staking view"
 msgstr "vista de stakeo"
-
-#: src/modules/migration/MigrationList.tsx
-#: src/modules/migration/MigrationList.tsx
-#: src/modules/migration/MigrationListMobileItem.tsx
-msgid "APY change"
-msgstr "Cambio de APY"
 
 #: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsList.tsx
 #: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsListMobileItem.tsx
@@ -1580,10 +1356,6 @@ msgstr "APY, variable"
 #: src/modules/dashboard/LiquidationRiskParametresModal/LiquidationRiskParametresModal.tsx
 msgid "If the health factor goes below 1, the liquidation of your collateral might be triggered."
 msgstr "Si el factor de salud se encuentra por debajo de 1, la liquidación de tu colateral puede ser activada."
-
-#: src/modules/sGho/SGhoDepositPanel.tsx
-msgid "Current APY"
-msgstr ""
 
 #: src/ui-config/errorMapping.tsx
 msgid "You cancelled the transaction."
@@ -1596,10 +1368,6 @@ msgstr "Información de préstamo"
 #: src/ui-config/errorMapping.tsx
 msgid "Invalid return value of the flashloan executor function"
 msgstr "Valor de retorno inválido en la función executor del préstamo flash"
-
-#: src/components/infoTooltips/KernelAirdropTooltip.tsx
-msgid "Learn more about the Kernel points distribution"
-msgstr ""
 
 #: src/components/transactions/Swap/modals/DebtSwapModal.tsx
 msgid "Please connect your wallet to swap debt."
@@ -1618,16 +1386,7 @@ msgstr ""
 msgid "Asset can be only used as collateral in isolation mode with limited borrowing power. To enter isolation mode, disable all other collateral."
 msgstr "Este activo solo se puede utilizar como garantía en isolation mode con poder de préstamo limitado. Para entrar en el isolation mode, deshabilita todas las demás garantías."
 
-#: src/modules/bridge/BridgeWrapper.tsx
-msgid "View all"
-msgstr ""
-
-#: src/modules/sGho/SGhoHeader.tsx
-msgid "Weekly Rewards"
-msgstr ""
-
 #: src/components/transactions/CollateralChange/CollateralChangeActions.tsx
-#: src/components/transactions/Faucet/FaucetActions.tsx
 msgid "Pending..."
 msgstr "Pendiente..."
 
@@ -1640,10 +1399,6 @@ msgstr "Balance de la cartera"
 #: src/components/transactions/StakeRewardClaimRestake/StakeRewardClaimRestakeModalContent.tsx
 msgid "Amount claimable"
 msgstr "Cantidad reclamable"
-
-#: src/components/incentives/MeritIncentivesTooltipContent.tsx
-msgid "{remainingCustomMessage}"
-msgstr ""
 
 #: src/modules/reserve-overview/ReserveFactorOverview.tsx
 msgid "Collector Contract"
@@ -1674,19 +1429,29 @@ msgstr "La cantidad máxima disponible para tomar prestado contra este activo es
 msgid "Email"
 msgstr ""
 
-#: src/components/incentives/MeritIncentivesTooltipContent.tsx
-#: src/components/incentives/MeritIncentivesTooltipContent.tsx
-msgid "here"
-msgstr ""
+#: pages/safety-module.page.tsx
+#: src/modules/abpt/GetAbptContent.tsx
+#: src/modules/abpt/GetAbptContent.tsx
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "Return ABPT v1"
+msgstr "Devolver ABPT v1"
 
 #: src/modules/staking/StakingPanel.tsx
 #: src/modules/umbrella/UnstakeModal.tsx
 msgid "Unstake"
 msgstr "Unstakear"
 
-#: src/modules/governance/proposal/ProposalOverview.tsx
-msgid "Proposal overview"
-msgstr "Resumen de la propuesta"
+#: src/modules/help/HelpContent.tsx
+msgid "100% to you"
+msgstr "100% para ti"
+
+#: src/modules/stkGho/StkGhoWithdrawRow.tsx
+msgid "stkGHO"
+msgstr ""
+
+#: src/modules/help/HelpContent.tsx
+msgid "Ampleforth (AMPL)"
+msgstr "Ampleforth (AMPL)"
 
 #: src/components/infoTooltips/DebtCeilingMaxedTooltip.tsx
 msgid "Protocol debt ceiling is at 100% for this asset. Futher borrowing against this asset is unavailable."
@@ -1697,22 +1462,20 @@ msgid "Favourites"
 msgstr ""
 
 #: src/components/AssetCategoryMultiselect.tsx
-#: src/modules/history/HistoryFilterMenu.tsx
 msgid "Reset"
 msgstr "Restablecer"
 
-#: src/modules/history/actions/ActionDetails.tsx
-msgid "disabled"
-msgstr "deshabilitado"
-
 #: src/components/transactions/SavingsGho/SavingsGhoDepositModal.tsx
-#: src/modules/sGho/SavingsGhoCard.tsx
 msgid "Deposit GHO"
 msgstr ""
 
-#: src/modules/reserve-overview/Gho/GhoReserveConfiguration.tsx
-msgid "Website"
-msgstr "Página web"
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "ABPT V2 is the token of the Balancer pool with 80% AAVE and 20% wstETH. Put in AAVE, wstETH or both to get it, then stake it in the Safety Module."
+msgstr "ABPT V2 es el token del pool de Balancer con un 80 % de AAVE y un 20 % de wstETH. Deposita AAVE, wstETH o ambos para obtenerlo y luego haz staking en el módulo de seguridad."
+
+#: src/components/transactions/Emode/EmodeModalContent.tsx
+msgid "Only the listed collateral contributes borrowing power in this category — other collateral you hold will have 0% LTV while it's active."
+msgstr ""
 
 #: src/components/incentives/MerklIncentivesTooltipContent.tsx
 msgid "Protocol APY"
@@ -1723,21 +1486,12 @@ msgstr ""
 #: src/components/transactions/Withdraw/WithdrawTypeSelector.tsx
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListItem.tsx
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListMobileItem.tsx
-#: src/modules/history/actions/ActionDetails.tsx
-#: src/modules/history/HistoryFilterMenu.tsx
-#: src/modules/reserve-overview/Gho/SavingsGho.tsx
-#: src/modules/sGho/SavingsGhoCard.tsx
-#: src/modules/sGho/SGhoDepositPanel.tsx
-#: src/modules/sGho/SGhoDepositPanel.tsx
 #: src/modules/staking/GhoStakingPanel.tsx
 #: src/modules/staking/GhoStakingPanel.tsx
+#: src/modules/stkGho/StkGhoWithdrawRow.tsx
 #: src/modules/umbrella/helpers/StakingDropdown.tsx
 msgid "Withdraw"
 msgstr "Retirar"
-
-#: src/modules/governance/DelegatedInfoPanel.tsx
-msgid "Revoke power"
-msgstr "Revocar poder"
 
 #: src/components/infoTooltips/MigrationDisabledTooltip.tsx
 msgid "Underlying asset does not exist in {marketName} v3 Market, hence this position cannot be migrated."
@@ -1755,17 +1509,9 @@ msgstr "Stakea ABPT"
 msgid "The weighted average of APY for all borrowed assets, including incentives."
 msgstr "El promedio ponderado de APY para todos los activos prestados, incluidos los incentivos."
 
-#: src/modules/bridge/BridgeWrapper.tsx
-#: src/modules/history/HistoryWrapper.tsx
-msgid "Please connect your wallet to view transaction history."
-msgstr "Por favor conecta tu cartera para ver el historial de transacciones."
-
-#: src/modules/governance/proposal/VotersListContainer.tsx
-#: src/modules/governance/proposal/VotersListModal.tsx
-#: src/modules/governance/proposal/VotersListModal.tsx
-#: src/modules/governance/proposal/VotersListModal.tsx
-msgid "Votes"
-msgstr "Votos"
+#: src/modules/stkGho/StkGhoSavingsRate.tsx
+msgid "stkGHO Savings Rate"
+msgstr ""
 
 #: src/layouts/AppHeader.tsx
 msgid "Disable fork"
@@ -1775,7 +1521,6 @@ msgstr "Deshabilitar fork"
 msgid "Borrow apy"
 msgstr "Apy préstamo"
 
-#: src/components/infoTooltips/SwapFeeTooltip.tsx
 #: src/components/transactions/Bridge/BridgeFeeTokenSelector.tsx
 msgid "Fee"
 msgstr ""
@@ -1784,8 +1529,11 @@ msgstr ""
 msgid "Participating in staking {symbol} gives annualized rewards. Your wallet balance is the sum of your aTokens and underlying assets. The breakdown to stake is below"
 msgstr ""
 
+#: src/modules/help/HelpContent.tsx
+msgid "Fees: none on supply, borrow, repay, withdraw, staking and CoW swaps. ParaSwap swaps carry a 0.01% fee to cp0x, which makes ParaSwap's contract give you all positive slippage. The original Aave interface adds 0.15% or 0.25% to CoW swaps and on ParaSwap routes takes the positive slippage, up to 1% of the quote. <0>Fees and positive slippage</0>"
+msgstr "Comisiones: ninguna por depósitos, préstamos, reembolsos, retiros, staking ni intercambios con CoW. Los intercambios con ParaSwap tienen una comisión del 0.01% para cp0x. Con ella, el contrato de ParaSwap te entrega todo el deslizamiento positivo. La interfaz original de Aave añade un 0.15% o un 0.25% a los intercambios con CoW y, en las rutas de ParaSwap, retiene el deslizamiento positivo hasta el 1% del importe cotizado. <0>Comisiones y deslizamiento positivo</0>"
+
 #: src/components/transactions/Swap/details/CollateralSwapDetails.tsx
-#: src/modules/migration/MigrationListMobileItem.tsx
 #: src/modules/reserve-overview/ReserveEModePanel.tsx
 #: src/modules/reserve-overview/SupplyInfo.tsx
 msgid "Liquidation threshold"
@@ -1795,29 +1543,25 @@ msgstr "Umbral de liquidación"
 msgid "A temporary contract will be used to execute the trade. Your wallet may show a warning for approving a new or empty address."
 msgstr ""
 
-#: src/components/infoTooltips/SpkAirdropTooltip.tsx
-msgid "This asset is eligible for SPK incentive program. Aave Labs does not guarantee the program and accepts no liability."
-msgstr ""
-
 #: src/components/transactions/CollateralChange/CollateralChangeModalContent.tsx
 msgid "Enabling this asset as collateral increases your borrowing power and Health Factor. However, it can get liquidated if your health factor drops below 1."
 msgstr "Habilitar este activo como garantía aumenta tu poder préstamo y el factor de salud. Sin embargo, puede ser liquidado si tu factor de salud cae por debajo de 1."
-
-#: src/modules/migration/MigrationBottomPanel.tsx
-msgid "This action will reduce V2 health factor below liquidation threshold. retain collateral or migrate borrow position to continue."
-msgstr "Esta acción reducirá el factor de salud V2 por debajo del umbral de liquidación. Mantén la garantía o migra la posición de préstamo para continuar."
 
 #: src/components/transactions/FlowCommons/ApprovalMethodToggleButton.tsx
 msgid "{currentMethod}"
 msgstr "{currentMethod}"
 
-#: src/modules/bridge/BridgeTransactionListItem.tsx
-msgid "View TX"
-msgstr ""
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "Loading…"
+msgstr "Cargando…"
 
 #: src/modules/staking/GetABPTokenModal.tsx
 msgid "The Aave Balancer Pool Token (ABPT) is a liquidity pool token. You can receive ABPT by depositing a combination of AAVE + wstETH in the Balancer liquidity pool. You can then stake your BPT in the Safety Module to secure the protocol and earn Safety Incentives."
 msgstr "El Aave Balancer Pool Token (ABPT) es un token de pool de liquidez. Puedes recibir ABPT depositando una combinación de AAVE + wstETH en el pool de liquidez de Balancer. Luego puedes stakear tu BPT en el módulo de seguridad para asegurar el protocolo y ganar incentivos de seguridad."
+
+#: src/modules/help/HelpContent.tsx
+msgid "No option gives you all of the positive slippage without a fee: ParaSwap's half is fixed in its contract. We chose the fixed fee because it leaves you more whenever positive slippage is above 0.02% of the swap; below that, you get at most 0.01% less than with the 50% option."
+msgstr "Ninguna opción te entrega todo el deslizamiento positivo sin comisión. La mitad que recibe ParaSwap está fijada en su contrato. Elegimos la comisión fija porque recibes más cuando el deslizamiento positivo supera el 0.02% del intercambio. Por debajo de ese umbral, recibes como máximo un 0.01% menos que con la opción del 50%."
 
 #: src/components/transactions/ClaimRewards/ClaimRewardsModalContent.tsx
 #: src/components/transactions/ClaimRewards/ClaimRewardsModalContent.tsx
@@ -1833,51 +1577,45 @@ msgstr "Retirando"
 msgid "Execution fee"
 msgstr ""
 
-#: src/modules/governance/proposal/VotingResults.tsx
-#: src/modules/governance/proposal/VotingResults.tsx
-msgid "Not reached"
-msgstr "No alcanzado"
+#: src/modules/help/HelpContent.tsx
+msgid "No tracking."
+msgstr "Sin seguimiento."
+
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "Switch to Ethereum"
+msgstr "Cambiar a Ethereum"
+
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "The Balancer pool behind ABPT V2 is in recovery mode. You can still join it, and the proportional exit stays available."
+msgstr "El pool de Balancer de ABPT V2 está en modo de recuperación. Todavía puedes depositar y la retirada proporcional sigue disponible."
 
 #: src/components/transactions/Swap/inputs/shared/SwitchSlippageSelector.tsx
 msgid "Auto"
-msgstr ""
-
-#: src/modules/bridge/BridgeWrapper.tsx
-msgid "Age"
 msgstr ""
 
 #: src/components/transactions/CollateralChange/CollateralChangeActions.tsx
 msgid "Disable {symbol} as collateral"
 msgstr "Desactivar {symbol} como garantía"
 
-#: src/modules/governance/proposal/VotingResults.tsx
-msgid "Differential"
-msgstr "Diferencial"
-
 #: src/ui-config/errorMapping.tsx
 msgid "Invalid signature"
 msgstr "Firma inválida"
-
-#: src/modules/governance/proposal/VotingResults.tsx
-msgid "State"
-msgstr "Estado"
 
 #: src/modules/umbrella/NoStakeAssets.tsx
 msgid "There are no stake assets configured for this market"
 msgstr ""
 
-#: src/modules/governance/proposal/ProposalLifecycle.tsx
-#: src/modules/governance/proposal/ProposalLifecycleCache.tsx
-msgid "Proposal details"
-msgstr "Detalles de la propuesta"
-
-#: src/components/incentives/MeritIncentivesTooltipContent.tsx
-msgid "Visit <0><1>https://aave.self.xyz/</1></0> to get started with Self’s ZK-powered proof-of-humanity authentication."
+#: src/modules/stkGho/StkGhoCard.tsx
+msgid "Legacy Savings GHO (stkGHO)"
 msgstr ""
 
 #: src/components/transactions/Supply/CollateralOptionsSelector.tsx
 msgid "See {0} more"
 msgstr ""
+
+#: src/modules/help/HelpContent.tsx
+msgid "50% to ParaSwap, 50% to the interface"
+msgstr "50% para ParaSwap y 50% para la interfaz"
 
 #: src/components/transactions/Emode/EmodeModalContent.tsx
 msgid "Cannot switch to this category"
@@ -1902,15 +1640,17 @@ msgstr "Staking APR"
 msgid "Health factor is lesser than the liquidation threshold"
 msgstr "El factor de salud es menor que el umbral de liquidación"
 
-#: src/modules/staking/SavingsGhoProgram.tsx
-msgid "stkGHO is now Savings GHO"
-msgstr ""
-
+#: src/components/transactions/Emode/EmodeModalContent.tsx
 #: src/components/transactions/Emode/EmodeModalContent.tsx
 #: src/components/transactions/FlowCommons/TxModalDetails.tsx
 #: src/modules/dashboard/DashboardEModeButton.tsx
 msgid "Enabled"
 msgstr "Habilitado"
+
+#: src/modules/abpt/GetAbptContent.tsx
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "Could not load pool data."
+msgstr "No se pudieron cargar los datos del pool."
 
 #: src/components/transactions/Supply/CollateralOptionsSelector.tsx
 #: src/components/transactions/Supply/CollateralOptionsSelector.tsx
@@ -1925,12 +1665,10 @@ msgstr "Fondos en el Módulo de Seguridad"
 msgid "If the error continues to happen,<0/> you may report it to this"
 msgstr "Si el error persiste, <0/> podrías reportarlo a esto"
 
-#: src/modules/markets/MarketAssetsListContainer.tsx
-msgid "Show Frozen or paused assets"
-msgstr "Mostrar activos congelados o pausados"
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "Some pool data could not be read. Retrying…"
+msgstr "No se pudieron leer algunos datos del pool. Reintentando…"
 
-#: src/modules/reserve-overview/Gho/SavingsGho.tsx
-#: src/modules/sGho/SGhoDepositPanel.tsx
 #: src/modules/staking/GhoStakingPanel.tsx
 #: src/modules/staking/StakingPanel.tsx
 #: src/modules/umbrella/AmountSharesItem.tsx
@@ -1940,10 +1678,6 @@ msgstr "Cantidad en cooldown"
 #: src/modules/umbrella/helpers/SharesTooltip.tsx
 msgid "Shares are Umbrella Stake Tokens you receive when staking. They represent your ownership in the pool, and the amount of underlying you can redeem depends on the current exchange rate between shares and the underlying."
 msgstr ""
-
-#: src/modules/migration/MigrationList.tsx
-msgid "Liquidation Threshold"
-msgstr "Umbral de liquidación"
 
 #: src/modules/markets/MarketsTopPanel.tsx
 msgid "Total available"
@@ -1969,12 +1703,16 @@ msgstr ""
 msgid "Protocol borrow cap is at 100% for this asset. Further borrowing unavailable."
 msgstr "El límite de préstamo del protocolo está al 100% para este activo. No es posible tomar más prestado."
 
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "ABPT v1 is the legacy Aave Balancer pool token (80% AAVE, 20% WETH). Returning it gives AAVE and WETH in the pool's proportion. Staked ABPT v1 must first be unstaked in the Safety Module; it has no cooldown."
+msgstr "ABPT v1 es el token del pool original de Aave en Balancer (80 % de AAVE y 20 % de WETH). Al devolverlo, recibes AAVE y WETH en la proporción del pool. Si tienes ABPT v1 en staking, primero debes retirarlo del módulo de seguridad. No hay periodo de espera."
+
 #: src/components/transactions/Emode/EmodeActions.tsx
 msgid "Disabling E-Mode"
 msgstr "Desactivando E-Mode"
 
-#: src/modules/history/HistoryWrapper.tsx
-msgid "This list may not include all your swaps."
+#: src/components/MarketSwitcher.tsx
+msgid "Legacy"
 msgstr ""
 
 #: src/ui-config/errorMapping.tsx
@@ -1984,10 +1722,6 @@ msgstr "La dirección del proveedor del pool no esta registrada"
 #: src/components/infoTooltips/SupplyCapMaxedTooltip.tsx
 msgid "Protocol supply cap at 100% for this asset. Further supply unavailable."
 msgstr "El límite de suministro del protocolo está al 100% para este activo. No es posible suministrar más."
-
-#: src/components/transactions/GovRepresentatives/GovRepresentativesModalContent.tsx
-msgid "Can't validate the wallet address. Try again."
-msgstr "No se puede validar la dirección de la cartera. Vuelve a intentarlo."
 
 #: src/components/transactions/Bridge/BridgeModalContent.tsx
 msgid "GHO balance"
@@ -1999,20 +1733,34 @@ msgstr ""
 #: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsListMobileItem.tsx
 #: src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsListItem.tsx
 #: src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsListItem.tsx
-#: src/modules/history/actions/ActionDetails.tsx
-#: src/modules/history/HistoryFilterMenu.tsx
 #: src/modules/reserve-overview/ReserveActions.tsx
 msgid "Borrow"
 msgstr "Tomar prestado"
+
+#: src/modules/help/HelpContent.tsx
+msgid "Swaps through ParaSwap: a 0.01% fee (85% of it to cp0x, 15% to ParaSwap). With it, ParaSwap's contract gives you all of the positive slippage."
+msgstr "Los intercambios a través de ParaSwap tienen una comisión del 0.01% (85% para cp0x y 15% para ParaSwap). Con ella, el contrato de ParaSwap te entrega todo el deslizamiento positivo."
+
+#: src/components/AssetCategoryMultiselect.tsx
+msgid "Principal Tokens"
+msgstr ""
 
 #: src/modules/reserve-overview/ReserveEModePanel.tsx
 #: src/modules/reserve-overview/SupplyInfo.tsx
 msgid "Liquidation penalty"
 msgstr "Penalización de liquidación"
 
+#: src/components/MarketSwitcher.tsx
+msgid "Select market"
+msgstr ""
+
 #: src/components/transactions/Supply/CollateralOptionsSelector.tsx
 msgid "Category assets"
 msgstr ""
+
+#: src/modules/help/HelpContent.tsx
+msgid "It works with Aave’s own smart contracts; this interface is ours."
+msgstr "Funciona con los propios contratos inteligentes de Aave; esta interfaz es nuestra."
 
 #: src/modules/umbrella/StakeAssets/UmbrellaAssetsListMobileItem.tsx
 msgid "Available to stake"
@@ -2022,21 +1770,9 @@ msgstr ""
 msgid "Asset can only be used as collateral in isolation mode only."
 msgstr "El activo solo puede usarse como garantía en el Isolation mode únicamente."
 
-#: src/layouts/AppFooter.tsx
-msgid "Docs"
-msgstr "Docs"
-
 #: src/ui-config/errorMapping.tsx
 msgid "User does not have outstanding stable rate debt on this reserve"
 msgstr "El usuario no tiene deuda pendiente de tasa estable en esta reserva"
-
-#: src/modules/bridge/BridgeTopPanel.tsx
-msgid "Bridge history"
-msgstr ""
-
-#: src/components/transactions/Swap/details/DebtSwapDetails.tsx
-msgid "Borrow balance after switch"
-msgstr "Balance de préstamo después del cambio"
 
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsList.tsx
 msgid "Show assets with small balance"
@@ -2049,14 +1785,6 @@ msgstr ""
 #: pages/500.page.tsx
 msgid "Reload the page"
 msgstr "Recarga la página"
-
-#: src/components/transactions/GovDelegation/GovDelegationModalContent.tsx
-msgid "Choose how much voting/proposition power to give to someone else by delegating some of your AAVE, stkAAVE or aAave balance. Your tokens will remain in your account, but your delegate will be able to vote or propose on your behalf. If your AAVE, stkAAVE or aAave balance changes, your delegate's voting/proposition power will be automatically adjusted."
-msgstr "Elige cuánto poder de voto/proposición otorgar a otra persona delegando parte de tu balance de AAVe o stkAAVE. Tus tokens permanecerán en tu cuenta, pero tu delegado podrá votar o proponer en tu lugar. Si tu balance de AAVE, stkAAVE o aAave cambia, el poder de voto/proposición de tu delegado se ajustará automáticamente."
-
-#: src/layouts/AppHeader.tsx
-msgid "The app is running in testnet mode. Learn how it works in"
-msgstr "La aplicación se está ejecutando en testnet mode. Aprende como funciona en"
 
 #: src/ui-config/errorMapping.tsx
 msgid "Asset is not borrowable in isolation mode"
@@ -2087,10 +1815,6 @@ msgstr "Cooldown de stakeo activado"
 msgid "These funds have been borrowed and are not available for withdrawal at this time."
 msgstr "Estos fondos se han tomado prestados y no están disponibles para su retirada en este momento."
 
-#: src/components/infoTooltips/SpkAirdropTooltip.tsx
-msgid "Learn more about the SPK rewards"
-msgstr ""
-
 #: src/components/infoTooltips/MaxLTVTooltip.tsx
 msgid "The Maximum LTV ratio represents the maximum borrowing power of a specific collateral. For example, if a collateral has an LTV of 75%, the user can borrow up to 0.75 worth of ETH in the principal currency for every 1 ETH worth of collateral."
 msgstr "El ratio LTV máximo representa el poder de endeudamiento máximo de una garantía específica. Por ejemplo, si una garantía tiene un LTV del 75 %, el usuario puede pedir prestado hasta 0,75 ETH en la moneda principal por cada 1 ETH de garantía."
@@ -2100,18 +1824,22 @@ msgstr "El ratio LTV máximo representa el poder de endeudamiento máximo de una
 msgid "You'll need to wait {0} before you can unstake your tokens. This cooldown starts when you request to unstake. Once it ends, you can withdraw during the unstake window."
 msgstr ""
 
+#: src/components/transactions/Borrow/ParameterChangewarning.tsx
+msgid "<0>Attention:</0> Parameter changes via governance can alter your account health factor and risk of liquidation."
+msgstr "<0>Atención:</0> Los cambios de parámetros a través de la gobernanza pueden alterar el factor de salud de tu cuenta y el riesgo de liquidación."
+
 #: src/components/transactions/StakeRewardClaim/StakeRewardClaimModalContent.tsx
 #: src/components/transactions/StakeRewardClaimRestake/StakeRewardClaimRestakeModalContent.tsx
 msgid "No rewards to claim"
 msgstr "No hay recompensas para reclamar"
 
+#: src/modules/help/HelpContent.tsx
+msgid "With ParaSwap's default settings, positive slippage is taken only up to 1% of the quote; anything above that stays with you."
+msgstr "Con la configuración predeterminada de ParaSwap, solo se retiene el deslizamiento positivo hasta el 1% del importe cotizado. Todo lo que supere ese límite queda para ti."
+
 #: src/modules/reserve-overview/ReserveFactorOverview.tsx
 msgid "Reserve factor"
 msgstr "Factor de reserva"
-
-#: src/modules/migration/MigrationBottomPanel.tsx
-msgid "Migration risks"
-msgstr "Riesgos de migración"
 
 #: src/components/transactions/Swap/warnings/postInputs/LowHealthFactorWarning.tsx
 msgid "I understand the liquidation risk and want to proceed"
@@ -2121,13 +1849,13 @@ msgstr ""
 msgid "I confirm the swap knowing that I could lose up to <0>{0}%</0> on this swap."
 msgstr ""
 
-#: src/modules/history/actions/ActionDetails.tsx
-msgid "Covered debt"
-msgstr "Deuda cubierta"
-
 #: src/components/WalletConnection/ConnectWalletButton.tsx
 msgid "Connect wallet"
 msgstr "Conectar cartera"
+
+#: src/modules/help/HelpContent.tsx
+msgid "Positive slippage"
+msgstr "Deslizamiento positivo"
 
 #: src/modules/dashboard/LiquidationRiskParametresModal/LiquidationRiskParametresModal.tsx
 msgid "Safety of your deposited collateral against the borrowed assets and its underlying value."
@@ -2137,9 +1865,13 @@ msgstr "Seguridad de tu garantía depositada contra los activos prestados y su v
 msgid "Total borrows"
 msgstr "Total de préstamos"
 
-#: src/modules/governance/VoteBar.tsx
-msgid "YAE"
-msgstr "YAE"
+#: src/modules/help/HelpContent.tsx
+msgid "Surplus to user"
+msgstr "Excedente para el usuario"
+
+#: src/components/transactions/Swap/details/CollateralSwapDetails.tsx
+msgid "Supply balance after swap"
+msgstr ""
 
 #: src/components/transactions/ClaimRewards/ClaimRewardsModalContent.tsx
 msgid "Claiming all merit rewards only"
@@ -2151,14 +1883,9 @@ msgstr ""
 msgid "Review tx details"
 msgstr "Revisar detalles de la tx"
 
-#: pages/v3-migration.page.tsx
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsList.tsx
 msgid "Nothing supplied yet"
 msgstr "Nada suministrado aún"
-
-#: src/components/transactions/GovDelegation/DelegationTypeSelector.tsx
-msgid "Voting"
-msgstr "Votando"
 
 #: src/components/transactions/Swap/actions/ActionsSkeleton.tsx
 msgid "Loading quote..."
@@ -2176,6 +1903,13 @@ msgstr "El E-Mode incrementa tu LTV para una categoría seleccionada de activos 
 msgid "Reserve status & configuration"
 msgstr "Configuración y estado de la reserva"
 
+#: src/modules/abpt/AbptTopPanel.tsx
+#: src/modules/abpt/GetAbptContent.tsx
+#: src/modules/abpt/GetAbptContent.tsx
+#: src/modules/staking/GetABPTokenModal.tsx
+msgid "Get ABPT V2"
+msgstr "Obtener ABPT V2"
+
 #: src/layouts/SupportModal.tsx
 msgid "Let us know how we can help you. You may also consider joining our community"
 msgstr ""
@@ -2191,12 +1925,6 @@ msgstr "El usuario no puede retirar más que el balance disponible"
 #: src/components/Warnings/AMPLWarning.tsx
 msgid "<0>Ampleforth</0> is a rebasing asset. Visit the <1>documentation</1> to learn more."
 msgstr "<0>Ampleforth</0> es un activo con rebase. Visita la <1>documentación</1> para aprender más."
-
-#: src/modules/history/actions/ActionDetails.tsx
-#: src/modules/history/actions/ActionDetails.tsx
-#: src/modules/history/actions/ActionDetails.tsx
-msgid "In Progress"
-msgstr ""
 
 #: src/modules/reserve-overview/ReserveActions.tsx
 msgid "Because this asset is paused, no actions can be taken until further notice"
@@ -2227,9 +1955,13 @@ msgstr "No se puede realizar la acción porque la reserva está pausada"
 msgid "{0} {symbol} to continue"
 msgstr ""
 
-#: src/modules/governance/RepresentativesInfoPanel.tsx
-msgid "Representative smart contract wallet (ie. Safe) addresses on other chains."
-msgstr "Direcciones de cartera de contrato inteligente representativas (Safe) en otras cadenas."
+#: src/modules/help/HelpContent.tsx
+msgid "Testnet mode and its faucet are not here."
+msgstr "Esta interfaz no incluye el modo de red de pruebas ni su faucet."
+
+#: src/modules/help/HelpContent.tsx
+msgid "Compared with the original Aave interface"
+msgstr "Comparación con la interfaz original de Aave"
 
 #: src/components/transactions/Swap/errors/shared/UserDenied.tsx
 msgid "User denied the operation."
@@ -2243,17 +1975,13 @@ msgstr ""
 msgid "You will exit isolation mode and other tokens can now be used as collateral"
 msgstr "Saldrás del modo aislamiento y otros tokens pueden ser usados ahora como garantía"
 
-#: src/modules/staking/GhoStakingPanel.tsx
-msgid "Deposit APR"
-msgstr ""
-
 #: src/components/transactions/Bridge/BridgeModalContent.tsx
 msgid "Amount to Bridge"
 msgstr ""
 
-#: src/modules/migration/MigrationBottomPanel.tsx
-msgid "Please always be aware of your <0>Health Factor (HF)</0> when partially migrating a position and that your rates will be updated to V3 rates."
-msgstr "Por favor ten siempre en cuenta tu <0>factor de salud (HF)</0> cuando migres parcialmente una posición y que tus tasas serán actualizadas a tasas de la V3."
+#: src/components/transactions/Swap/details/ParaswapCostsDetails.tsx
+msgid "All positive slippage stays with you. On this route the original Aave interface takes it, up to 1% of the quote, for Aave's treasury and ParaSwap."
+msgstr "Te quedas con todo el deslizamiento positivo. En esta ruta, la interfaz original de Aave retiene ese deslizamiento hasta el 1% del importe cotizado para la tesorería de Aave y ParaSwap."
 
 #: src/modules/umbrella/helpers/StakedUnderlyingTooltip.tsx
 msgid "Staked Underlying"
@@ -2268,9 +1996,9 @@ msgstr ""
 msgid "Umbrella"
 msgstr ""
 
-#: src/components/incentives/MeritIncentivesTooltipContent.tsx
-msgid "Merit Program and Self rewards can be claimed"
-msgstr ""
+#: src/modules/help/HelpContent.tsx
+msgid "We build it to support cypherpunk values: more people should have access to free, open finance, and nobody should restrict how they use it."
+msgstr "Lo construimos para apoyar los valores cypherpunk: más personas deberían tener acceso a una economía financiera libre y abierta, y nadie debería restringir cómo la usan."
 
 #: src/components/transactions/Swap/modals/result/SwapResultView.tsx
 msgid "The order could't be filled."
@@ -2280,11 +2008,6 @@ msgstr ""
 msgid "Collateral options"
 msgstr ""
 
-#: src/components/transactions/GovVote/GovVoteActions.tsx
-#: src/components/transactions/GovVote/GovVoteActions.tsx
-msgid "VOTE NAY"
-msgstr "VOTAR NO"
-
 #: src/layouts/components/ShieldSwitcher.tsx
 msgid "Aave Shield"
 msgstr ""
@@ -2292,6 +2015,10 @@ msgstr ""
 #: src/components/transactions/Emode/EmodeActions.tsx
 msgid "Enabling E-Mode"
 msgstr "Habilitar E-Mode"
+
+#: src/modules/help/HelpContent.tsx
+msgid "What you pay on this interface"
+msgstr "Qué pagas en esta interfaz"
 
 #: src/components/transactions/Emode/EmodeModalContent.tsx
 msgid "This action will reduce your health factor. Please be mindful of the increased risk of collateral liquidation."
@@ -2309,18 +2036,9 @@ msgstr ""
 msgid "Default slippage"
 msgstr ""
 
-#: src/layouts/AppHeader.tsx
-msgid "Testnet mode is ON"
-msgstr "Testnet mode está ON"
-
 #: src/modules/dashboard/LiquidationRiskParametresModal/LiquidationRiskParametresModal.tsx
 msgid "If your loan to value goes above the liquidation threshold your collateral supplied may be liquidated."
 msgstr "Si tu relación préstamo-valor supera el umbral de liquidación, tu garantía puede ser liquidada."
-
-#: src/modules/history/TransactionMobileRowItem.tsx
-#: src/modules/history/TransactionRowItem.tsx
-msgid "VIEW"
-msgstr ""
 
 #: src/ui-config/errorMapping.tsx
 msgid "Interest rate rebalance conditions were not met"
@@ -2338,13 +2056,9 @@ msgstr ""
 msgid "This is an off-chain operation. Keep in mind that a solver may already have filled your order."
 msgstr ""
 
-#: src/modules/governance/GovernanceTopPanel.tsx
-msgid "Aave Governance"
-msgstr "Gobierno de Aave"
-
-#: src/modules/governance/proposal/ProposalOverview.tsx
-msgid "Raw-Ipfs"
-msgstr "Raw-Ipfs"
+#: src/components/MarketSwitcher.tsx
+msgid "Search markets"
+msgstr ""
 
 #: src/modules/dashboard/DashboardEModeButton.tsx
 msgid "Efficiency mode (E-Mode)"
@@ -2359,9 +2073,9 @@ msgstr ""
 msgid "Manage E-Mode"
 msgstr ""
 
-#: src/layouts/AppHeader.tsx
-msgid "Disable testnet"
-msgstr "Deshabilitar testnet"
+#: src/modules/help/HelpContent.tsx
+msgid "Market lists currently load from Aave's public API."
+msgstr "Actualmente, las listas de mercados se cargan desde la API pública de Aave."
 
 #: src/modules/staking/GhoStakingPanel.tsx
 #: src/modules/staking/StakingPanel.tsx
@@ -2386,26 +2100,24 @@ msgstr "Valor de liquidación"
 msgid "We couldn't find any assets related to your search. Try again with a different asset name, symbol, or address."
 msgstr "No pudimos encontrar ningún activo relacionado con tu búsqueda. Vuelve a intentarlo con un nombre diferente de activo, símbolo o dirección."
 
-#: src/modules/history/actions/ActionDetails.tsx
-msgid "enabled"
-msgstr "habilitado"
-
 #: src/components/transactions/Bridge/BridgeDestinationInput.tsx
 msgid "Enter a valid address"
 msgstr ""
 
-#: src/modules/sGho/SGhoDepositPanel.tsx
 #: src/modules/staking/GhoStakingPanel.tsx
 #: src/modules/staking/StakingPanel.tsx
 msgid "Time left to unstake"
 msgstr "Tempo restante para unstakear"
+
+#: src/modules/help/HelpContent.tsx
+msgid "CoW swaps: the original adds 0.15% between assets of one group (for example, stablecoin to stablecoin) and 0.25% across groups; debt swaps carry none."
+msgstr "En los intercambios con CoW, la interfaz original añade un 0.15% entre activos del mismo grupo (por ejemplo, entre dos stablecoins) y un 0.25% entre grupos distintos. Los intercambios de deuda no tienen comisión."
 
 #: src/components/transactions/CollateralChange/CollateralChangeModalContent.tsx
 msgid "Disabling this asset as collateral affects your borrowing power and Health Factor."
 msgstr "Deshabilitar este activo como garantía afecta tu poder de préstamo y Factor de Salud."
 
 #: src/modules/reserve-overview/Gho/GhoReserveTopDetails.tsx
-#: src/modules/sGho/SGhoHeader.tsx
 msgid "Price"
 msgstr "Precio"
 
@@ -2418,13 +2130,13 @@ msgstr "Unstakeado"
 msgid "E-Mode change"
 msgstr ""
 
-#: src/modules/governance/proposal/VoteInfo.tsx
-msgid "Vote NAY"
-msgstr "Votar NO"
-
 #: src/ui-config/menu-items/index.tsx
 msgid "Buy Crypto With Fiat"
 msgstr "Comprar Crypto con Fiat"
+
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "Staked ABPT V2 must first be unstaked in the <0>Safety Module</0>."
+msgstr "Primero debes retirar el ABPT V2 en staking del <0>módulo de seguridad</0>."
 
 #: src/ui-config/errorMapping.tsx
 msgid "Array parameters that should be equal length are not"
@@ -2434,15 +2146,6 @@ msgstr "Los parámetros del array que deberían ser iguales en longitud no lo so
 msgid "Repaying {0}"
 msgstr ""
 
-#: src/components/incentives/MeritIncentivesTooltipContent.tsx
-#: src/components/incentives/MeritIncentivesTooltipContent.tsx
-msgid "from the"
-msgstr ""
-
-#: src/modules/governance/proposal/ProposalOverview.tsx
-msgid "An error has occurred fetching the proposal."
-msgstr "Se ha producido un error al recuperar la propuesta."
-
 #: src/modules/reserve-overview/SupplyInfo.tsx
 msgid "This asset can only be used as collateral in E-Mode: {0}"
 msgstr ""
@@ -2451,10 +2154,6 @@ msgstr ""
 #: src/modules/markets/MarketAssetsListMobileItem.tsx
 msgid "Borrow APY, variable"
 msgstr "APY préstamo, variable"
-
-#: src/components/infoTooltips/SuperFestTooltip.tsx
-msgid "This asset is eligible for rewards through SuperFest. Aave Labs does not guarantee the program and accepts no liability."
-msgstr ""
 
 #: src/components/Warnings/CooldownWarning.tsx
 msgid "Cooldown period warning"
@@ -2469,28 +2168,22 @@ msgid "Cooldown"
 msgstr ""
 
 #: src/components/transactions/Emode/EmodeAssetTable.tsx
-#: src/modules/bridge/BridgeWrapper.tsx
 #: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsList.tsx
 #: src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsList.tsx
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsList.tsx
-#: src/modules/faucet/FaucetAssetsList.tsx
 #: src/modules/markets/MarketAssetsList.tsx
 #: src/modules/umbrella/StakeAssets/UmbrellaAssetsList.tsx
 #: src/modules/umbrella/UmbrellaAssetsDefault.tsx
 msgid "Asset"
 msgstr "Activo"
 
-#: src/modules/governance/proposal/ProposalOverview.tsx
-msgid "Share on twitter"
-msgstr "Compartir en twitter"
+#: src/components/incentives/SonicIncentivesTooltipContent.tsx
+msgid "Sonic points"
+msgstr "Puntos Sonic"
 
 #: src/components/isolationMode/IsolatedBadge.tsx
 msgid "Isolated assets have limited borrowing power and other assets cannot be used as collateral."
 msgstr "Los activos aislados han limitado tu capacidad de préstamo y otros activos no pueden ser usados como garantía."
-
-#: src/modules/governance/proposal/VotersListContainer.tsx
-msgid "Addresses"
-msgstr "Direcciones"
 
 #: src/components/infoTooltips/NetworkCostTooltip.tsx
 msgid "Network costs"
@@ -2500,24 +2193,16 @@ msgstr ""
 msgid "The requested amount is greater than the max loan size in stable rate mode"
 msgstr "La cantidad solicitada es mayor que el tamaño máximo del préstamo en el modo de tasa estable"
 
-#: src/components/incentives/MeritIncentivesTooltipContent.tsx
-msgid "This is a program initiated and implemented by the Aave Chan Initiative (ACI). Aave Labs does not guarantee the program and accepts no liability."
-msgstr ""
-
 #: src/modules/umbrella/StakingApyItem.tsx
 msgid "supply"
 msgstr ""
 
 #: pages/dashboard.page.tsx
+#: src/components/transactions/FunCheckout/FunSupplyButton.tsx
 #: src/components/transactions/Supply/SupplyModal.tsx
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListItem.tsx
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListMobileItem.tsx
-#: src/modules/dashboard/lists/SupplyAssetsList/SupplyAssetsListItem.tsx
-#: src/modules/dashboard/lists/SupplyAssetsList/SupplyAssetsListItem.tsx
 #: src/modules/dashboard/lists/SupplyAssetsList/SupplyAssetsListMobileItem.tsx
-#: src/modules/history/actions/ActionDetails.tsx
-#: src/modules/history/HistoryFilterMenu.tsx
-#: src/modules/reserve-overview/ReserveActions.tsx
 msgid "Supply"
 msgstr "Suministrar"
 
@@ -2525,6 +2210,22 @@ msgstr "Suministrar"
 #: src/components/transactions/Emode/EmodeModalContent.tsx
 msgid "Cannot disable E-Mode"
 msgstr "No se puede deshabilitar E-Mode"
+
+#: src/modules/help/HelpContent.tsx
+msgid "Partner takes surplus (the original Aave interface)"
+msgstr "Excedente para el socio (interfaz original de Aave)"
+
+#: src/modules/help/HelpTopPanel.tsx
+msgid "Help"
+msgstr "Ayuda"
+
+#: src/modules/stkGho/StkGhoCard.tsx
+msgid "Rewards for legacy Savings GHO have ended."
+msgstr "Las recompensas por el Savings GHO heredado han terminado."
+
+#: pages/safety-module.page.tsx
+msgid "As a result of governance decisions, this ABPT staking pool is now deprecated. You can unstake your tokens without any cooldown period."
+msgstr "Como resultado de las decisiones del gobierno, este pool de stakeo de ABPT está obsoleto. Puedes unstakearlos sin ningún periodo de cooldown."
 
 #: src/ui-config/errorMapping.tsx
 msgid "Address is not a contract"
@@ -2539,13 +2240,13 @@ msgstr "aToken de Aave"
 msgid "You can not withdraw this amount because it will cause collateral call"
 msgstr "No puedes retirar esta cantidad porque causará una liquidación"
 
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "Value put in"
+msgstr "Valor aportado"
+
 #: src/components/infoTooltips/AvailableTooltip.tsx
 msgid "This is the total amount available for you to borrow. You can borrow based on your collateral and until the borrow cap is reached."
 msgstr "Esta es la cantidad total disponible que puedes tomar prestada. Puedes tomar prestado basado en tu garantía y hasta que el límite de préstamo se alcance."
-
-#: src/modules/governance/VotingPowerInfoPanel.tsx
-msgid "Your voting power is based on your AAVE/stkAAVE balance and received delegations."
-msgstr "Tu poder de voto se basa en tu balance de AAVE/stkAAVE y delegaciones recibidas."
 
 #: src/components/HealthFactorNumber.tsx
 msgid "Risk details"
@@ -2559,22 +2260,9 @@ msgstr "Tomar prestado no está disponible porque has habilitado el Efficiency M
 msgid "Something went wrong fetching bridge message, please try again later."
 msgstr ""
 
-#: src/modules/staking/StakingPanelNoWallet.tsx
-msgid "Incentives APR"
-msgstr ""
-
-#: src/modules/governance/VotingPowerInfoPanel.tsx
-msgid "To submit a proposal for minor changes to the protocol, you'll need at least 80.00K power. If you want to change the core code base, you'll need 320k power.<0>Learn more.</0>"
-msgstr "Para enviar una propuesta de cambios menores al protocolo, necesitarás al menos 80K de poder. Si deseas cambiar la base central del código, necesitarás un poder de 320K.<0>Aprende más</0>"
-
-#: src/modules/sGho/SavingsGhoCard.tsx
 #: src/modules/umbrella/UmbrellaAssetsDefault.tsx
 msgid "Staking APY"
 msgstr ""
-
-#: src/modules/governance/proposal/VoteInfo.tsx
-msgid "Vote YAE"
-msgstr "Votar SI"
 
 #: src/components/transactions/Repay/RepayActions.tsx
 msgid "Repaying {symbol}"
@@ -2584,38 +2272,18 @@ msgstr "Pagando {symbol}"
 msgid "Bridge {symbol}"
 msgstr ""
 
-#: src/modules/governance/proposal/ProposalLifecycle.tsx
-#: src/modules/governance/proposal/ProposalLifecycleCache.tsx
-msgid "Forum discussion"
-msgstr "Hilo de discusión del foro"
-
 #: src/components/transactions/Borrow/BorrowModalContent.tsx
 #: src/components/transactions/Withdraw/WithdrawModalContent.tsx
 #: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsList.tsx
 msgid "Available"
 msgstr "Disponible"
 
-#: src/modules/governance/proposal/VoteInfo.tsx
-msgid "You did not participate in this proposal"
-msgstr "No has participado en esta propuesta"
-
 #: src/components/transactions/Swap/warnings/postInputs/LowHealthFactorWarning.tsx
 msgid "Low health factor after swap. Your position will carry a higher risk of liquidation."
 msgstr ""
 
-#: src/components/AssetCategoryMultiselect.tsx
-msgid "Principle Tokens"
-msgstr ""
-
-#: src/ui-config/menu-items/index.tsx
-msgid "Governance"
-msgstr "Gobierno"
-
 #: src/components/TitleWithFiltersAndSearchBar.tsx
 #: src/components/TitleWithSearchBar.tsx
-#: src/modules/history/HistoryWrapperMobile.tsx
-#: src/modules/history/TransactionMobileRowItem.tsx
-#: src/modules/history/TransactionRowItem.tsx
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -2636,10 +2304,6 @@ msgstr "No tienes suficientes fondos en tu cartera para pagar la cantidad total.
 msgid "Assets to borrow"
 msgstr "Activos a tomar prestado"
 
-#: src/modules/reserve-overview/graphs/ApyGraphContainer.tsx
-msgid "Data couldn't be loaded."
-msgstr ""
-
 #: src/components/transactions/Swap/warnings/postInputs/HighPriceImpactWarning.tsx
 msgid "Please review the swap values before confirming."
 msgstr ""
@@ -2652,11 +2316,6 @@ msgstr ""
 msgid "L1 Networks"
 msgstr ""
 
-#: src/components/Warnings/BorrowDisabledWarning.tsx
-msgid "Borrowing is disabled due to an Aave community decision. <0>More details</0>"
-msgstr "Tomar prestado está deshabilitado debido a una decisión de la comunidad de Aave. <0>Más información</0>"
-
-#: src/modules/history/actions/ActionDetails.tsx
 #: src/modules/reserve-overview/SupplyInfo.tsx
 #: src/modules/reserve-overview/SupplyInfo.tsx
 #: src/modules/reserve-overview/SupplyInfo.tsx
@@ -2664,10 +2323,9 @@ msgstr "Tomar prestado está deshabilitado debido a una decisión de la comunida
 msgid "Collateral usage"
 msgstr "Uso de la garantía"
 
-#: src/modules/history/actions/ActionDetails.tsx
-#: src/modules/history/HistoryFilterMenu.tsx
-msgid "Liquidation"
-msgstr "Liquidación"
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "View transaction"
+msgstr "Ver transacción"
 
 #: src/modules/reserve-overview/TokenLinkDropdown.tsx
 msgid "Aave debt token"
@@ -2676,10 +2334,6 @@ msgstr "Token de deuda de Aave"
 #: src/components/transactions/Supply/SupplyModalContent.tsx
 msgid "This transaction will enable E-Mode ({0}). Borrowing will be restricted to assets within this category."
 msgstr ""
-
-#: src/modules/governance/proposal/VotersListContainer.tsx
-msgid "Top 10 addresses"
-msgstr "Top 10 direcciones"
 
 #: src/ui-config/errorMapping.tsx
 msgid "Action requires an active reserve"
@@ -2693,27 +2347,19 @@ msgstr "Cantidad para unstakear"
 msgid "Slippage is the difference between the quoted and received amounts from changing market conditions between the moment the transaction is submitted and its verification."
 msgstr "El deslizamiento es la diferencia entre las cantidades calculadas y las recibidas debido a las condiciones cambiantes del mercado entre el momento en que se envía la transacción y su verificación."
 
-#: src/modules/governance/RepresentativesInfoPanel.tsx
-msgid "Edit"
-msgstr "Editar"
-
-#: pages/sgho.page.tsx
-msgid "Please connect a wallet to view your balance here."
-msgstr ""
-
 #: src/modules/reserve-overview/SupplyInfo.tsx
 #: src/modules/umbrella/StakingApyItem.tsx
 msgid "Staking Rewards"
 msgstr "Recompensas de Staking"
 
 #: src/components/transactions/Bridge/BridgeModalContent.tsx
+#: src/layouts/AppHeader.tsx
 msgid "Bridge GHO"
 msgstr ""
 
-#: src/modules/history/HistoryWrapper.tsx
-#: src/modules/history/HistoryWrapperMobile.tsx
-msgid "No transactions yet."
-msgstr "Aún no hay transacciones."
+#: src/components/MarketSwitcher.tsx
+msgid "Search markets..."
+msgstr ""
 
 #: src/modules/markets/MarketAssetsList.tsx
 #: src/modules/markets/MarketAssetsListMobileItem.tsx
@@ -2736,9 +2382,9 @@ msgstr ""
 msgid "Available on"
 msgstr "Disponible en"
 
-#: src/modules/governance/FormattedProposalTime.tsx
-msgid "starts"
-msgstr "empieza"
+#: src/components/MarketSwitcher.tsx
+msgid "This Ink instance is operated by Tydro and governed by the Ink Foundation, independent from Aave DAO operated markets."
+msgstr ""
 
 #: src/modules/staking/StakingPanel.tsx
 msgid "Unstake now"
@@ -2752,29 +2398,29 @@ msgstr "Valor neto"
 msgid "Get ABP Token"
 msgstr "Obtener Token ABP"
 
-#: src/modules/sGho/SGhoHeader.tsx
-msgid "Deposit GHO into savings GHO (sGHO) and earn <0>{0}%</0> APY on your GHO holdings. There are no lockups, no rehypothecation, and you can withdraw anytime. Simply deposit GHO, receive sGHO tokens representing your balance, and watch your savings grow earning claimable rewards from merit."
-msgstr ""
-
 #: src/components/transactions/FlowCommons/Success.tsx
 msgid "You switched to {0} rate"
 msgstr "Has cambiado a tasa {0}"
+
+#: src/modules/reserve-overview/ReserveConfiguration.tsx
+msgid "MAI has been paused due to a community decision. Supply, borrows and repays are impacted."
+msgstr "MAI ha sido pausado debido a una decisión de la comunidad. Los suministros, préstamos y pagos se han visto afectados."
 
 #: src/components/transactions/Borrow/BorrowModalContent.tsx
 msgid "Borrowed"
 msgstr "Prestado"
 
-#: src/components/transactions/Faucet/FaucetModalContent.tsx
-msgid "Received"
-msgstr "Recibido"
+#: src/modules/help/HelpContent.tsx
+msgid "Swaps that use a flash loan also pay Aave's flash-loan premium. Aave's contracts set it, this interface does not."
+msgstr "Los intercambios que utilizan un préstamo flash también pagan la prima de ese préstamo a Aave. Los contratos de Aave fijan esa prima, sin intervención de esta interfaz."
 
 #: src/modules/dashboard/LiquidationRiskParametresModal/LiquidationRiskParametresModal.tsx
 msgid "Your current loan to value based on your collateral supplied."
 msgstr "Tu actual relación préstamo-valor basado en tu garantía suministrada."
 
-#: src/modules/migration/MigrationBottomPanel.tsx
-msgid "Preview tx and migrate"
-msgstr "Previsualizar la tx y migrar"
+#: src/modules/help/HelpContent.tsx
+msgid "100% to ParaSwap"
+msgstr "100% para ParaSwap"
 
 #: src/components/transactions/AssetInput.tsx
 #: src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsList.tsx
@@ -2792,10 +2438,6 @@ msgstr "Retirar {symbol}"
 msgid "Supplied"
 msgstr "Suministrado"
 
-#: src/components/transactions/StakingMigrate/StakingMigrateModalContent.tsx
-msgid "Migrate to stkABPT v2"
-msgstr "Migrar a stkABPT v2"
-
 #: src/components/transactions/Emode/EmodeModalContent.tsx
 msgid "You can not disable E-Mode because that could cause liquidation. To exit E-Mode supply or repay borrowed positions."
 msgstr ""
@@ -2808,40 +2450,14 @@ msgstr "Powered by"
 msgid "This is the fee for executing position changes, set by governance."
 msgstr ""
 
-#: src/layouts/AppFooter.tsx
-msgid "FAQS"
-msgstr "FAQS"
-
-#: src/modules/governance/proposal/VotersListModal.tsx
-msgid "Voted NAY"
-msgstr "Votó NAY"
-
-#: src/components/infoTooltips/SuperFestTooltip.tsx
-msgid "about SuperFest."
-msgstr ""
-
-#: src/layouts/components/TestNetModeSwitcher.tsx
-msgid "Testnet mode"
-msgstr "Testnet mode"
-
 #: src/components/transactions/Swap/actions/WithdrawAndSwap/WithdrawAndSwapActionsViaParaswap.tsx
 #: src/components/transactions/Swap/actions/WithdrawAndSwap/WithdrawAndSwapActionsViaParaswap.tsx
-#: src/modules/history/actions/ActionDetails.tsx
-#: src/modules/history/HistoryFilterMenu.tsx
 msgid "Withdraw and Swap"
 msgstr ""
-
-#: src/components/infoTooltips/FrozenTooltip.tsx
-msgid "This asset is frozen due to an Aave Protocol Governance decision. <0>More details</0>"
-msgstr "Este activo está congelado debido a una decisión del Gobierno del Protocolo Aave. <0>More información</0>"
 
 #: src/ui-config/errorMapping.tsx
 msgid "User is trying to borrow multiple assets including a siloed one"
 msgstr "El usuario está intentando tomar prestado múltiples activos incluido uno aislado"
-
-#: src/modules/faucet/FaucetAssetsList.tsx
-msgid "Please connect your wallet to get free testnet assets."
-msgstr "Por favor conecta tu cartera para obtener activos testnet gratis."
 
 #: src/components/transactions/TxActionsWrapper.tsx
 msgid "Approve Confirmed"
@@ -2862,15 +2478,6 @@ msgstr "El APY neto es el efecto combinado de todos los suministros y préstamos
 #: src/ui-config/errorMapping.tsx
 msgid "Invalid bridge protocol fee"
 msgstr "Comisión de puente de protocolo inválida"
-
-#: src/modules/governance/RepresentativesInfoPanel.tsx
-msgid "Representing smart contract wallet (ie. Safe) addresses on other chains."
-msgstr "Direcciones de cartera de contrato inteligente representantes (Safe) en otras cadenas."
-
-#: src/modules/history/HistoryWrapper.tsx
-#: src/modules/history/HistoryWrapperMobile.tsx
-msgid ".CSV"
-msgstr ".CSV"
 
 #: src/components/infoTooltips/NetworkCostTooltip.tsx
 msgid "This is the cost of settling your order on-chain, including gas and any LP fees."
@@ -2904,10 +2511,9 @@ msgstr ""
 msgid "Claimed"
 msgstr "Reclamado"
 
-#: src/modules/history/actions/ActionDetails.tsx
-#: src/modules/history/HistoryFilterMenu.tsx
-msgid "Debt Swap"
-msgstr ""
+#: src/components/UserDisplay.tsx
+msgid "Watch-only address"
+msgstr "Dirección de solo lectura"
 
 #: src/components/infoTooltips/BorrowPowerTooltip.tsx
 msgid "The % of your total borrowing power used. This is based on the amount of your collateral supplied and the total amount that you can borrow."
@@ -2916,7 +2522,6 @@ msgstr "El % de tu poder de préstamo total utilizado. Esto se basa en la cantid
 #: src/components/transactions/AssetInput.tsx
 #: src/components/transactions/Bridge/BridgeAmount.tsx
 #: src/components/transactions/Bridge/BridgeAmount.tsx
-#: src/components/transactions/Faucet/FaucetModalContent.tsx
 #: src/modules/umbrella/UmbrellaClaimModalContent.tsx
 #: src/modules/umbrella/UmbrellaClaimModalContent.tsx
 msgid "Amount"
@@ -2927,23 +2532,13 @@ msgid "There was some error. Please try changing the parameters or <0><1>copy th
 msgstr "Hubo un error. Por favor intenta cambiar los parámetros o <0><1>copiar el error</1></0>"
 
 #: src/modules/dashboard/DashboardTopPanel.tsx
-#: src/modules/sGho/SGhoDepositPanel.tsx
-#: src/modules/sGho/SGhoHeader.tsx
 #: src/modules/staking/GhoStakingPanel.tsx
 #: src/modules/staking/StakingPanel.tsx
+#: src/modules/stkGho/StkGhoWithdrawRow.tsx
 #: src/modules/umbrella/UmbrellaClaimActions.tsx
 #: src/modules/umbrella/UmbrellaHeader.tsx
 msgid "Claim"
 msgstr "Reclamar"
-
-#: src/modules/history/actions/ActionDetails.tsx
-msgid "Liquidated collateral"
-msgstr "Garantía liquidada"
-
-#: src/components/incentives/MeritIncentivesTooltipContent.tsx
-#: src/components/incentives/MeritIncentivesTooltipContent.tsx
-msgid "dashboard"
-msgstr ""
 
 #: src/components/transactions/Borrow/BorrowActions.tsx
 msgid "Borrowing {symbol}"
@@ -2969,18 +2564,6 @@ msgstr "Sobre GHO"
 msgid "Inconsistent flashloan parameters"
 msgstr "Parámetros inconsistentes del préstamo flash"
 
-#: src/modules/governance/proposal/VoteInfo.tsx
-msgid "Not enough voting power to participate in this proposal"
-msgstr "No hay suficiente poder de voto para participar en esta propuesta"
-
-#: src/modules/governance/DelegatedInfoPanel.tsx
-msgid "Delegated power"
-msgstr "Poder delegado"
-
-#: src/modules/governance/proposal/VoteInfo.tsx
-msgid "You voted {0}"
-msgstr "Has votado {0}"
-
 #: src/components/transactions/Emode/EmodeAssetTable.tsx
 msgid "Borrowable"
 msgstr ""
@@ -2992,27 +2575,16 @@ msgstr ""
 msgid "Safety Module"
 msgstr ""
 
-#: src/modules/sGho/SGhoHeader.tsx
-msgid "Estimated weekly rewards based on your current sGHO balance and APR. Actual rewards may vary depending on market conditions."
-msgstr ""
-
-#: src/modules/history/HistoryWrapper.tsx
-msgid "Transaction history for Plasma not supported yet, coming soon."
-msgstr ""
-
 #: src/modules/dashboard/lists/SlippageList.tsx
 msgid "Select slippage tolerance"
 msgstr "Seleccionar tolerancia de deslizamiento"
 
-#: src/layouts/AppFooter.tsx
-msgid "Get Support"
-msgstr ""
-
 #: src/components/transactions/TxActionsWrapper.tsx
+#: src/modules/abpt/GetAbptContent.tsx
 msgid "Enter an amount"
 msgstr "Ingresa una cantidad"
 
-#: src/modules/governance/RepresentativesInfoPanel.tsx
+#: src/components/WalletConnection/ConnectWalletButton.tsx
 msgid "Connect"
 msgstr "Conectar"
 
@@ -3020,9 +2592,13 @@ msgstr "Conectar"
 msgid "tokens is not the same as staking them. If you wish to stake your"
 msgstr "tokens no es lo mismo que stakearlos. Si deseas stakearlos"
 
-#: src/modules/governance/VotingPowerInfoPanel.tsx
-msgid "Use it to vote for or against active proposals."
-msgstr "Úsalo para votar a favor o en contra de propuestas activas."
+#: src/modules/staking/StakingPanel.tsx
+msgid "The current incentives period, decided on by the Aave community, has ended. Governance is in the process on renewing, check for updates."
+msgstr "El periodo actual de incentivos, decidido por la comunidad de Aave, ha terminado. La gobernanza está en proceso de renovación, consulta las actualizaciones."
+
+#: src/components/transactions/Swap/details/DebtSwapDetails.tsx
+msgid "Borrow balance after swap"
+msgstr ""
 
 #: src/modules/umbrella/UnstakeModalContent.tsx
 msgid "Amount received"
@@ -3047,6 +2623,10 @@ msgstr ""
 #: src/hooks/useReserveActionState.tsx
 msgid "Collateral usage is limited because of Isolation mode."
 msgstr "El uso de garantías está limitado debido al Isolation mode."
+
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "Stake in the Safety Module"
+msgstr "Hacer staking en el módulo de seguridad"
 
 #: src/components/transactions/Bridge/BridgeModalContent.tsx
 msgid "Amount After Fee"
@@ -3093,11 +2673,14 @@ msgstr ""
 msgid "Boosted LTV"
 msgstr ""
 
+#: src/modules/help/HelpContent.tsx
+msgid "Umbrella is the upgraded version of the Safety Module. Stake your Aave aTokens or underlying assets to earn rewards. In case of a shortfall event, your stake may be slashed to cover the deficit."
+msgstr "Umbrella es la versión mejorada del Safety Module. Haz staking de tus aTokens de Aave o de los activos subyacentes para obtener recompensas. En caso de un evento de déficit, tu stake puede ser recortado para cubrir el déficit."
+
 #: src/components/SecondsToString.tsx
 msgid "{s}s"
 msgstr "{s}s"
 
-#: src/modules/sGho/SGhoDepositPanel.tsx
 #: src/modules/staking/GhoStakingPanel.tsx
 #: src/modules/staking/StakingPanel.tsx
 msgid "Cooldown time left"
@@ -3106,11 +2689,6 @@ msgstr "Periodo restante de cooldown"
 #: src/modules/staking/BuyWithFiatModal.tsx
 msgid "{0} on-ramp service is provided by External Provider and by selecting you agree to Terms of the Provider. Your access to the service might be reliant on the External Provider being operational."
 msgstr "{0} el servicio on-ramp es proporcionado por proveedores externos y al seleccionarlo, estás aceptando los términos de dichos proveedores. Tu acceso al servicio podría depender de que el proveedor externo esté operativo."
-
-#: src/components/transactions/MigrateV3/MigrateV3ModalContent.tsx
-#: src/components/transactions/StakingMigrate/StakingMigrateModalContent.tsx
-msgid "Migrated"
-msgstr "Migrado"
 
 #: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsList.tsx
 msgid "In E-Mode some assets are not borrowable. Exit E-Mode to get access to all assets"
@@ -3123,6 +2701,7 @@ msgstr ""
 #: src/components/isolationMode/IsolatedBadge.tsx
 #: src/components/isolationMode/IsolatedBadge.tsx
 #: src/components/transactions/Emode/EmodeModalContent.tsx
+#: src/components/transactions/Emode/EmodeModalContent.tsx
 #: src/components/transactions/FlowCommons/TxModalDetails.tsx
 msgid "Unavailable"
 msgstr "No disponible"
@@ -3131,28 +2710,21 @@ msgstr "No disponible"
 msgid "Select language"
 msgstr "Seleccionar idioma"
 
-#: src/components/transactions/Borrow/ParameterChangewarning.tsx
-msgid "<0>Attention:</0> Parameter changes via governance can alter your account health factor and risk of liquidation. Follow the <1>Aave governance forum</1> for updates."
-msgstr "<0>Atención:</0> Los cambios de parámetros a través de la gobernanza pueden alterar el factor de salud de tu cuenta y el riesgo de liquidación. Sigue el <1>foro de gobierno de Aave</1> para mantenerte actualizado."
-
 #: src/components/transactions/ClaimRewards/ClaimRewardsActions.tsx
 msgid "Claim {0}"
 msgstr "Reclamar {0}"
 
+#: src/modules/help/HelpContent.tsx
+msgid "The cooldown period is the time required prior to unstaking your tokens. It starts when you request to unstake, and you can only withdraw your assets after the cooldown period and within the unstake window."
+msgstr "El periodo de cooldown es el tiempo necesario antes de hacer unstake de tus tokens. Comienza cuando solicitas el unstake, y solo puedes retirar tus activos tras el periodo de cooldown y dentro de la ventana de unstake."
+
 #: src/components/transactions/Swap/inputs/shared/SwitchRates.tsx
+#: src/modules/abpt/GetAbptContent.tsx
 msgid "Price impact"
 msgstr "Impacto del precio"
 
 #: src/modules/umbrella/StakeAssets/UmbrellaAssetsListMobileItem.tsx
 msgid "Available to claim"
-msgstr ""
-
-#: src/modules/migration/MigrationMobileList.tsx
-msgid "{numSelected}/{numAvailable} assets selected"
-msgstr "{numSelected}/{numAvailable} activos seleccionados"
-
-#: src/modules/sGho/SGhoApyChart.tsx
-msgid "sGHO Merit APY History"
 msgstr ""
 
 #: src/ui-config/errorMapping.tsx
@@ -3168,10 +2740,8 @@ msgid "You can not stake this amount because it will cause collateral call"
 msgstr ""
 
 #: src/components/transactions/SavingsGho/SavingsGhoDepositActions.tsx
-#: src/modules/reserve-overview/Gho/SavingsGho.tsx
-#: src/modules/sGho/SavingsGhoCard.tsx
-#: src/modules/sGho/SGhoDepositPanel.tsx
 #: src/modules/staking/GhoStakingPanel.tsx
+#: src/modules/stkGho/StkGhoDepositRow.tsx
 msgid "Deposit"
 msgstr ""
 
@@ -3183,18 +2753,17 @@ msgstr "El límite de suministro se ha sobrepasado"
 msgid "{0} collateral would have 0% LTV without E-Mode. Disable {1} as collateral to use this option."
 msgstr ""
 
-#: src/modules/history/HistoryWrapper.tsx
-#: src/modules/history/HistoryWrapperMobile.tsx
-msgid ".JSON"
-msgstr ".JSON"
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "The price impact is above 1%. Putting in both tokens in the pool's proportion lowers it."
+msgstr "El impacto en el precio supera el 1 %. Depositar ambos tokens en la proporción del pool lo reduce."
 
 #: src/ui-config/errorMapping.tsx
 msgid "Debt ceiling is not zero"
 msgstr "El límite de deuda no es cero"
 
-#: src/components/infoTooltips/SpkAirdropTooltip.tsx
-msgid "and about SPK program"
-msgstr ""
+#: src/modules/help/HelpContent.tsx
+msgid "Swaps through CoW Protocol: no interface fee."
+msgstr "Los intercambios a través de CoW Protocol no tienen comisión de interfaz."
 
 #: src/components/infoTooltips/WrappedTokenToolTipContent.tsx
 msgid "DAI balance will be converted via DSR contracts and then supplied as sDAI. Switching incurs no additional costs and no slippage."
@@ -3208,26 +2777,16 @@ msgstr ""
 msgid "Refresh"
 msgstr ""
 
+#: src/modules/help/HelpContent.tsx
+msgid "The cp0x treasury, 0x4c82cfF7398f3D43b36e41B10fF6F42b14DD9385, the same address shown for donations at the bottom of every page. Details and contract references: <0>docs/fees.md</0> in github.com/cp0x-org/pi-aave-interface."
+msgstr "La tesorería de cp0x, 0x4c82cfF7398f3D43b36e41B10fF6F42b14DD9385, es la misma dirección que se muestra para donaciones al pie de cada página. Los detalles y las referencias de los contratos están en <0>docs/fees.md</0>, en github.com/cp0x-org/pi-aave-interface."
+
 #: src/components/infoTooltips/MigrationDisabledTooltip.tsx
 msgid "Asset cannot be migrated due to insufficient liquidity or borrow cap limitation in {marketName} v3 market."
 msgstr "Este activo no se puede migrar debido a una liquidez insuficiente o a una limitación del límite de préstamo en el mercado v3 de {marketName}."
 
-#: src/modules/governance/proposal/VotersListModal.tsx
-msgid "Voted YAE"
-msgstr "Votó YAE"
-
-#: src/modules/history/HistoryWrapper.tsx
-#: src/modules/history/HistoryWrapperMobile.tsx
-msgid "We couldn't find any transactions related to your search. Try again with a different asset name, or reset filters."
-msgstr "No pudimos encontrar ninguna transacción relacionada con tu búsqueda. Vuelve a intentarlo con un nombre de activo diferente o restablece los filtros."
-
 #: src/components/transactions/CollateralChange/CollateralChangeModalContent.tsx
 msgid "This asset has 0 LTV and cannot be used as collateral. Enable an E-Mode to use {symbol} as collateral."
-msgstr ""
-
-#: src/modules/history/actions/ActionDetails.tsx
-#: src/modules/history/HistoryFilterMenu.tsx
-msgid "Repay with Collateral"
 msgstr ""
 
 #: src/layouts/components/LanguageSwitcher.tsx
@@ -3240,10 +2799,6 @@ msgstr "Aprende más en nuestra guía <0>Preguntas frecuentes</0>"
 
 #: src/components/transactions/Warnings/CowLowerThanMarketWarning.tsx
 msgid "The selected rate is lower than the market price. You might incur a loss if you proceed."
-msgstr ""
-
-#: src/modules/sGho/SGhoDepositPanel.tsx
-msgid "Deposit GHO and earn {0}% APY"
 msgstr ""
 
 #: src/components/transactions/Swap/actions/CollateralSwap/CollateralSwapActionsViaCoWAdapters.tsx
@@ -3262,21 +2817,13 @@ msgstr ""
 msgid "Total emission per day"
 msgstr "Emisiones totales por día"
 
-#: src/components/transactions/MigrateV3/MigrateV3ModalContent.tsx
-msgid "Selected borrow assets"
-msgstr "Activos de préstamo seleccionados"
-
-#: pages/safety-module.page.tsx
-msgid "Balancer Pool"
-msgstr "Pool de Balancer"
+#: src/components/UserDisplay.tsx
+msgid "Watch-only: you are viewing this address without a connected wallet. Connect a wallet to send transactions."
+msgstr "Modo de solo lectura: estás viendo esta dirección sin una cartera conectada. Conecta una cartera para enviar transacciones."
 
 #: src/modules/dashboard/DashboardEModeButton.tsx
 msgid "E-Mode increases your LTV for a selected category of assets. <0>Learn more</0>"
 msgstr ""
-
-#: src/modules/dashboard/lists/SupplyAssetsList/WalletEmptyInfo.tsx
-msgid "Your {name} wallet is empty. Purchase or transfer assets or use <0>{0}</0> to transfer your {network} assets."
-msgstr "Tu cartera de {name} está vacía. Compra o transfiere activos o usa <0>{0}</0> para transferir tus activos de {network}."
 
 #: src/components/transactions/Swap/actions/CollateralSwap/CollateralSwapActionsViaCoWAdapters.tsx
 #: src/components/transactions/Swap/actions/CollateralSwap/CollateralSwapActionsViaCoWAdapters.tsx
@@ -3291,7 +2838,6 @@ msgstr "Tu cartera de {name} está vacía. Compra o transfiere activos o usa <0>
 msgid "Checking approval"
 msgstr ""
 
-#: src/components/MarketSwitcher.tsx
 #: src/components/TopInfoPanel/PageTitle.tsx
 msgid "Favourite"
 msgstr ""
@@ -3310,18 +2856,13 @@ msgstr "Stakea AAVE"
 msgid "Ok, Close"
 msgstr "Vale, cerrar"
 
-#: pages/sgho.page.tsx
-#: src/modules/sGho/SavingsGhoCard.tsx
-msgid "Savings GHO (sGHO)"
-msgstr ""
-
 #: src/modules/reserve-overview/SupplyInfo.tsx
 msgid "Asset cannot be used as collateral."
 msgstr "Este activo no puede usarse como garantía."
 
-#: src/ui-config/menu-items/index.tsx
-msgid "Developers"
-msgstr "Desarrolladores"
+#: src/components/transactions/Supply/CollateralOptionsSelector.tsx
+msgid "Only the listed collateral contributes borrowing power in this category — other collateral you hold will have 0% LTV while in it."
+msgstr ""
 
 #: src/components/transactions/Swap/modals/request/NoEligibleAssetsToSwap.tsx
 msgid "No eligible assets to swap."
@@ -3335,54 +2876,36 @@ msgstr ""
 msgid "Supply apy"
 msgstr "Apy de suministro"
 
-#: src/modules/governance/proposal/VoteInfo.tsx
-msgid "With a voting power of <0/>"
-msgstr "Con un poder de votación de <0/>"
-
 #: src/layouts/components/LanguageSwitcher.tsx
 msgid "French"
 msgstr "Francés"
-
-#: src/modules/migration/MigrationBottomPanel.tsx
-msgid "Migrating multiple collaterals and borrowed assets at the same time can be an expensive operation and might fail in certain situations.<0>Therefore it’s not recommended to migrate positions with more than 5 assets (deposited + borrowed) at the same time.</0>"
-msgstr "Migrar múltiples garantías y activos prestados al mismo tiempo puede ser una operación costosa y podría fallar en ciertas situaciones.<0>Por lo tanto, no se recomienda migrar posiciones con más de 5 activos (depositados + tomados prestados) al mismo tiempo.</0 >"
-
-#: src/components/transactions/GovDelegation/DelegationTypeSelector.tsx
-msgid "Proposition"
-msgstr "Proposición"
-
-#: src/modules/governance/FormattedProposalTime.tsx
-msgid "Can be executed"
-msgstr "Puede ser ejecutado"
 
 #: src/components/transactions/CollateralChange/CollateralChangeModalContent.tsx
 #: src/components/transactions/Withdraw/WithdrawError.tsx
 msgid "Assets with zero LTV ({0}) must be withdrawn or disabled as collateral to perform this action"
 msgstr ""
 
+#: src/modules/help/HelpContent.tsx
+msgid "Buttons that move you to other Aave products or versions are not here: Migrate to V3, Aave V4, Aave Pro, the V2 markets and Aptos."
+msgstr "No se incluyen los botones que llevan a otros productos o versiones de Aave: Migrar a V3, Aave V4, Aave Pro, los mercados de V2 y Aptos."
+
 #: src/modules/reserve-overview/ReserveEModePanel.tsx
 msgid "This asset has 0% LTV, meaning it does not contribute to borrowing power. Existing positions with this asset as collateral still count toward the liquidation threshold and protect your health factor. New positions cannot enable this asset as collateral."
 msgstr ""
 
-#: src/components/transactions/GovDelegation/DelegationTypeSelector.tsx
-msgid "Both"
-msgstr "Ambos"
+#: src/modules/help/HelpContent.tsx
+msgid "Isolation mode"
+msgstr "Isolation mode"
 
 #: src/components/SecondsToString.tsx
 msgid "{h}h"
 msgstr "{h}h"
-
-#: src/modules/reserve-overview/Gho/SavingsGho.tsx
-msgid "After the cooldown is initiated, you will be able to withdraw your assets immediatley."
-msgstr ""
 
 #: src/components/transactions/CancelCowOrder/CancelAdapterOrderActions.tsx
 msgid "Cancelling order..."
 msgstr ""
 
 #: pages/500.page.tsx
-#: src/modules/reserve-overview/graphs/ApyGraphContainer.tsx
-#: src/modules/reserve-overview/graphs/MeritApyGraphContainer.tsx
 msgid "Something went wrong"
 msgstr "Se produjo un error"
 
@@ -3403,16 +2926,6 @@ msgstr "El balance de AToken no es cero"
 msgid "Debt"
 msgstr "Deuda"
 
-#: src/modules/governance/ProposalListHeader.tsx
-#: src/modules/governance/ProposalListHeader.tsx
-msgid "Filter"
-msgstr "Filtro"
-
-#: src/components/incentives/EtherfiIncentivesTooltipContent.tsx
-msgid "Learn more about the Ether.fi program"
-msgstr ""
-
-#: src/modules/sGho/SavingsGhoCard.tsx
 #: src/modules/staking/StakingPanel.tsx
 #: src/modules/umbrella/helpers/StakingDropdown.tsx
 msgid "Cooldown to unstake"
@@ -3422,10 +2935,6 @@ msgstr "Cooldown para undstakear"
 msgid "User does not have outstanding variable rate debt on this reserve"
 msgstr "El usuario no tiene deuda pendiente de tasa variable en esta reserva"
 
-#: src/modules/faucet/FaucetAssetsList.tsx
-msgid "Test Assets"
-msgstr "Activos de prueba"
-
 #: src/modules/umbrella/StakingApyItem.tsx
 msgid "Staking this asset will earn the underlying asset supply yield in addition to other configured rewards."
 msgstr ""
@@ -3434,7 +2943,6 @@ msgstr ""
 msgid "Stable interest rate will <0>stay the same</0> for the duration of your loan. Recommended for long-term loan periods and for users who prefer predictability."
 msgstr "La tasa de interés estable <0>permanecerá igual</0> durante la duración de su préstamo. Está recomendado para los períodos de préstamo a largo plazo y para los usuarios que prefieren la previsibilidad."
 
-#: src/modules/sGho/SGhoDepositPanel.tsx
 #: src/modules/staking/GhoStakingPanel.tsx
 #: src/modules/staking/StakingPanel.tsx
 msgid "Time remaining until the 48 hour withdraw period starts."
@@ -3442,10 +2950,6 @@ msgstr ""
 
 #: src/modules/umbrella/StakeAssets/StakeAssetName.tsx
 msgid "Target liquidity"
-msgstr ""
-
-#: src/modules/staking/StakingPanel.tsx
-msgid "The current incentives period, decided on by the Aave community, has ended. Governance is in the process on renewing, check for updates. <0>Learn more</0>."
 msgstr ""
 
 #: src/components/caps/CapsHint.tsx
@@ -3457,6 +2961,10 @@ msgstr "Disponible para suministrar"
 msgid "Claiming all protocol rewards and merit rewards together"
 msgstr ""
 
+#: src/modules/help/HelpContent.tsx
+msgid "Debt ceiling"
+msgstr "Límite de deuda"
+
 #: src/components/transactions/Supply/CollateralOptionsSelector.tsx
 #: src/components/transactions/Swap/inputs/shared/SwitchSlippageSelector.tsx
 msgid "Default"
@@ -3466,34 +2974,13 @@ msgstr ""
 msgid "Per the community, the {market} has been frozen."
 msgstr ""
 
-#: src/modules/history/HistoryWrapper.tsx
-#: src/modules/history/HistoryWrapperMobile.tsx
-msgid "Nothing found"
-msgstr "Sin resultados"
-
-#: src/components/transactions/DelegationTxsWrapper.tsx
-msgid "Signatures ready"
-msgstr "Firmas listas"
-
-#: src/modules/staking/GetABPTokenModal.tsx
-msgid "Go to Balancer Pool"
-msgstr "Ir al pool de Balancer"
-
-#: src/modules/migration/MigrationBottomPanel.tsx
-msgid "The loan to value of the migrated positions would cause liquidation. Increase migrated collateral or reduce migrated borrow to continue."
-msgstr "La relación préstamo-valor de las posiciones migradas provocaría la liquidación. Aumenta la garantía migrada o reduce el préstamo migrado para continuar."
-
 #: src/components/caps/CapsTooltip.tsx
 msgid "This asset has reached its borrow cap. Nothing is available to be borrowed from this market."
 msgstr "Este activo ha alcanzado su límite de préstamo. No queda nada disponible para ser prestado de este mercado."
 
-#: src/modules/governance/DelegatedInfoPanel.tsx
-msgid "Set up delegation"
-msgstr "Configurar la delegación"
-
-#: src/modules/governance/DelegatedInfoPanel.tsx
-msgid "{title}"
-msgstr "{title}"
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "Amount too small"
+msgstr "Importe demasiado pequeño"
 
 #: src/ui-config/errorMapping.tsx
 msgid "The underlying balance needs to be greater than 0"
@@ -3512,17 +2999,9 @@ msgstr ""
 msgid "please check that the amount you want to supply is not currently being used for staking. If it is being used for staking, your transaction might fail."
 msgstr "por favor comprueba que la cantidad que deseas depositar no está siendo utilizada actualmente para stakear. Si está utilizando para stakear, tu transacción podría fallar."
 
-#: src/components/transactions/StakingMigrate/StakingMigrateModalContent.tsx
-msgid "Minimum amount received"
-msgstr "Cantidad mínima recibida"
-
-#: src/modules/governance/proposal/VoteInfo.tsx
-msgid "Voting is on"
-msgstr "La votación está activa"
-
-#: src/components/transactions/GovRepresentatives/GovRepresentativesActions.tsx
-msgid "Confirming transaction"
-msgstr "Confirmando transacción"
+#: src/modules/help/HelpContent.tsx
+msgid "ParaSwap swaps: the original sends half of the positive slippage, up to 1% of the quote, to Aave's treasury and ParaSwap keeps the other half; you keep only what is above that."
+msgstr "En los intercambios con ParaSwap, la interfaz original retiene el deslizamiento positivo hasta el 1% del importe cotizado. La tesorería de Aave y ParaSwap se reparten por igual lo retenido. Tú conservas solo lo que supere ese límite."
 
 #: src/components/transactions/StakeCooldown/StakeCooldownModalContent.tsx
 #: src/modules/umbrella/StakeCooldownModalContent.tsx
@@ -3536,10 +3015,6 @@ msgstr ""
 #: src/ui-config/errorMapping.tsx
 msgid "The caller of this function must be a pool"
 msgstr "La función debe ser llamada por un pool"
-
-#: src/components/TopInfoPanel/PageTitle.tsx
-msgid "Migrate to V3"
-msgstr "Migrar a V3"
 
 #: src/modules/reserve-overview/ReserveConfiguration.tsx
 msgid "Interest rate strategy"
@@ -3579,6 +3054,14 @@ msgstr ""
 msgid "copy the error"
 msgstr "copiar el error"
 
+#: src/modules/help/HelpContent.tsx
+msgid "Supply, borrow, repay, withdraw and staking: no interface fee, only network gas."
+msgstr "Los depósitos, préstamos, reembolsos, retiros y el staking no tienen comisión de interfaz. Solo pagas el gas de la red."
+
+#: src/modules/abpt/GetAbptContent.tsx
+msgid "Approve {symbol}"
+msgstr "Aprobar {symbol}"
+
 #: src/components/ConnectWalletPaper.tsx
 #: src/components/ConnectWalletPaperStaking.tsx
 msgid "Please connect your wallet to see your supplies, borrowings, and open positions."
@@ -3590,10 +3073,6 @@ msgstr "Expiración inválida"
 
 #: src/modules/umbrella/AvailableToClaimItem.tsx
 msgid "Rewards available to claim"
-msgstr ""
-
-#: src/components/transactions/GovVote/GovVoteModalContent.tsx
-msgid "Thank you for voting"
 msgstr ""
 
 #: src/components/infoTooltips/VariableAPYTooltip.tsx
@@ -3620,18 +3099,19 @@ msgstr ""
 msgid "All Categories"
 msgstr ""
 
-#: src/layouts/MobileMenu.tsx
-#: src/layouts/MoreMenu.tsx
-msgid "Migrate to Aave V3"
-msgstr ""
+#: src/modules/help/HelpContent.tsx
+#: src/modules/help/HelpContent.tsx
+#: src/modules/help/HelpContent.tsx
+msgid "none"
+msgstr "ninguna"
 
 #: src/ui-config/errorMapping.tsx
 msgid "Amount must be greater than 0"
 msgstr "La cantidad debe ser mayor que 0"
 
-#: src/components/transactions/MigrateV3/MigrateV3ModalContent.tsx
-msgid "Selected supply assets"
-msgstr "Activos de suministro seleccionados"
+#: src/modules/help/HelpContent.tsx
+msgid "GHO borrow rate"
+msgstr "Tasa de préstamo de GHO"
 
 #: src/components/incentives/IncentivesTooltipContent.tsx
 #: src/components/incentives/IncentivesTooltipContent.tsx
@@ -3647,12 +3127,8 @@ msgstr "Activos de suministro seleccionados"
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsList.tsx
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsList.tsx
 #: src/modules/dashboard/lists/SupplyAssetsList/SupplyAssetsList.tsx
-#: src/modules/markets/Gho/GhoBanner.tsx
-#: src/modules/markets/Gho/GhoBanner.tsx
 #: src/modules/reserve-overview/BorrowInfo.tsx
 #: src/modules/reserve-overview/SupplyInfo.tsx
-#: src/modules/sGho/SGhoDepositPanel.tsx
-#: src/modules/sGho/SGhoHeader.tsx
 #: src/modules/umbrella/helpers/ApyTooltip.tsx
 #: src/modules/umbrella/StakingApyItem.tsx
 #: src/modules/umbrella/StakingApyItem.tsx
@@ -3670,12 +3146,9 @@ msgstr "Mostrar activos con 0 balance"
 
 #: src/components/transactions/Supply/SupplyModalContent.tsx
 #: src/modules/dashboard/DashboardEModeButton.tsx
+#: src/modules/help/HelpContent.tsx
 msgid "E-Mode"
 msgstr "E-Mode"
-
-#: src/layouts/AppFooter.tsx
-msgid "Privacy"
-msgstr "Privacidad"
 
 #: src/components/WalletConnection/ReadOnlyModal.tsx
 msgid "Watch a wallet balance in read-only mode"
@@ -3684,6 +3157,10 @@ msgstr ""
 #: src/components/transactions/FlowCommons/PermitNonceInfo.tsx
 msgid "Approval by signature not available"
 msgstr ""
+
+#: src/modules/help/HelpContent.tsx
+msgid "A swap is quoted before it runs. When it fills better than the quote, the difference is positive slippage. On ParaSwap routes, ParaSwap's swap contract (Augustus v6.2) decides who receives it, from these options:"
+msgstr "El intercambio se cotiza antes de ejecutarse. Si se ejecuta en mejores condiciones que las cotizadas, la diferencia es el deslizamiento positivo. En las rutas de ParaSwap, su contrato de intercambio (Augustus v6.2) decide quién recibe esa diferencia según estas opciones:"
 
 #: src/components/transactions/Bridge/BridgeActions.tsx
 msgid "Bridging {symbol}"
@@ -3694,22 +3171,14 @@ msgstr ""
 msgid "Claim all rewards"
 msgstr "Reclamar todas las recompensas"
 
-#: src/modules/markets/MarketAssetsListContainer.tsx
-msgid "These assets are temporarily frozen or paused by Aave community decisions, meaning that further supply / borrow, or rate swap of these assets are unavailable. Withdrawals and debt repayments are allowed. Follow the <0>Aave governance forum</0> for further updates."
-msgstr "Estos activos están temporalmente congelados o pausados por decisiones de la comunidad de Aave, lo que significa que no se puede suministrar / tomar prestado o intercambiar tasas de estos activos. Se permiten retiros y pagos de deuda. Sigue el <0>foro de gobierno de Aave</0> para más actualizaciones."
-
-#: src/modules/governance/VotingPowerInfoPanel.tsx
-msgid "Your proposition power is based on your AAVE/stkAAVE balance and received delegations."
-msgstr "Tu poder de proposición se basa en tu balance de AAVE/stkAAVE y delegaciones recibidas."
-
-#: src/modules/bridge/BridgeWrapper.tsx
-msgid "You don't have any bridge transactions"
-msgstr ""
-
 #: src/components/transactions/UnStake/UnStakeActions.tsx
 #: src/modules/umbrella/UnstakeModalActions.tsx
 msgid "Unstake {symbol}"
 msgstr "Unstakear {symbol}"
+
+#: src/modules/markets/MarketAssetsListContainer.tsx
+msgid "These assets are temporarily frozen or paused by Aave community decisions, meaning that further supply / borrow, or rate swap of these assets are unavailable. Withdrawals and debt repayments are allowed."
+msgstr "Estos activos están temporalmente congelados o pausados por decisiones de la comunidad de Aave, lo que significa que no se puede suministrar / tomar prestado o intercambiar tasas de estos activos. Se permiten retiros y pagos de deuda."
 
 #: src/components/transactions/Bridge/BridgeDestinationInput.tsx
 msgid "Enter ETH address or ENS"
@@ -3719,18 +3188,6 @@ msgstr ""
 msgid "Review tx"
 msgstr "Revisión tx"
 
-#: src/modules/governance/VoteBar.tsx
-msgid "NAY"
-msgstr "NO"
-
-#: src/modules/history/actions/ActionDetails.tsx
-msgid "for"
-msgstr "para"
-
-#: src/components/transactions/GovRepresentatives/GovRepresentativesActions.tsx
-msgid "Confirm transaction"
-msgstr "Confirmar transacción"
-
 #: src/components/infoTooltips/WrappedTokenToolTipContent.tsx
 msgid "Exchange rate"
 msgstr "Tasa de cambio"
@@ -3739,6 +3196,10 @@ msgstr "Tasa de cambio"
 #: src/modules/umbrella/StakeCooldownModalContent.tsx
 msgid "You unstake here"
 msgstr "Unstakea aquí"
+
+#: src/components/infoTooltips/SwapFeeTooltip.tsx
+msgid "This interface adds a 0.01% fee to ParaSwap swaps, and with it ParaSwap's contract gives you all positive slippage. <0>Learn more.</0>"
+msgstr "Esta interfaz añade una comisión del 0.01% a los intercambios con ParaSwap. Con ella, el contrato de ParaSwap te entrega todo el deslizamiento positivo. <0>Más información.</0>"
 
 #: src/components/caps/CapsHint.tsx
 #: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsListMobileItem.tsx
@@ -3750,8 +3211,6 @@ msgstr "Disponible para tomar prestado"
 msgid "Health factor is not below the threshold"
 msgstr "El factor de salud no está por debajo del umbral"
 
-#: src/modules/governance/proposal/ProposalTopPanel.tsx
-#: src/modules/migration/MigrationTopPanel.tsx
 #: src/modules/reserve-overview/ReserveTopDetailsWrapper.tsx
 msgid "Go Back"
 msgstr "Volver atrás"
@@ -3760,25 +3219,21 @@ msgstr "Volver atrás"
 msgid "The address of the pool addresses provider is invalid"
 msgstr "La dirección del proveedor del grupo de direcciones no es válida"
 
-#: src/modules/governance/proposal/VoteInfo.tsx
-msgid "Your voting info"
-msgstr "Tu información de voto"
+#: src/modules/help/HelpContent.tsx
+msgid "Your health factor measures how well your deposited collateral covers your borrowed assets. If your loan-to-value ratio goes above the liquidation threshold, your health factor falls below 1 and your collateral may be liquidated. You can reduce the risk of liquidation by supplying more collateral or repaying part of your debt."
+msgstr "Tu factor de salud mide hasta qué punto la garantía que has depositado cubre los activos que has tomado prestados. Si la relación préstamo-valor supera el umbral de liquidación, tu factor de salud cae por debajo de 1 y tu garantía podría liquidarse. Puedes reducir el riesgo de liquidación aportando más garantía o reembolsando parte de tu deuda."
 
-#: pages/v3-migration.page.tsx
+#: src/components/transactions/Swap/details/ParaswapCostsDetails.tsx
+#: src/modules/help/HelpContent.tsx
+msgid "0.01%: 85% to cp0x, 15% to ParaSwap"
+msgstr "0.01%: 85% para cp0x y 15% para ParaSwap"
+
 #: src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsList.tsx
 msgid "Nothing borrowed yet"
 msgstr "Nada tomado prestado aún"
 
-#: src/components/transactions/GovRepresentatives/GovRepresentativesModalContent.tsx
-msgid "Remove"
-msgstr "Eliminar"
-
 #: src/components/transactions/Swap/inputs/shared/SwitchSlippageSelector.tsx
 msgid "Auto Slippage"
-msgstr ""
-
-#: src/components/incentives/MeritIncentivesTooltipContent.tsx
-msgid "Supply {0} and double your yield by <0><1>verifying your humanity through Self</1></0> for {1} per user."
 msgstr ""
 
 #: src/modules/reserve-overview/ReserveTopDetails.tsx
@@ -3788,10 +3243,6 @@ msgstr "Precio del oráculo"
 #: src/components/infoTooltips/GasTooltip.tsx
 msgid "This gas calculation is only an estimation. Your wallet will set the price of the transaction. You can modify the gas settings directly from your wallet provider."
 msgstr "Este cálculo de gas es solo una estimación. Tu cartera establecerá el precio de la transacción. Puedes modificar la configuración de gas directamente desde tu proveedor de cartera."
-
-#: src/components/transactions/MigrateV3/MigrateV3ModalContent.tsx
-msgid "Go to V3 Dashboard"
-msgstr "Ir al panel de control V3"
 
 #: src/modules/reserve-overview/ReserveActions.tsx
 msgid "Since this asset is frozen, the only available actions are withdraw and repay which can be accessed from the <0>Dashboard</0>"
@@ -3806,14 +3257,18 @@ msgstr "Cantidad a tomar prestado para alcanzar el {0}% de utilización"
 msgid "Cancel order"
 msgstr ""
 
+#: src/components/incentives/EtherfiIncentivesTooltipContent.tsx
+msgid "Ether.fi loyalty points"
+msgstr "Puntos de fidelidad Ether.fi"
+
 #: src/components/ConnectWalletPaper.tsx
 #: src/components/ConnectWalletPaperStaking.tsx
 msgid "Please, connect your wallet"
 msgstr "Por favor, conecta tu cartera"
 
-#: src/components/incentives/MeritIncentivesTooltipContent.tsx
-msgid "Merit Program rewards can be claimed"
-msgstr ""
+#: src/components/infoTooltips/SpkAirdropTooltip.tsx
+msgid "SPK rewards"
+msgstr "Recompensas SPK"
 
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsList.tsx
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsList.tsx
@@ -3825,6 +3280,8 @@ msgid "You must disable {0} as collateral before exiting E-Mode. These assets ha
 msgstr ""
 
 #: src/components/transactions/FlowCommons/Error.tsx
+#: src/modules/abpt/GetAbptContent.tsx
+#: src/modules/abpt/GetAbptContent.tsx
 msgid "Transaction failed"
 msgstr "Error en la transacción"
 
@@ -3837,19 +3294,11 @@ msgstr "Préstamo flash inválido"
 msgid "No search results{0}"
 msgstr "Sin resultados de búsqueda{0}"
 
-#: src/modules/bridge/BridgeWrapper.tsx
-msgid "Status"
-msgstr ""
-
 #: src/components/transactions/ClaimRewards/ClaimRewardsActions.tsx
 #: src/components/transactions/ClaimRewards/RewardsSelect.tsx
 #: src/components/transactions/ClaimRewards/RewardsSelect.tsx
 msgid "Claim all protocol rewards"
 msgstr ""
-
-#: src/modules/migration/MigrationBottomPanel.tsx
-msgid "No assets selected to migrate."
-msgstr "No hay activos seleccionados para migrar."
 
 #: src/components/AddressBlockedModal.tsx
 msgid "Connection Error"
@@ -3858,11 +3307,6 @@ msgstr ""
 #: src/components/transactions/Swap/errors/shared/GasEstimationError.tsx
 msgid "Tip: Try improving your order parameters"
 msgstr ""
-
-#: src/components/transactions/MigrateV3/MigrateV3Actions.tsx
-#: src/components/transactions/StakingMigrate/StakingMigrateActions.tsx
-msgid "Migrating"
-msgstr "Migrando"
 
 #: src/components/transactions/Swap/actions/DebtSwap/DebtSwapActionsViaCoW.tsx
 #: src/components/transactions/Swap/actions/DebtSwap/DebtSwapActionsViaCoW.tsx
@@ -3877,10 +3321,6 @@ msgstr ""
 msgid "For repayment of a specific type of debt, the user needs to have debt that type"
 msgstr "Para el pago de un tipo específico de deuda, el usuario necesita tener una deuda de ese tipo"
 
-#: src/modules/history/HistoryWrapperMobile.tsx
-msgid "Export data to"
-msgstr "Exportar datos a"
-
 #: src/modules/staking/BuyWithFiatModal.tsx
 msgid "Buy Crypto with Fiat"
 msgstr "Comprar Crypto con Fiat"
@@ -3893,10 +3333,6 @@ msgstr "La cantidad máxima disponible para tomar prestado está limitada porque
 msgid "Custom slippage"
 msgstr ""
 
-#: src/components/infoTooltips/KernelAirdropTooltip.tsx
-msgid "This asset is eligible for Kernel points incentive program. Aave Labs does not guarantee the program and accepts no liability."
-msgstr ""
-
 #: src/components/transactions/ClaimRewards/ClaimRewardsModalContent.tsx
 msgid "You have no rewards to claim at this time."
 msgstr ""
@@ -3904,6 +3340,10 @@ msgstr ""
 #: src/components/transactions/Swap/errors/shared/InsufficientBorrowPowerBlockingError.tsx
 msgid "Insufficient collateral to cover new borrow position. Wallet must have borrowing power remaining to perform debt switch."
 msgstr "Garantía insuficiente para cubrir la nueva posición de préstamo. La cartera debe tener poder de préstamo suficiente para realizar el cambio de deuda."
+
+#: pages/500.page.tsx
+msgid "Telegram channel"
+msgstr "Canal de Telegram"
 
 #: src/components/transactions/StakeRewardClaimRestake/StakeRewardClaimRestakeModalContent.tsx
 msgid "Restaked"
@@ -3920,8 +3360,6 @@ msgstr "Restakeado"
 #: src/modules/dashboard/lists/BorrowedPositionsList/BorrowedPositionsListItem.tsx
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListItem.tsx
 #: src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsListMobileItem.tsx
-#: src/modules/history/actions/ActionDetails.tsx
-#: src/modules/history/HistoryFilterMenu.tsx
 msgid "Swap"
 msgstr ""
 
@@ -3949,11 +3387,9 @@ msgstr "Idioma"
 msgid "Allows you to decide whether to use a supplied asset as collateral. An asset used as collateral will affect your borrowing power and health factor."
 msgstr "Te permite decidir si utilizar un activo suministrado como garantía. Un activo utilizado como garantía afectará a tu poder de préstamo y factor de salud."
 
-#: src/modules/history/actions/ActionDetails.tsx
-#: src/modules/history/actions/ActionDetails.tsx
-#: src/modules/history/actions/ActionDetails.tsx
-msgid "Cancelled"
-msgstr ""
+#: src/modules/help/HelpContent.tsx
+msgid "No restrictions: the interface does not block countries or screen addresses."
+msgstr "Sin restricciones: la interfaz no bloquea países ni filtra direcciones."
 
 #: src/utils/eMode.ts
 msgid "Stablecoin"
@@ -3962,10 +3398,6 @@ msgstr "Stablecoin"
 #: src/ui-config/errorMapping.tsx
 msgid "Stable debt supply is not zero"
 msgstr "El balance de deuda estable no es cero"
-
-#: src/modules/sGho/SGhoHeader.tsx
-msgid "Savings GHO"
-msgstr ""
 
 #: src/components/transactions/FlowCommons/TxModalDetails.tsx
 msgid "Rewards APR"
@@ -3979,9 +3411,17 @@ msgstr ""
 msgid "You {action} <0/> {symbol}"
 msgstr "Tu {action} <0/> {symbol}"
 
-#: pages/500.page.tsx
-msgid "Discord channel"
-msgstr "Canal de Discord"
+#: src/components/infoTooltips/SuperFestTooltip.tsx
+msgid "Optimism SuperFest"
+msgstr "Optimism SuperFest"
+
+#: src/modules/markets/MarketAssetsListContainer.tsx
+msgid "Show frozen/paused assets"
+msgstr ""
+
+#: src/modules/help/HelpContent.tsx
+msgid "cp0x Aave is an independent interface to the Aave protocol, built by cp0x as a public good. Not affiliated with Aave Labs."
+msgstr "cp0x Aave es una interfaz independiente del protocolo Aave, creada por cp0x como bien público. No está afiliada a Aave Labs."
 
 #: src/ui-config/errorMapping.tsx
 msgid "The caller of the function is not an AToken"
@@ -3991,21 +3431,8 @@ msgstr "El llamador de la función no es un AToken"
 msgid "You do not have supplies in this currency"
 msgstr "No tienes suministros en este activo"
 
-#: src/components/transactions/GovVote/GovVoteActions.tsx
-#: src/components/transactions/GovVote/GovVoteActions.tsx
-msgid "VOTE YAE"
-msgstr "VOTAR SI"
-
 #: src/components/transactions/Swap/errors/shared/GenericError.tsx
 msgid "{message}"
-msgstr ""
-
-#: src/components/transactions/Faucet/FaucetActions.tsx
-msgid "Faucet {0}"
-msgstr "Faucet {0}"
-
-#: src/modules/bridge/BridgeWrapper.tsx
-msgid "Source"
 msgstr ""
 
 #: src/components/transactions/ClaimRewards/RewardsSelect.tsx
@@ -4016,29 +3443,13 @@ msgstr ""
 msgid "The Aave Protocol is programmed to always use the price of 1 GHO = $1. This is different from using market pricing via oracles for other crypto assets. This creates stabilizing arbitrage opportunities when the price of GHO fluctuates."
 msgstr "El Protocolo Aave está programado para usar siempre el precio de 1 GHO = $1. Esto es diferente del uso del precio de mercado a través de oráculos para otros criptoactivos. Esto crea oportunidades de arbitraje estabilizadoras cuando el precio de GHO fluctúa."
 
-#: src/modules/governance/DelegatedInfoPanel.tsx
-msgid "You have no AAVE/stkAAVE/aAave balance to delegate."
-msgstr "No tienes balance de AAVE/stkAAVE/aAave para delegar."
-
 #: src/components/MarketSwitcher.tsx
 msgid "No markets found"
 msgstr ""
 
-#: src/modules/faucet/FaucetTopPanel.tsx
-msgid "With testnet Faucet you can get free assets to test the Aave Protocol. Make sure to switch your wallet provider to the appropriate testnet network, select desired asset, and click ‘Faucet’ to get tokens transferred to your wallet. The assets on a testnet are not “real,” meaning they have no monetary value. <0>Learn more</0>"
-msgstr "Con la testnet Faucet puedes obtener activos gratuitos para probar el Protocolo Aave. Asegúrate de cambiar tu proveedor de cartera a la red de testnet adecuada, selecciona el activo deseado y haz clic en \"Faucet\" para obtener tokens transferidos a tu cartera. Los activos de una testnet no son \"reales\", lo que significada que no tienen valor monetario. <0>Aprende más</0>"
-
 #: src/modules/staking/GetABPTokenModal.tsx
 msgid "Get ABP v2 Token"
 msgstr "Obtener Token ABP v2"
-
-#: src/components/incentives/SonicIncentivesTooltipContent.tsx
-msgid "This asset is eligible for {0} Sonic Rewards."
-msgstr ""
-
-#: pages/safety-module.page.tsx
-msgid "As a result of governance decisions, this ABPT staking pool is now deprecated. You have the flexibility to either migrate all of your tokens to v2 or unstake them without any cooldown period."
-msgstr "Como resultado de las decisiones del gobierno, este pool de stakeo de ABPT está obsoleto. Tienes la flexibilidad de migrar todos tus tokens a v2 o unstakearlos sin ningún periodo de cooldown."
 
 #: src/components/transactions/Supply/SupplyModalContent.tsx
 msgid "Category {selectedEmodeId}"
@@ -4047,18 +3458,6 @@ msgstr ""
 #: src/components/transactions/Emode/EmodeModalContent.tsx
 msgid "Repay your {0} {1, plural, one {borrow} other {borrows}} to use this category."
 msgstr ""
-
-#: src/components/transactions/MigrateV3/MigrateV3ModalContent.tsx
-msgid "Selected assets have successfully migrated. Visit the Market Dashboard to see them."
-msgstr "Los activos seleccionados se han migrado correctamente. Visita el panel de control del mercado para verlos."
-
-#: src/modules/governance/proposal/VotingResults.tsx
-msgid "Current differential"
-msgstr "Diferencial actual"
-
-#: src/hooks/useReserveActionState.tsx
-msgid "Your {networkName} wallet is empty. Get free test {0} at"
-msgstr "Tu cartera de {networkName} está vacía. Consigue {0} de prueba gratis en"
 
 #: src/components/transactions/Warnings/AAVEWarning.tsx
 msgid "tokens, please go to the"
@@ -4072,38 +3471,27 @@ msgstr "Pagar con"
 msgid "Learn more about risks involved"
 msgstr "Aprende más sobre los riesgos involucrados"
 
-#: src/components/FaucetButton.tsx
-#: src/modules/faucet/FaucetTopPanel.tsx
-msgid "{0} Faucet"
-msgstr "{0} Faucet"
-
-#: pages/governance/index.governance.tsx
 #: pages/reserve-overview.page.tsx
-#: pages/sgho.page.tsx
-#: src/modules/governance/UserGovernanceInfo.tsx
-#: src/modules/governance/VotingPowerInfoPanel.tsx
 #: src/modules/reserve-overview/ReserveActions.tsx
 #: src/modules/reserve-overview/ReserveActions.tsx
 msgid "Your info"
 msgstr "Tu información"
 
-#: src/modules/migration/MigrationList.tsx
-#: src/modules/migration/MigrationListMobileItem.tsx
-msgid "APY type change"
-msgstr "Cambio tipo de APY"
-
 #: src/components/isolationMode/IsolatedBadge.tsx
 msgid "Collateral usage is limited because of isolation mode."
 msgstr "El uso de garantías está limitado debido al isolation mode."
+
+#: src/modules/help/HelpContent.tsx
+msgid "Why some parts of the original are missing"
+msgstr "Por qué faltan algunas partes de la interfaz original"
 
 #: src/components/infoTooltips/MigrationDisabledTooltip.tsx
 msgid "Flashloan is disabled for this asset, hence this position cannot be migrated."
 msgstr "El préstamo flash está deshabilitado para este activo, por lo tanto, esta posición no se puede migrar."
 
-#: src/components/transactions/MigrateV3/MigrateV3Actions.tsx
-#: src/components/transactions/StakingMigrate/StakingMigrateActions.tsx
-msgid "Migrate"
-msgstr "Migrar"
+#: src/modules/help/HelpContent.tsx
+msgid "The GHO borrow rate is determined by Aave Governance. This rate may be changed over time depending on the need for the GHO supply to contract or expand."
+msgstr "La tasa de préstamo de GHO la determina Aave Governance. Esta tasa puede cambiar con el tiempo según la necesidad de que la oferta de GHO se contraiga o expanda."
 
 #: src/components/transactions/CollateralChange/CollateralChangeActions.tsx
 msgid "Enable {symbol} as collateral"
@@ -4117,6 +3505,10 @@ msgstr "Modo oscuro"
 msgid "Total market size"
 msgstr "Tamaño total del mercado"
 
+#: src/components/incentives/MerklIncentivesTooltipContent.tsx
+msgid "Eligible for incentives through Merkl and Boosted Yield via Self."
+msgstr ""
+
 #: src/components/transactions/FlowCommons/TxModalDetails.tsx
 msgid "Transaction overview"
 msgstr "Resumen de la transacción"
@@ -4129,13 +3521,9 @@ msgstr "Restakear {symbol}"
 msgid "Limit"
 msgstr ""
 
-#: src/components/transactions/GovDelegation/GovDelegationModalContent.tsx
-msgid "Not a valid address"
-msgstr "Dirección no válida"
-
-#: src/modules/history/actions/ActionDetails.tsx
-msgid "Transaction details not available"
-msgstr ""
+#: src/modules/help/HelpContent.tsx
+msgid "Fixed fee (this interface, the minimum 0.01%)"
+msgstr "Comisión fija (esta interfaz, el mínimo de 0.01%)"
 
 #: src/components/WalletConnection/ReadOnlyModal.tsx
 msgid "Track wallet"
@@ -4199,14 +3587,13 @@ msgstr "Límite de deuda aislado"
 msgid "Protocol supply cap is at 100% for this asset. Further supply unavailable."
 msgstr "El límite de suministro del protocolo está al 100% para este activo. No es posible suministrar más."
 
-#: src/layouts/SupportModal.tsx
-msgid "Submission did not work, please try again later or contact wecare@avara.xyz"
+#: src/components/MarketSwitcher.tsx
+#: src/components/MarketSwitcher.tsx
+msgid "Show legacy markets"
 msgstr ""
 
-#: src/modules/history/actions/ActionDetails.tsx
-#: src/modules/history/actions/ActionDetails.tsx
-#: src/modules/history/actions/ActionDetails.tsx
-msgid "Filled"
+#: src/layouts/SupportModal.tsx
+msgid "Submission did not work, please try again later or contact wecare@avara.xyz"
 msgstr ""
 
 #: src/components/transactions/Repay/RepayModalContent.tsx
@@ -4235,6 +3622,7 @@ msgid "Umbrella is the upgraded version of the Safety Module. Manage your previo
 msgstr ""
 
 #: src/layouts/MobileMenu.tsx
+#: src/layouts/MobileMenu.tsx
 msgid "Menu"
 msgstr "Menú"
 
@@ -4249,7 +3637,6 @@ msgstr ""
 #: src/components/transactions/StakeCooldown/StakeCooldownModalContent.tsx
 #: src/components/transactions/Warnings/BorrowCapWarning.tsx
 #: src/components/transactions/Warnings/DebtCeilingWarning.tsx
-#: src/components/transactions/Warnings/MarketWarning.tsx
 #: src/components/transactions/Warnings/SupplyCapWarning.tsx
 #: src/modules/dashboard/LiquidationRiskParametresModal/LiquidationRiskParametresModal.tsx
 #: src/modules/reserve-overview/BorrowInfo.tsx
@@ -4263,7 +3650,3 @@ msgstr "Aprende más"
 #: src/components/infoTooltips/MigrationDisabledTooltip.tsx
 msgid "Asset is frozen in {marketName} v3 market, hence this position cannot be migrated."
 msgstr "Este activo está congelado en el mercado v3 de {marketName}, por lo tanto, esta posición no se puede migrar."
-
-#: src/modules/migration/MigrationBottomPanel.tsx
-msgid "Be mindful of the network congestion and gas prices."
-msgstr "Ten en cuenta la congestión de la red y los precios del gas."

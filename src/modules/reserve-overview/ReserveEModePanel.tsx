@@ -2,8 +2,9 @@ import { Trans } from '@lingui/macro';
 import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 import CloseIcon from '@mui/icons-material/Close';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
-import { Box, SvgIcon, Tooltip, Typography } from '@mui/material';
+import { Box, SvgIcon, Typography } from '@mui/material';
 import { Fragment } from 'react';
+import { ContentWithTooltip } from 'src/components/ContentWithTooltip';
 import { LiquidationPenaltyTooltip } from 'src/components/infoTooltips/LiquidationPenaltyTooltip';
 import { LiquidationThresholdTooltip } from 'src/components/infoTooltips/LiquidationThresholdTooltip';
 import { MaxLTVTooltip } from 'src/components/infoTooltips/MaxLTVTooltip';
@@ -114,7 +115,8 @@ export const ReserveEModePanel: React.FC<ReserverEModePanelProps> = ({ reserve }
             </Link>
             . To learn more about E-Mode and applied restrictions, see the{' '}
             <Link
-              href="https://aave.com/help/borrowing/e-mode"
+              href="/help#e-mode"
+              target="_blank"
               sx={{ textDecoration: 'underline' }}
               variant="caption"
               color="text.secondary"
@@ -166,9 +168,9 @@ export const ConfigStatus = ({
   return (
     <>
       {warning ? (
-        <Tooltip title={warningTooltip || defaultWarningTooltip} arrow placement="top">
-          <WarningAmberIcon fontSize="small" color="warning" sx={{ ml: 2, cursor: 'help' }} />
-        </Tooltip>
+        <ContentWithTooltip tooltipContent={<>{warningTooltip || defaultWarningTooltip}</>}>
+          <WarningAmberIcon fontSize="small" color="warning" sx={{ ml: 2 }} />
+        </ContentWithTooltip>
       ) : enabled ? (
         <CheckRoundedIcon fontSize="small" color="success" sx={{ ml: 2 }} />
       ) : (

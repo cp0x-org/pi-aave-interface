@@ -1,8 +1,6 @@
-import { AaveV2Ethereum } from '@aave-dao/aave-address-book';
 import { ExternalLinkIcon } from '@heroicons/react/solid';
 import { Trans } from '@lingui/macro';
 import { Box, Button, Divider, SvgIcon } from '@mui/material';
-import { getFrozenProposalLink } from 'src/components/infoTooltips/FrozenTooltip';
 import { PausedTooltipText } from 'src/components/infoTooltips/PausedTooltip';
 import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
 import { Link } from 'src/components/primitives/Link';
@@ -25,18 +23,6 @@ import { ReserveEModePanel } from './ReserveEModePanel';
 import { PanelItem, PanelRow, PanelTitle } from './ReservePanels';
 import { SupplyInfo } from './SupplyInfo';
 
-/**
- * Broken Assets:
- * A list of assets that currently are broken in some way, i.e. has bad data from either the subgraph or backend server
- * Each item represents the ID of the asset, not the underlying address it's deployed to, appended with LendingPoolAddressProvider
- * contract address it is held in. So each item in the array is essentially [underlyingAssetId + LendingPoolAddressProvider address].
- */
-const BROKEN_ASSETS = [
-  // ampl https://governance.aave.com/t/arc-fix-ui-bugs-in-reserve-overview-for-ampl/5885/5?u=sakulstra
-  AaveV2Ethereum.ASSETS.AMPL.UNDERLYING.toLowerCase(),
-  AaveV2Ethereum.ASSETS.FEI.UNDERLYING.toLowerCase(),
-];
-
 type ReserveConfigurationProps = {
   reserve: ReserveWithId;
 };
@@ -50,7 +36,6 @@ export const ReserveConfiguration: React.FC<ReserveConfigurationProps> = ({ rese
       store.currentMarket,
     ])
   );
-  const renderCharts = !BROKEN_ASSETS.includes(reserve.underlyingToken.address);
   const { supplyCap, borrowCap, debtCeiling } = useAssetCapsSDK();
   const showSupplyCapStatus: boolean = reserve.supplyInfo.supplyCap.amount.value !== '0';
   const showBorrowCapStatus: boolean = reserve.borrowInfo?.borrowCap.amount.value !== '0';
@@ -63,22 +48,11 @@ export const ReserveConfiguration: React.FC<ReserveConfigurationProps> = ({ rese
       <Box>
         {reserve.isFrozen && !offboardingDiscussion ? (
           <Warning sx={{ mt: '16px', mb: '40px' }} severity="error">
-            <Trans>
-              This asset is frozen due to an Aave community decision.{' '}
-              <Link
-                href={getFrozenProposalLink(
-                  reserve.underlyingToken.symbol.toLocaleLowerCase(),
-                  currentMarket
-                )}
-                sx={{ textDecoration: 'underline' }}
-              >
-                <Trans>More details</Trans>
-              </Link>
-            </Trans>
+            <Trans>This asset is frozen due to an Aave community decision.</Trans>
           </Warning>
         ) : offboardingDiscussion ? (
           <Warning sx={{ mt: '16px', mb: '40px' }} severity="error">
-            <OffboardingWarning discussionLink={offboardingDiscussion} />
+            <OffboardingWarning />
           </Warning>
         ) : (
           reserve.underlyingToken.symbol == 'AMPL' && (
@@ -93,15 +67,7 @@ export const ReserveConfiguration: React.FC<ReserveConfigurationProps> = ({ rese
             <Warning sx={{ mt: '16px', mb: '40px' }} severity="error">
               <Trans>
                 MAI has been paused due to a community decision. Supply, borrows and repays are
-                impacted.{' '}
-                <Link
-                  href={
-                    'https://governance.aave.com/t/arfc-add-mai-to-arbitrum-aave-v3-market/12759/8'
-                  }
-                  sx={{ textDecoration: 'underline' }}
-                >
-                  <Trans>More details</Trans>
-                </Link>
+                impacted.
               </Trans>
             </Warning>
           ) : (
@@ -117,7 +83,6 @@ export const ReserveConfiguration: React.FC<ReserveConfigurationProps> = ({ rese
         <SupplyInfo
           reserve={reserve}
           currentMarketData={currentMarketData}
-          renderCharts={renderCharts}
           showSupplyCapStatus={showSupplyCapStatus}
           supplyCap={supplyCap}
           debtCeiling={debtCeiling}
@@ -135,17 +100,13 @@ export const ReserveConfiguration: React.FC<ReserveConfigurationProps> = ({ rese
               {reserve.borrowInfo?.borrowingState !== 'ENABLED' &&
                 !reserve.eModeInfo?.some((eMode) => eMode.canBeBorrowed) && (
                   <Warning sx={{ mb: '40px' }} severity="error">
-                    <BorrowDisabledWarning
-                      symbol={reserve.underlyingToken.symbol}
-                      currentMarket={currentMarket}
-                    />
+                    <BorrowDisabledWarning />
                   </Warning>
                 )}
               <BorrowInfo
                 reserve={reserve}
                 currentMarketData={currentMarketData}
                 currentNetworkConfig={currentNetworkConfig}
-                renderCharts={renderCharts}
                 showBorrowCapStatus={showBorrowCapStatus}
                 borrowCap={borrowCap}
               />
