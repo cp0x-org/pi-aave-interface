@@ -18,10 +18,7 @@ export const BorrowCapMaxedTooltip = ({ borrowCap, ...rest }: BorrowCapMaxedTool
       <TextWithTooltip {...rest} icon={<ExclamationIcon />} iconColor="warning.main" iconSize={18}>
         <>
           <Trans>Protocol borrow cap at 100% for this asset. Further borrowing unavailable.</Trans>{' '}
-          <Link
-            href="https://docs.aave.com/developers/whats-new/supply-borrow-caps"
-            underline="always"
-          >
+          <Link href="/help#caps" target="_blank" underline="always">
             <Trans>Learn more</Trans>
           </Link>
         </>

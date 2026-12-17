@@ -13,7 +13,6 @@ import { saveCowOrderToUserHistory } from 'src/utils/swapAdapterHistory';
 import { useShallow } from 'zustand/react/shallow';
 
 import { TrackAnalyticsHandlers } from '../../analytics/useTrackAnalytics';
-import { COW_PARTNER_FEE } from '../../constants/cow.constants';
 import { APP_CODE_PER_SWAP_TYPE } from '../../constants/shared.constants';
 import {
   addOrderTypeToAppData,
@@ -233,12 +232,6 @@ export const RepayWithCollateralActionsViaCoW = ({
         quoteId: isCowProtocolRates(state.swapRate) ? state.swapRate?.quoteId : undefined,
         validTo,
         slippageBps: state.orderType == OrderType.MARKET ? Number(state.slippage) * 100 : undefined,
-        partnerFee: COW_PARTNER_FEE(
-          state.sellAmountToken.symbol,
-          state.buyAmountToken.symbol,
-          state.swapType,
-          currentMarket
-        ),
       };
 
       const orderToSign = getOrderToSign(

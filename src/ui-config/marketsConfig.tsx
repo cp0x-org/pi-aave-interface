@@ -62,7 +62,6 @@ export type MarketDataType = {
   permissionComponent?: ReactNode;
   subgraphUrl?: string;
   logo?: string;
-  externalUrl?: string; // URL for external markets like Aptos
   addresses: {
     LENDING_POOL_ADDRESS_PROVIDER: string;
     LENDING_POOL: string;
@@ -104,7 +103,6 @@ export enum CustomMarket {
   proto_celo_v3 = 'proto_celo_v3',
   proto_soneium_v3 = 'proto_soneium_v3',
   proto_horizon_v3 = 'proto_horizon_v3',
-  proto_aptos_v3 = 'proto_aptos_v3',
   proto_plasma_v3 = 'proto_plasma_v3',
   proto_ink_v3 = 'proto_ink_v3',
   proto_megaeth_v3 = 'proto_megaeth_v3',
@@ -704,22 +702,6 @@ export const marketsData: {
       COLLECTOR: AaveV3ZkSync.COLLECTOR,
     },
   },
-  [CustomMarket.proto_aptos_v3]: {
-    marketTitle: 'Aptos',
-    market: CustomMarket.proto_aptos_v3,
-    v3: true,
-    chainId: ChainId.mainnet, // Using mainnet since Aptos is external
-    logo: '/icons/markets/aptos.svg',
-    externalUrl: 'https://aptos.aave.com',
-    addresses: {
-      LENDING_POOL_ADDRESS_PROVIDER: '',
-      LENDING_POOL: '',
-      WALLET_BALANCE_PROVIDER: '',
-      UI_POOL_DATA_PROVIDER: '',
-      UI_INCENTIVE_DATA_PROVIDER: '',
-    },
-  },
-
   [CustomMarket.proto_celo_v3]: {
     marketTitle: 'Celo',
     market: CustomMarket.proto_celo_v3,

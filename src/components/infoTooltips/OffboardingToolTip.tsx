@@ -4,12 +4,12 @@ import { Box, SvgIcon } from '@mui/material';
 import { ContentWithTooltip } from '../ContentWithTooltip';
 import { OffboardingWarning } from '../Warnings/OffboardingWarning';
 
-export const OffboardingTooltip = ({ discussionLink }: { discussionLink: string }) => {
+export const OffboardingTooltip = () => {
   return (
     <ContentWithTooltip
       tooltipContent={
         <Box>
-          <OffboardingWarning discussionLink={discussionLink} />
+          <OffboardingWarning />
         </Box>
       }
     >

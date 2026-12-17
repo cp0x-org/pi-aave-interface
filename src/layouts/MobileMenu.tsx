@@ -16,7 +16,6 @@ import {
 import React, { ReactNode, useEffect, useState } from 'react';
 import { useModalContext } from 'src/hooks/useModal';
 import { useWeb3Context } from 'src/libs/hooks/useWeb3Context';
-import { PROD_ENV } from 'src/utils/marketsAndNetworksConfig';
 
 import { Link } from '../components/primitives/Link';
 import { moreItemHref, moreNavigation } from '../ui-config/menu-items';
@@ -26,7 +25,6 @@ import { LanguageListItem, LanguagesList } from './components/LanguageSwitcher';
 import { MobileCloseButton } from './components/MobileCloseButton';
 import { NavItems } from './components/NavItems';
 import { ShieldSwitcher } from './components/ShieldSwitcher';
-import { TestNetModeSwitcher } from './components/TestNetModeSwitcher';
 
 interface MobileMenuProps {
   open: boolean;
@@ -89,7 +87,6 @@ export const MobileMenu = ({ open, setOpen, headerHeight }: MobileMenuProps) => 
               <List>
                 <DarkModeSwitcher />
                 <ShieldSwitcher />
-                {PROD_ENV && <TestNetModeSwitcher />}
                 <LanguageListItem onClick={() => setIsLanguagesListOpen(true)} />
               </List>
             </MenuItemsWrapper>
@@ -101,17 +98,6 @@ export const MobileMenu = ({ open, setOpen, headerHeight }: MobileMenuProps) => 
                 >
                   <ListItemText>
                     <Trans>Watch wallet</Trans>
-                  </ListItemText>
-                </ListItem>
-
-                <ListItem
-                  sx={{ color: colors.ink }}
-                  component={Link}
-                  href={'/v3-migration'}
-                  onClick={() => setOpen(false)}
-                >
-                  <ListItemText>
-                    <Trans>Migrate to Aave V3</Trans>
                   </ListItemText>
                 </ListItem>
                 {moreNavigation.map((item, index) => (

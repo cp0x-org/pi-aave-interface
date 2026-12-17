@@ -19,7 +19,10 @@ export interface IconData {
   waToken?: boolean;
 }
 
+// The strip ignores the pointer: it widens on hover, and the element under a still pointer would change, so every new
+// mouseover would restart the tooltip's pause. The MultiIcon box keeps its mouseenter and still widens the strip.
 const IconWrapper = styled(Box)<{ expanded: boolean }>(({ theme, expanded }) => ({
+  pointerEvents: 'none',
   display: 'flex',
   alignItems: 'center',
   gap: expanded ? '2px' : '0',
@@ -66,11 +69,9 @@ export function MultiIcon({ icons, onHover }: MultiIconProps) {
 }
 
 export function MultiIconWithTooltip({ icons, tooltipContent }: MultiIconWithTooltipProps) {
-  const [open, setOpen] = useState(false);
-
   return (
-    <ContentWithTooltip open={open} tooltipContent={tooltipContent} withoutHover>
-      <MultiIcon icons={icons} onHover={(hovering) => setOpen(hovering)} />
+    <ContentWithTooltip tooltipContent={tooltipContent} withoutHover>
+      <MultiIcon icons={icons} />
     </ContentWithTooltip>
   );
 }

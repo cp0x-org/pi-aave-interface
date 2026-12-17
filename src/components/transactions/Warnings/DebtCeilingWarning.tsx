@@ -37,10 +37,7 @@ export const DebtCeilingWarning = ({
   return (
     <Warning severity={severity} icon={icon} {...rest}>
       {renderText()}{' '}
-      <Link
-        href="https://docs.aave.com/faq/aave-v3-features#how-does-isolation-mode-affect-my-borrowing-power"
-        underline="always"
-      >
+      <Link href="/help#debt-ceiling" target="_blank" underline="always">
         <Trans>Learn more</Trans>
       </Link>
     </Warning>

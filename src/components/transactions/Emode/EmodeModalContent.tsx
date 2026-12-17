@@ -328,7 +328,7 @@ export const EmodeModalContent = ({ user }: { user: ExtendedFormattedUser }) => 
           <Link
             sx={{ textDecoration: 'underline' }}
             variant="caption"
-            href="https://aave.com/help/borrowing/e-mode"
+            href="/help#e-mode"
             target="_blank"
             rel="noopener"
           >

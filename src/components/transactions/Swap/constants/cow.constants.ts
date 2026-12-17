@@ -3,7 +3,6 @@ import { AaveFlashLoanType } from '@cowprotocol/sdk-flash-loans';
 import { CustomMarket } from 'src/ui-config/marketsConfig';
 import { marketsData } from 'src/utils/marketsAndNetworksConfig';
 
-import { getAssetGroup } from '../helpers/shared/assetCorrelation.helpers';
 import { OrderType, SwapType } from '../types';
 
 export const HOOK_ADAPTER_PER_TYPE: Record<AaveFlashLoanType, Record<SupportedChainId, string>> = {
@@ -152,47 +151,32 @@ export const COW_PROTOCOL_ETH_FLOW_ADDRESS_BY_ENV = (env: CowEnv) => {
 export const COW_CREATE_ORDER_ABI =
   'function createOrder((address,address,uint256,uint256,bytes32,uint256,uint32,bool,int64)) returns (bytes32)';
 
-const DEFAULT_PARTNER_FEE_SAME_GROUP_BPS = 15;
-const DEFAULT_PARTNER_FEE_CROSS_GROUP_BPS = 25;
-const PARTNER_FEE_BPS_BY_SWAP_TYPE: Partial<Record<SwapType, number>> = {
-  [SwapType.DebtSwap]: 0,
-};
-
 const getPartnerFeeRecipient = (market: CustomMarket): string => {
   const collector = marketsData[market]?.addresses?.COLLECTOR;
   return collector || COW_EVM_RECIPIENT;
 };
 
 export const COW_PARTNER_FEE = (
-  tokenFromSymbol: string,
-  tokenToSymbol: string,
-  swapType: SwapType,
+  _tokenFromSymbol: string,
+  _tokenToSymbol: string,
+  _swapType: SwapType,
   market: CustomMarket
-) => {
-  const swapTypeBps = swapType !== undefined ? PARTNER_FEE_BPS_BY_SWAP_TYPE[swapType] : undefined;
-
-  const defaultBps =
-    getAssetGroup(tokenFromSymbol) == getAssetGroup(tokenToSymbol)
-      ? DEFAULT_PARTNER_FEE_SAME_GROUP_BPS
-      : DEFAULT_PARTNER_FEE_CROSS_GROUP_BPS;
-
-  return {
-    volumeBps: swapTypeBps !== undefined ? swapTypeBps : defaultBps,
-    recipient: getPartnerFeeRecipient(market),
-  };
-};
+) => ({
+  volumeBps: 0,
+  recipient: getPartnerFeeRecipient(market),
+});
 
 export const FLASH_LOAN_FEE_BPS = 5;
 
 export const COW_APP_DATA = (
-  tokenFromSymbol: string,
-  tokenToSymbol: string,
+  _tokenFromSymbol: string,
+  _tokenToSymbol: string,
   slippageBips: number,
   smartSlippage: boolean,
   orderType: OrderType,
   appCode: string,
-  swapType: SwapType,
-  market: CustomMarket,
+  _swapType: SwapType,
+  _market: CustomMarket,
   hooks?: Record<string, unknown>
 ) => ({
   appCode: appCode,
@@ -205,7 +189,6 @@ export const COW_APP_DATA = (
       ? { quote: { slippageBips, smartSlippage } }
       : // Slippage is not used in limit orders
         {}),
-    partnerFee: COW_PARTNER_FEE(tokenFromSymbol, tokenToSymbol, swapType, market),
     hooks,
   },
 });

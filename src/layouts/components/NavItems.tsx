@@ -91,43 +91,6 @@ export const NavItems = ({ setOpen }: NavItemsProps) => {
         disablePadding
       >
         {md ? (
-          <Typography
-            component={Link}
-            href={ROUTES.sGHO}
-            variant="h2"
-            color={colors.ink}
-            sx={{ width: '100%', p: 4 }}
-            onClick={() => handleClick('sGHO', true)}
-          >
-            <Trans>sGHO</Trans>
-          </Typography>
-        ) : (
-          <Button
-            component={Link}
-            onClick={() => handleClick('sGHO', false)}
-            href={ROUTES.sGHO}
-            sx={{
-              color: colors.muted,
-              p: '6px 8px',
-              fontSize: '15px',
-              fontWeight: 500,
-              '&:hover': { color: colors.ink2, bgcolor: 'transparent' },
-              '&.active': { color: colors.ink },
-            }}
-          >
-            <Trans>Savings</Trans>
-          </Button>
-        )}
-      </ListItem>
-
-      <ListItem
-        sx={{
-          width: { xs: '100%', lg: 'unset' },
-          mr: { xs: 0, lg: 2 },
-        }}
-        disablePadding
-      >
-        {md ? (
           <>
             <Typography
               component={Link}

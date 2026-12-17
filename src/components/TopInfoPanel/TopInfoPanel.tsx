@@ -14,7 +14,6 @@ export const TopInfoPanel = ({
   pageTitle,
   titleComponent,
   withMarketSwitcher,
-  withMigrateButton,
   withFavoriteButton,
   bridge,
   children,
@@ -36,7 +35,6 @@ export const TopInfoPanel = ({
               <PageTitle
                 pageTitle={pageTitle}
                 withMarketSwitcher={withMarketSwitcher}
-                withMigrateButton={withMigrateButton}
                 withFavoriteButton={withFavoriteButton}
                 bridge={bridge}
               />

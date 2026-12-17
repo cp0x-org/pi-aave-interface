@@ -1,10 +1,8 @@
-import { ExternalLinkIcon } from '@heroicons/react/outline';
 import { Trans } from '@lingui/macro';
-import { Box, Button, SvgIcon, Typography } from '@mui/material';
+import { Box, Button, Typography } from '@mui/material';
 import { BasicModal } from 'src/components/primitives/BasicModal';
+import { Link, ROUTES } from 'src/components/primitives/Link';
 import { TokenIcon } from 'src/components/primitives/TokenIcon';
-import { useRootStore } from 'src/store/root';
-import { GENERAL } from 'src/utils/events';
 
 type GetABPTokenModalProps = {
   open: boolean;
@@ -12,8 +10,6 @@ type GetABPTokenModalProps = {
 };
 
 export const GetABPTokenModal = ({ open, close }: GetABPTokenModalProps) => {
-  const trackEvent = useRootStore((store) => store.trackEvent);
-
   return (
     <>
       <BasicModal open={open} setOpen={close}>
@@ -28,27 +24,17 @@ export const GetABPTokenModal = ({ open, close }: GetABPTokenModalProps) => {
           </Trans>
         </Typography>
         <Button
+          component={Link}
           variant="outlined"
           size="large"
-          endIcon={
-            <SvgIcon>
-              <ExternalLinkIcon />
-            </SvgIcon>
-          }
           fullWidth
           sx={{ px: 4 }}
-          href="https://balancer.fi/pools/ethereum/v2/0x3de27efa2f1aa663ae5d458857e731c129069f29000200000000000000000588"
-          target="_blank"
-          rel="noopener"
-          onClick={() =>
-            trackEvent(GENERAL.EXTERNAL_LINK, {
-              Link: 'Get APBT Tokens',
-            })
-          }
+          href={ROUTES.getAbpt}
+          onClick={close}
         >
           <Box sx={{ display: 'flex', flexGrow: 1 }}>
             <TokenIcon symbol="BAL" sx={{ mr: 2 }} />
-            <Trans>Go to Balancer Pool</Trans>
+            <Trans>Get ABPT V2</Trans>
           </Box>
         </Button>
       </BasicModal>

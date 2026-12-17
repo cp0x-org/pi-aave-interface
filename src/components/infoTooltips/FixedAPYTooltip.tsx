@@ -10,10 +10,7 @@ export const FixedAPYTooltipText = (
   <Trans>
     Interest rate that is determined by Aave Governance. This rate may be changed over time
     depending on the need for the GHO supply to contract/expand.{' '}
-    <Link
-      href="https://docs.gho.xyz/concepts/how-gho-works/interest-rate-discount-model#interest-rate-model"
-      underline="always"
-    >
+    <Link href="/help#gho" target="_blank" underline="always">
       <Trans>Learn more</Trans>
     </Link>
   </Trans>

@@ -1,26 +1,26 @@
 import { Stake } from '@aave/contract-helpers';
 import { StakeUIUserData } from '@aave/contract-helpers/dist/esm/V3-uiStakeDataProvider-contract/types';
-import { ExternalLinkIcon } from '@heroicons/react/outline';
 import { Trans } from '@lingui/macro';
-import { Box, Button, Grid, Stack, SvgIcon, Typography } from '@mui/material';
+import { Box, Button, Grid, Stack, Typography } from '@mui/material';
 import { BigNumber } from 'ethers/lib/ethers';
 import { formatEther } from 'ethers/lib/utils';
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import { ConnectWalletPaperStaking } from 'src/components/ConnectWalletPaperStaking';
 import { ContentContainer } from 'src/components/ContentContainer';
-import { Link } from 'src/components/primitives/Link';
+import { Link, ROUTES } from 'src/components/primitives/Link';
 import { Warning } from 'src/components/primitives/Warning';
 import StyledToggleButton from 'src/components/StyledToggleButton';
 import StyledToggleButtonGroup from 'src/components/StyledToggleButtonGroup';
 import { StakeTokenFormatted, useGeneralStakeUiData } from 'src/hooks/stake/useGeneralStakeUiData';
 import { useUserStakeUiData } from 'src/hooks/stake/useUserStakeUiData';
 import { useModalContext } from 'src/hooks/useModal';
+import { useSavingsMarketData } from 'src/hooks/useSavingsMarketData';
 import { MainLayout } from 'src/layouts/MainLayout';
 import { GetABPToken } from 'src/modules/staking/GetABPToken';
-// import { GhoStakingPanel } from 'src/modules/staking/GhoStakingPanel';
 import { StakingHeader } from 'src/modules/staking/StakingHeader';
 import { StakingPanel } from 'src/modules/staking/StakingPanel';
+import { StkGhoCard } from 'src/modules/stkGho/StkGhoCard';
 import { useRootStore } from 'src/store/root';
 import { SAFETY_MODULE } from 'src/utils/events';
 import { ENABLE_TESTNET, STAGING_ENV } from 'src/utils/marketsAndNetworksConfig';
@@ -63,7 +63,10 @@ const SavingsGhoWithdrawModal = dynamic(() =>
 
 export default function Staking() {
   const { currentAccount } = useWeb3Context();
+  const { marketKey } = useSavingsMarketData();
 
+  const currentMarket = useRootStore((store) => store.currentMarket);
+  const setCurrentMarket = useRootStore((store) => store.setCurrentMarket);
   const currentMarketData = useRootStore((store) => store.currentMarketData);
   const { data: stakeUserResult } = useUserStakeUiData(currentMarketData);
 
@@ -92,14 +95,17 @@ export default function Staking() {
     openUnstake,
     openStakeRewardsClaim,
     openStakeRewardsRestakeClaim,
-    openStakingMigrate,
-    // openSavingsGhoDeposit,
-    // openSavingsGhoWithdraw,
   } = useModalContext();
 
   const [mode, setMode] = useState<Stake>(Stake.aave);
 
   const trackEvent = useRootStore((store) => store.trackEvent);
+
+  useEffect(() => {
+    if (currentMarket !== marketKey) {
+      setCurrentMarket(marketKey);
+    }
+  }, [currentMarket, marketKey, setCurrentMarket]);
 
   useEffect(() => {
     trackEvent('Page Viewed', {
@@ -227,55 +233,6 @@ export default function Staking() {
                   }}
                 />
               </Grid>
-              {/* <Grid
-                item
-                xs={12}
-                lg={6}
-                sx={{ display: { xs: !isStkGho ? 'none' : 'block', lg: 'block' } }}
-              >
-                <GhoStakingPanel
-                  stakeTitle="sGHO (formerly stkGHO)"
-                  stakedToken="GHO"
-                  icon="sgho"
-                  maxSlash={stkGho?.maxSlashablePercentageFormatted || '0'}
-                  stakeData={stkGho}
-                  stakeUserData={stkGhoUserData}
-                  onStakeAction={() => {
-                    trackEvent(SAFETY_MODULE.STAKE_SAFETY_MODULE, {
-                      action: SAFETY_MODULE.OPEN_STAKE_MODAL,
-                      asset: 'GHO',
-                      stakeType: 'Safety Module',
-                    });
-                    openSavingsGhoDeposit();
-                  }}
-                  onCooldownAction={() => {
-                    trackEvent(SAFETY_MODULE.STAKE_SAFETY_MODULE, {
-                      action: SAFETY_MODULE.OPEN_WITHDRAW_MODAL,
-                      asset: 'GHO',
-                      stakeType: 'Safety Module',
-                    });
-                    openSavingsGhoWithdraw();
-                  }}
-                  onUnstakeAction={() => {
-                    trackEvent(SAFETY_MODULE.STAKE_SAFETY_MODULE, {
-                      action: SAFETY_MODULE.OPEN_WITHDRAW_MODAL,
-                      asset: 'GHO',
-                      stakeType: 'Safety Module',
-                    });
-                    openSavingsGhoWithdraw();
-                  }}
-                  onStakeRewardClaimAction={() => {
-                    trackEvent(SAFETY_MODULE.STAKE_SAFETY_MODULE, {
-                      action: SAFETY_MODULE.OPEN_CLAIM_MODAL,
-                      asset: 'GHO',
-                      stakeType: 'Safety Module',
-                      rewardType: 'Claim',
-                    });
-                    openStakeRewardsClaim(Stake.gho, 'AAVE');
-                  }}
-                />
-              </Grid> */}
-
               <Grid
                 item
                 xs={12}
@@ -373,17 +330,15 @@ export default function Staking() {
                       });
                       openStakeRewardsClaim(Stake.bpt, 'AAVE');
                     }}
-                    onMigrateAction={() => {
-                      trackEvent(SAFETY_MODULE.STAKE_SAFETY_MODULE, {
-                        action: 'Open Migration Modal',
-                        asset: 'ABPT',
-                        stakeType: 'Safety Module',
-                      });
-                      openStakingMigrate();
-                    }}
                     headerAction={
                       stkBpt?.inPostSlashingPeriod ? (
-                        <Stack direction="row" alignItems="center" gap={3}>
+                        <Stack
+                          direction="row"
+                          flexWrap="wrap"
+                          justifyContent="flex-end"
+                          alignItems="center"
+                          gap={3}
+                        >
                           <Box
                             sx={(theme) => ({
                               backgroundColor: theme.palette.warning.main,
@@ -398,17 +353,12 @@ export default function Staking() {
                             </Typography>
                           </Box>
                           <Button
+                            component={Link}
+                            href={ROUTES.getAbptReturnV1}
                             variant="outlined"
                             size="small"
-                            component={Link}
-                            endIcon={
-                              <SvgIcon sx={{ width: 14, height: 14 }}>
-                                <ExternalLinkIcon />
-                              </SvgIcon>
-                            }
-                            href="https://pools.balancer.exchange/#/pool/0xc697051d1c6296c24ae3bcef39aca743861d9a81/"
                           >
-                            <Trans>Balancer Pool</Trans>
+                            <Trans>Return ABPT v1</Trans>
                           </Button>
                         </Stack>
                       ) : null
@@ -423,14 +373,17 @@ export default function Staking() {
                         <Warning severity="warning" sx={{ mb: 0 }}>
                           <Trans>
                             As a result of governance decisions, this ABPT staking pool is now
-                            deprecated. You have the flexibility to either migrate all of your
-                            tokens to v2 or unstake them without any cooldown period.
+                            deprecated. You can unstake your tokens without any cooldown period.
                           </Trans>
                         </Warning>
                       </Box>
                     )}
                   </StakingPanel>
                 )}
+              </Grid>
+
+              <Grid item xs={12}>
+                <StkGhoCard />
               </Grid>
             </Grid>
           </>

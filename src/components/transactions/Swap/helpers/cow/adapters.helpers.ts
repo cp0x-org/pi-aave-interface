@@ -16,7 +16,7 @@ import {
 } from '@cowprotocol/sdk-flash-loans';
 import { CustomMarket } from 'src/ui-config/marketsConfig';
 
-import { COW_PARTNER_FEE, DUST_PROTECTION_MULTIPLIER } from '../../constants/cow.constants';
+import { DUST_PROTECTION_MULTIPLIER } from '../../constants/cow.constants';
 import { isCowProtocolRates, OrderType, SwapProvider, SwapState, SwapType } from '../../types';
 import { getCowFlashLoanSdk } from './env.helpers';
 
@@ -36,7 +36,6 @@ export const calculateInstanceAddress = async ({
   validTo,
   type,
   state,
-  market,
 }: {
   user: string;
   validTo: number;
@@ -63,7 +62,6 @@ export const calculateInstanceAddress = async ({
     quoteId,
     side,
     slippageBps,
-    partnerFee,
   } = {
     sellAmountWithMarginForDustProtection: accountForDustProtection(
       state.sellAmountBigInt.toString(),
@@ -80,12 +78,6 @@ export const calculateInstanceAddress = async ({
     quoteId: isCowProtocolRates(state.swapRate) ? state.swapRate?.quoteId : undefined,
     side: state.processedSide,
     slippageBps: state.orderType == OrderType.MARKET ? Number(state.slippage) * 100 : undefined,
-    partnerFee: COW_PARTNER_FEE(
-      state.sellAmountToken.symbol,
-      state.buyAmountToken.symbol,
-      state.swapType,
-      market
-    ),
   };
 
   const { flashLoanFeeAmount, sellAmountToSign } = flashLoanSdk.calculateFlashLoanAmounts({
@@ -104,7 +96,6 @@ export const calculateInstanceAddress = async ({
     quoteId,
     validTo,
     slippageBps,
-    partnerFee,
   };
 
   const orderToSign = getOrderToSign(

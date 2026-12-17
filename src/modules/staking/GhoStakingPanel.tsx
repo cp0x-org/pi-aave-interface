@@ -15,7 +15,6 @@ import {
 import { BigNumber } from 'ethers';
 import { formatEther, formatUnits } from 'ethers/lib/utils';
 import React from 'react';
-import { MeritIncentivesButton } from 'src/components/incentives/IncentivesButton';
 import { DarkTooltip } from 'src/components/infoTooltips/DarkTooltip';
 import { TokenContractTooltip } from 'src/components/infoTooltips/TokenContractTooltip';
 import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
@@ -25,7 +24,6 @@ import { TextWithTooltip } from 'src/components/TextWithTooltip';
 import { StakeTokenFormatted } from 'src/hooks/stake/useGeneralStakeUiData';
 import { useCurrentTimestamp } from 'src/hooks/useCurrentTimestamp';
 import { useModalContext } from 'src/hooks/useModal';
-import { CustomMarket } from 'src/ui-config/marketsConfig';
 import { GENERAL } from 'src/utils/events';
 
 import { StakeActionBox } from './StakeActionBox';
@@ -240,27 +238,6 @@ export const GhoStakingPanel: React.FC<GhoStakingPanelProps> = ({
           )}
         </Box>
 
-        <Box
-          sx={{
-            display: { xs: 'flex', xsm: 'block' },
-            width: { xs: '100%', xsm: 'unset' },
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            mb: { xs: 3, xsm: 0 },
-          }}
-        >
-          <Stack direction="row">
-            <Typography
-              variant={xsm ? 'subheader2' : 'description'}
-              color={xsm ? 'text.secondary' : 'text.primary'}
-            >
-              <Trans>Deposit APR </Trans>
-            </Typography>
-          </Stack>
-          <Stack direction="row" alignItems="center">
-            <MeritIncentivesButton symbol={stakedToken} market={CustomMarket.proto_mainnet_v3} />
-          </Stack>
-        </Box>
         <Box
           sx={{
             display: { xs: 'flex', xsm: 'block' },

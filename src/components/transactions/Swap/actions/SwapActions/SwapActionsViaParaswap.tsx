@@ -10,7 +10,6 @@ import { getErrorTextFromError, TxAction } from 'src/ui-config/errorMapping';
 import { useShallow } from 'zustand/shallow';
 
 import { TrackAnalyticsHandlers } from '../../analytics/useTrackAnalytics';
-import { APP_CODE_PER_SWAP_TYPE } from '../../constants/shared.constants';
 import { useSwapGasEstimation } from '../../hooks/useSwapGasEstimation';
 import {
   areActionsBlocked,
@@ -82,8 +81,6 @@ export const SwapActionsViaParaswap = ({
     setMainTxState({ ...mainTxState, loading: true });
     if (isParaswapRates(state.swapRate)) {
       try {
-        const appCode = APP_CODE_PER_SWAP_TYPE[params.swapType];
-
         // Normal switch using paraswap
         const tx = await fetchParaswapTxParams({
           srcToken: state.sourceToken.addressToSwap,
@@ -95,7 +92,7 @@ export const SwapActionsViaParaswap = ({
           maxSlippage: Number(slippageInPercent),
           permit: signatureParams && signatureParams.signature,
           deadline: signatureParams && signatureParams.deadline,
-          partner: appCode,
+          partner: 'cp0x',
         });
         tx.chainId = state.chainId;
         const txWithGasEstimation = await estimateGasLimit(tx, state.chainId);

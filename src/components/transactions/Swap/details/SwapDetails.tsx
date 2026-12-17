@@ -9,6 +9,7 @@ import { ExternalTokenIcon } from 'src/components/primitives/TokenIcon';
 import { TxModalDetails } from '../../FlowCommons/TxModalDetails';
 import { SwappableToken, SwapParams, SwapProvider, SwapState } from '../types';
 import { CowCostsDetails } from './CowCostsDetails';
+import { ParaswapCostsDetails } from './ParaswapCostsDetails';
 
 export const SwapDetails = ({ params, state }: { params: SwapParams; state: SwapState }) => {
   if (
@@ -78,13 +79,16 @@ export const SwapModalTxDetails = ({
       buyAmountUSD={buyAmountUSD}
     />
   ) : (
-    <MarketOrderTxDetails
-      buyToken={buyToken}
-      safeSlippage={safeSlippage}
-      customReceivedTitle={customReceivedTitle}
-      buyAmount={buyAmount}
-      buyAmountUSD={buyAmountUSD}
-    />
+    <>
+      {provider === SwapProvider.PARASWAP && <ParaswapCostsDetails state={state} />}
+      <MarketOrderTxDetails
+        buyToken={buyToken}
+        safeSlippage={safeSlippage}
+        customReceivedTitle={customReceivedTitle}
+        buyAmount={buyAmount}
+        buyAmountUSD={buyAmountUSD}
+      />
+    </>
   );
 };
 

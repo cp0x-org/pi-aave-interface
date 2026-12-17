@@ -11,8 +11,6 @@ import { BorrowInfo } from '../BorrowInfo';
 import { ReserveEModePanel } from '../ReserveEModePanel';
 import { PanelRow, PanelTitle } from '../ReservePanels';
 
-// import { SavingsGho } from './SavingsGho';
-
 type GhoReserveConfigurationProps = {
   reserve: ReserveWithId;
 };
@@ -60,46 +58,9 @@ export const GhoReserveConfiguration: React.FC<GhoReserveConfigurationProps> = (
                 <ExternalLinkIcon />
               </SvgIcon>
             </Button>
-            <Button
-              component={Link}
-              variant="outlined"
-              size="small"
-              href="https://gho.xyz"
-              sx={{ p: '2px 4px', mt: 2, mr: 2, minWidth: 0 }}
-            >
-              <Typography sx={{ mr: 1, fontSize: '10px' }}>
-                <Trans>Website</Trans>
-              </Typography>
-              <SvgIcon sx={{ fontSize: 14 }}>
-                <ExternalLinkIcon />
-              </SvgIcon>
-            </Button>
-            <Button
-              component={Link}
-              variant="outlined"
-              size="small"
-              href="https://docs.gho.xyz/concepts/faq"
-              sx={{ p: '2px 4px', mt: 2, mr: 2, minWidth: 0 }}
-            >
-              <Typography sx={{ mr: 1, fontSize: '10px' }}>
-                <Trans>FAQ</Trans>
-              </Typography>
-              <SvgIcon sx={{ fontSize: 14 }}>
-                <ExternalLinkIcon />
-              </SvgIcon>
-            </Button>
           </Box>
         </Box>
       </PanelRow>
-      {/* <Divider sx={{ my: { xs: 6, sm: 10 } }} /> */}
-      {/* <PanelRow>
-        <PanelTitle>
-          <Trans>Savings GHO</Trans>
-        </PanelTitle>
-        <Box>
-          <SavingsGho />
-        </Box>
-      </PanelRow> */}
       <Divider sx={{ my: { xs: 6, sm: 10 } }} />
       <PanelRow>
         <PanelTitle>
@@ -108,7 +69,6 @@ export const GhoReserveConfiguration: React.FC<GhoReserveConfigurationProps> = (
         <Box sx={{ flexGrow: 1, minWidth: 0, maxWidth: '100%', width: '100%' }}>
           <BorrowInfo
             showBorrowCapStatus={showBorrowCapStatus}
-            renderCharts={false}
             currentMarketData={currentMarketData}
             currentNetworkConfig={currentNetworkConfig}
             reserve={reserve}

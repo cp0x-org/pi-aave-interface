@@ -97,7 +97,7 @@ export const MarketAssetsListItem = ({ ...reserve }: ReserveWithProtocolIncentiv
         </Box>
         {reserve.underlyingToken.symbol === 'AMPL' && <AMPLToolTip />}
         {reserve.underlyingToken.symbol === 'renFIL' && <RenFILToolTip />}
-        {offboardingDiscussion && <OffboardingTooltip discussionLink={offboardingDiscussion} />}
+        {offboardingDiscussion && <OffboardingTooltip />}
       </ListColumn>
 
       <ListColumn>

@@ -10,10 +10,7 @@ export const ApyTooltip = () => {
           Reward APY adjusts with total staked amount, following a curve that targets optimal
           staking levels.
         </Trans>{' '}
-        <Link
-          href="https://aave.com/docs/primitives/umbrella#rewards-and-safety-incentives"
-          underline="always"
-        >
+        <Link href="/help#umbrella" target="_blank" underline="always">
           <Trans>Learn more</Trans>
         </Link>
       </>

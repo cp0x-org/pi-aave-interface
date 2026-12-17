@@ -4,7 +4,6 @@ import { ExtendedReserveIncentiveResponse } from 'src/hooks/useMerklIncentives';
 
 import { PointsBasedCampaignTooltip } from '../infoTooltips/PointsBasedCampaignTooltip';
 import { FormattedNumber } from '../primitives/FormattedNumber';
-import { Link } from '../primitives/Link';
 import { Row } from '../primitives/Row';
 import { TokenIcon } from '../primitives/TokenIcon';
 import { getSymbolMap } from './IncentivesTooltipContent';
@@ -43,99 +42,32 @@ export const MerklIncentivesTooltipContent = ({
 
       <Typography variant="caption" color="text.primary" mb={3}>
         {merklIncentives.isSelf ? (
-          <Trans>Eligible for incentives through Merkl and Boosted Yield via Self.</Trans>
+          <>
+            <Trans>Eligible for incentives through Merkl and Boosted Yield via Self.</Trans>{' '}
+            <Trans>Double your yield by verifying your humanity through Self.</Trans>
+          </>
         ) : (
           <Trans>Eligible for incentives through Merkl.</Trans>
         )}
       </Typography>
 
       <Typography variant="caption" color="text.secondary" mb={3}>
-        <Trans>
-          This is a program initiated by the Aave DAO and implemented by Merkl. Aave Labs does not
-          guarantee the program and accepts no liability.
-        </Trans>
+        <Trans>This is a program initiated by the Aave DAO and implemented by Merkl.</Trans>
       </Typography>
 
-      <Typography variant="caption" color="text.strong" mb={3}>
-        <Trans>Merkl rewards are claimed through the</Trans>{' '}
-        <Link href="https://app.merkl.xyz/" sx={{ textDecoration: 'underline' }} variant="caption">
-          official app
-        </Link>
-        {'.'}
-        {merklIncentives.customClaimMessage ? (
-          <>
-            {' '}
-            <Trans> {merklIncentives.customClaimMessage}</Trans>
-          </>
-        ) : null}
-      </Typography>
-
-      {merklIncentives.isSelf && (
-        <>
-          <Typography variant="caption" color="text.strong" mb={3}>
-            <Trans>
-              Double your yield by{' '}
-              <span>
-                <Link
-                  href="https://aave.self.xyz/"
-                  sx={{ textDecoration: 'underline' }}
-                  variant="caption"
-                  color="text.secondary"
-                >
-                  verifying your humanity through Self
-                </Link>
-              </span>
-              .
-            </Trans>
-          </Typography>
-          <Typography variant="caption" color="text.strong" mb={3}>
-            <Trans>
-              Visit{' '}
-              <span>
-                <Link
-                  href="https://aave.self.xyz/"
-                  sx={{ textDecoration: 'underline' }}
-                  variant="caption"
-                  color="text.secondary"
-                >
-                  https://aave.self.xyz/
-                </Link>
-              </span>{' '}
-              to get started with Self’s ZK-powered proof-of-humanity authentication.
-            </Trans>
-          </Typography>
-        </>
-      )}
+      {merklIncentives.customClaimMessage ? (
+        <Typography variant="caption" color="text.strong" mb={3}>
+          <Trans>{merklIncentives.customClaimMessage}</Trans>
+        </Typography>
+      ) : null}
 
       {merklIncentives.customMessage ? (
         <Typography variant="caption" color="text.strong" mb={3}>
-          <Trans>{merklIncentives.customMessage}</Trans>{' '}
-          <Link
-            href={
-              merklIncentives.customForumLink
-                ? merklIncentives.customForumLink
-                : 'https://governance.aave.com/t/arfc-set-aci-as-emission-manager-for-liquidity-mining-programs/17898'
-            }
-            sx={{ textDecoration: 'underline' }}
-            variant="caption"
-          >
-            Learn more
-          </Link>
+          <Trans>{merklIncentives.customMessage}</Trans>
         </Typography>
       ) : (
         <Typography variant="caption" color="text.strong" mb={3}>
-          <Trans>{merklIncentives.description}</Trans>{' '}
-          <Link
-            href={
-              merklIncentives.customForumLink
-                ? merklIncentives.customForumLink
-                : 'https://governance.aave.com/t/arfc-set-aci-as-emission-manager-for-liquidity-mining-programs/17898'
-            }
-            sx={{ textDecoration: 'underline' }}
-            variant="caption"
-          >
-            Learn more
-          </Link>
+          <Trans>{merklIncentives.description}</Trans>
         </Typography>
       )}
 
