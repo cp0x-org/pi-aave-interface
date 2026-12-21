@@ -349,8 +349,8 @@ export const HelpContent = () => {
           </Typography>
           <Typography component="li" variant="description" sx={{ mb: 2 }}>
             <Trans>
-              Buttons that move you to other Aave products or versions are not here: Migrate to V3,
-              Aave V4, Aave Pro, the V2 markets and Aptos.
+              The V4 button opens the cp0x interface for Aave V4. Links to Migrate to V3, Aave Pro,
+              the V2 markets and Aptos are omitted.
             </Trans>
           </Typography>
           <Typography component="li" variant="description" sx={{ mb: 2 }}>

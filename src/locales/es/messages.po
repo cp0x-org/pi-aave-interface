@@ -2886,8 +2886,8 @@ msgid "Assets with zero LTV ({0}) must be withdrawn or disabled as collateral to
 msgstr ""
 
 #: src/modules/help/HelpContent.tsx
-msgid "Buttons that move you to other Aave products or versions are not here: Migrate to V3, Aave V4, Aave Pro, the V2 markets and Aptos."
-msgstr "No se incluyen los botones que llevan a otros productos o versiones de Aave: Migrar a V3, Aave V4, Aave Pro, los mercados de V2 y Aptos."
+msgid "The V4 button opens the cp0x interface for Aave V4. Links to Migrate to V3, Aave Pro, the V2 markets and Aptos are omitted."
+msgstr "El botón V4 abre la interfaz de cp0x para Aave V4. Se han omitido los enlaces a Migrar a V3, Aave Pro, los mercados de V2 y Aptos."
 
 #: src/modules/reserve-overview/ReserveEModePanel.tsx
 msgid "This asset has 0% LTV, meaning it does not contribute to borrowing power. Existing positions with this asset as collateral still count toward the liquidation threshold and protect your health factor. New positions cannot enable this asset as collateral."

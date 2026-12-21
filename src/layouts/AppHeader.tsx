@@ -90,6 +90,15 @@ function HideOnScroll({ children }: Props) {
 
 const SWITCH_VISITED_KEY = 'switchVisited';
 
+// Keep all three actions compact so a watch-only address still shows its last four digits.
+const headerActionSx = {
+  p: { xs: '7px 2px', xsm: '7px 8px' },
+  width: { xs: 32, xsm: 'auto' },
+  minWidth: 'unset',
+  gap: 2,
+  alignItems: 'center',
+};
+
 export function AppHeader() {
   const { breakpoints } = useTheme();
   const md = useMediaQuery(breakpoints.down('lg'));
@@ -183,7 +192,7 @@ export function AppHeader() {
             zIndex: theme.zIndex.appBar,
             bgcolor: theme.palette.background.header,
             padding: {
-              xs: mobileMenuOpen || walletWidgetOpen ? '0 20px' : '0 8px 0 20px',
+              xs: '0 8px',
               xsm: '0 20px',
               md: '0 32px',
             },
@@ -193,28 +202,37 @@ export function AppHeader() {
           })}
         >
           <Box
-            component={Link}
-            href="/"
-            aria-label="Go to homepage"
             sx={{
               display: 'flex',
+              flexDirection: { xs: 'column', xsm: 'row' },
               alignItems: 'center',
-              gap: '8px',
-              mr: 3,
-              transition: '0.3s ease all',
-              '&:hover': { opacity: 0.7 },
+              gap: { xs: 1, xsm: 0 },
+              mr: { xs: 1, xsm: sm ? 1 : 3 },
+              flexShrink: 0,
             }}
-            onClick={() => setMobileMenuOpen(false)}
           >
-            <img src={uiConfig.cp0xLogo} alt="cp0x" width={53} height={22} />
-            {/* prettier-ignore */}
             <Box
-              component="span"
-              sx={{ display: { xs: 'none', xsm: 'inline' }, color: colors.muted, fontSize: '13px' }}>
-              Aave
+              component={Link}
+              href="/"
+              aria-label="Go to homepage"
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                mr: { xs: 0, xsm: 3 },
+                transition: '0.3s ease all',
+                '&:hover': { opacity: 0.7 },
+              }}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <img src={uiConfig.cp0xLogo} alt="cp0x" width={53} height={22} />
+              {/* prettier-ignore */}
+              <Box
+                component="span"
+                sx={{ display: { xs: 'none', xsm: 'inline' }, color: colors.muted, fontSize: '13px' }}>
+                Aave
+              </Box>
             </Box>
-          </Box>
-          <Box sx={{ mr: sm ? 1 : 3 }}>
             {FORK_ENABLED && currentMarketData?.isFork && (
               <ContentWithTooltip tooltipContent={forkTooltip} offset={[0, -4]} withoutHover>
                 <Button
@@ -223,11 +241,19 @@ export function AppHeader() {
                   color="primary"
                   sx={{
                     backgroundColor: '#B6509E',
+                    minWidth: { xs: 'unset', xsm: 64 },
+                    py: { xs: '2px', xsm: 0 },
                     '&:hover, &.Mui-focusVisible': { backgroundColor: 'rgba(182, 80, 158, 0.7)' },
                   }}
                 >
                   FORK
-                  <SvgIcon sx={{ marginLeft: '2px', fontSize: '16px' }}>
+                  <SvgIcon
+                    sx={{
+                      display: { xs: 'none', xsm: 'block' },
+                      marginLeft: '2px',
+                      fontSize: '16px',
+                    }}
+                  >
                     <InformationCircleIcon />
                   </SvgIcon>
                 </Button>
@@ -242,18 +268,37 @@ export function AppHeader() {
           <Box sx={{ flexGrow: 1 }} />
 
           <NoSsr>
+            <Button
+              component={Link}
+              href="https://aave4.cp0x.com/"
+              aria-label="Aave V4"
+              variant="surface"
+              sx={{
+                ...headerActionSx,
+                flexShrink: 0,
+                mr: { xs: 1, xsm: 2 },
+                whiteSpace: 'nowrap',
+              }}
+            >
+              <Typography component="span" typography="subheader1">
+                {smd ? 'V4' : 'Aave V4'}
+              </Typography>
+            </Button>
+          </NoSsr>
+
+          <NoSsr>
             <StyledBadge
               invisible={true}
               // variant="dot"
               badgeContent=""
               color="secondary"
-              sx={{ mr: 2 }}
+              sx={{ mr: { xs: 1, xsm: 2 } }}
             >
               <Button
                 onClick={handleBridgeClick}
                 aria-label={t`Bridge GHO`}
                 variant="surface"
-                sx={{ p: '7px 8px', minWidth: 'unset', gap: 2, alignItems: 'center' }}
+                sx={headerActionSx}
               >
                 {!smd && (
                   <Typography component="span" typography="subheader1">
@@ -273,12 +318,12 @@ export function AppHeader() {
               variant="dot"
               badgeContent=""
               color="secondary"
-              sx={{ mr: 2 }}
+              sx={{ mr: { xs: 1, xsm: 2 } }}
             >
               <Button
                 onClick={handleSwitchClick}
                 variant="surface"
-                sx={{ p: '7px 8px', minWidth: 'unset', gap: 2, alignItems: 'center' }}
+                sx={headerActionSx}
                 aria-label="Switch tool"
                 disabled={!showSwitchButton}
               >
@@ -308,6 +353,7 @@ export function AppHeader() {
           {readOnlyMode ? (
             <Button
               variant="surface"
+              sx={{ px: { xs: 1, xsm: 3 }, '& .MuiBox-root': { minWidth: 0 } }}
               onClick={() => {
                 openReadMode();
               }}
@@ -315,7 +361,7 @@ export function AppHeader() {
               <UserDisplay
                 avatarProps={{ size: AvatarSize.SM }}
                 oneLiner={true}
-                titleProps={{ variant: 'buttonM' }}
+                titleProps={{ variant: 'buttonM', noWrap: true }}
               />
             </Button>
           ) : (
