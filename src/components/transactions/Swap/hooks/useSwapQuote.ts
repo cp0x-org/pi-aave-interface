@@ -400,7 +400,7 @@ const useMultiProviderSwapQuoteQuery = ({
             appCode,
             market: currentMarket,
             options: {
-              partner: appCode,
+              partner: 'cp0x',
             },
             invertedQuoteRoute: requiresQuoteInverted,
           });

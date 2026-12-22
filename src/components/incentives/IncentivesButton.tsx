@@ -5,7 +5,6 @@ import { Box, Typography } from '@mui/material';
 import { useState } from 'react';
 import { useEthenaIncentives } from 'src/hooks/useEthenaIncentives';
 import { useEtherfiIncentives } from 'src/hooks/useEtherfiIncentives';
-import { useMeritIncentives } from 'src/hooks/useMeritIncentives';
 import { ExtendedReserveIncentiveResponse, useMerklIncentives } from 'src/hooks/useMerklIncentives';
 import { useMerklPointsIncentives } from 'src/hooks/useMerklPointsIncentives';
 import { useSonicIncentives } from 'src/hooks/useSonicIncentives';
@@ -18,7 +17,6 @@ import { FormattedNumber } from '../primitives/FormattedNumber';
 import { EthenaAirdropTooltipContent } from './EthenaIncentivesTooltipContent';
 import { EtherFiAirdropTooltipContent } from './EtherfiIncentivesTooltipContent';
 import { IncentivesTooltipContent } from './IncentivesTooltipContent';
-import { MeritIncentivesTooltipContent } from './MeritIncentivesTooltipContent';
 import { MerklIncentivesTooltipContent } from './MerklIncentivesTooltipContent';
 import { SonicAirdropTooltipContent } from './SonicIncentivesTooltipContent';
 
@@ -128,45 +126,6 @@ const BlankIncentives = () => {
   );
 };
 
-export const MeritIncentivesButton = (params: {
-  symbol: string;
-  market: string;
-  protocolAction?: ProtocolAction;
-  protocolAPY?: number;
-  protocolIncentives?: ReserveIncentiveResponse[];
-  hideValue?: boolean;
-}) => {
-  const [open, setOpen] = useState(false);
-  const { data: meritIncentives } = useMeritIncentives(params);
-
-  if (!meritIncentives) {
-    return null;
-  }
-
-  // Show only merit incentives APR
-  const displayValue = +meritIncentives.incentiveAPR;
-
-  return (
-    <ContentWithTooltip
-      tooltipContent={
-        <MeritIncentivesTooltipContent
-          meritIncentives={meritIncentives}
-          onClose={() => setOpen(false)}
-        />
-      }
-      withoutHover
-      setOpen={setOpen}
-      open={open}
-    >
-      <Content
-        incentives={[meritIncentives]}
-        incentivesNetAPR={displayValue}
-        hideValue={params.hideValue}
-      />
-    </ContentWithTooltip>
-  );
-};
-
 export const MerklIncentivesButton = (params: {
   market: string;
   rewardedAsset?: string;
@@ -217,7 +176,7 @@ export const EthenaIncentivesButton = ({ rewardedAsset }: { rewardedAsset?: stri
 
   return (
     <ContentWithTooltip
-      tooltipContent={<EthenaAirdropTooltipContent points={points} />}
+      tooltipContent={<EthenaAirdropTooltipContent />}
       withoutHover
       setOpen={setOpen}
       open={open}
@@ -242,7 +201,7 @@ export const EtherfiIncentivesButton = (params: {
 
   return (
     <ContentWithTooltip
-      tooltipContent={<EtherFiAirdropTooltipContent multiplier={multiplier} />}
+      tooltipContent={<EtherFiAirdropTooltipContent />}
       withoutHover
       setOpen={setOpen}
       open={open}
@@ -262,7 +221,7 @@ export const SonicIncentivesButton = ({ rewardedAsset }: { rewardedAsset?: strin
 
   return (
     <ContentWithTooltip
-      tooltipContent={<SonicAirdropTooltipContent points={points} />}
+      tooltipContent={<SonicAirdropTooltipContent />}
       withoutHover
       setOpen={setOpen}
       open={open}

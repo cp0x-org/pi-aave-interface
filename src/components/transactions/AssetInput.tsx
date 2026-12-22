@@ -68,7 +68,7 @@ export interface Asset {
 
 export interface AssetInputProps<T extends Asset = Asset> {
   value: string;
-  usdValue: string;
+  usdValue?: string;
   symbol: string;
   onChange?: (value: string) => void;
   disabled?: boolean;
@@ -299,6 +299,10 @@ export const AssetInput = <T extends Asset = Asset>({
         <Box sx={{ display: 'flex', alignItems: 'center', height: '16px', px: 3, py: 2, mb: 1 }}>
           {loading ? (
             <Box sx={{ flex: 1 }} />
+          ) : usdValue === undefined ? (
+            <Typography variant="secondary12" color="text.muted" flexGrow={1}>
+              —
+            </Typography>
           ) : (
             <FormattedNumber
               value={isNaN(Number(usdValue)) ? 0 : Number(usdValue)}

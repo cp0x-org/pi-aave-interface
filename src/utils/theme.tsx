@@ -455,6 +455,13 @@ export function getThemedComponents(theme: Theme) {
               '&:hover, &.Mui-focusVisible': {
                 background: colors.accentPressed,
               },
+              // Disabled: the same button, faded. MUI's base style would turn the text grey on the accent background;
+              // a disabled button takes no pointer events, so hover and press do not apply.
+              '&.Mui-disabled': {
+                color: colors.onAccent,
+                background: theme.palette.gradients.aaveGradient,
+                opacity: 0.4,
+              },
             },
           },
           {

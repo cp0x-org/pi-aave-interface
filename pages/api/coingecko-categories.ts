@@ -11,7 +11,7 @@ interface CoinGeckoCoin {
 }
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-  const allowedOrigins = ['https://app.aave.com', 'https://aave.com'];
+  const allowedOrigins = ['https://aave.cp0x.com'];
   const origin = req.headers.origin;
 
   const isOriginAllowed = (origin: string | undefined): boolean => {
@@ -19,10 +19,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     if (allowedOrigins.includes(origin)) return true;
 
-    // Match any subdomain ending with avaraxyz.vercel.app for deployment urls
-    const allowedPatterns = [/^https:\/\/.*avaraxyz\.vercel\.app$/];
-
-    return allowedPatterns.some((pattern) => pattern.test(origin));
+    return false;
   };
 
   if (process.env.CORS_DOMAINS_ALLOWED === 'true') {

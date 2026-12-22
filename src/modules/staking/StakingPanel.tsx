@@ -18,7 +18,6 @@ import React from 'react';
 import { DarkTooltip } from 'src/components/infoTooltips/DarkTooltip';
 import { TokenContractTooltip } from 'src/components/infoTooltips/TokenContractTooltip';
 import { FormattedNumber } from 'src/components/primitives/FormattedNumber';
-import { Link } from 'src/components/primitives/Link';
 import { TokenIcon } from 'src/components/primitives/TokenIcon';
 import { SecondsToString } from 'src/components/SecondsToString';
 import { TextWithTooltip } from 'src/components/TextWithTooltip';
@@ -35,7 +34,6 @@ export interface StakingPanelProps {
   onStakeRewardClaimRestakeAction?: () => void;
   onCooldownAction?: () => void;
   onUnstakeAction?: () => void;
-  onMigrateAction?: () => void;
   stakeData?: StakeTokenFormatted;
   stakeUserData?: GetUserStakeUIDataHumanized['stakeUserData'][0];
   description?: React.ReactNode;
@@ -53,7 +51,6 @@ export const StakingPanel: React.FC<StakingPanelProps> = ({
   onStakeRewardClaimRestakeAction,
   onCooldownAction,
   onUnstakeAction,
-  onMigrateAction,
   headerAction,
   stakedToken,
   stakeTitle,
@@ -257,16 +254,7 @@ export const StakingPanel: React.FC<StakingPanelProps> = ({
               <TextWithTooltip iconColor="warning.main">
                 <Trans>
                   The current incentives period, decided on by the Aave community, has ended.
-                  Governance is in the process on renewing, check for updates.{' '}
-                  <Link
-                    href="https://governance.aave.com"
-                    sx={{ textDecoration: 'underline' }}
-                    variant="caption"
-                    color="text.secondary"
-                  >
-                    Learn more
-                  </Link>
-                  .
+                  Governance is in the process on renewing, check for updates.
                 </Trans>
               </TextWithTooltip>
             )}
@@ -348,14 +336,6 @@ export const StakingPanel: React.FC<StakingPanelProps> = ({
             bottomLineComponent={<Box sx={{ height: '20px' }} />}
           >
             <Stack direction="row" gap={2} alignItems="center">
-              <Button
-                variant="outlined"
-                fullWidth
-                onClick={onMigrateAction}
-                disabled={stakeUserData.stakeTokenUserBalance === '0'}
-              >
-                Migrate
-              </Button>
               <Button
                 variant="contained"
                 fullWidth

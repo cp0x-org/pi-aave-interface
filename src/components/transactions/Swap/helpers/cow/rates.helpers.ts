@@ -8,7 +8,7 @@ import { getErrorTextFromError, TxAction } from 'src/ui-config/errorMapping';
 import { wagmiConfig } from 'src/ui-config/wagmiConfig';
 import { getNetworkConfig } from 'src/utils/marketsAndNetworksConfig';
 
-import { COW_PARTNER_FEE, isChainIdSupportedByCoWProtocol } from '../../constants/cow.constants';
+import { isChainIdSupportedByCoWProtocol } from '../../constants/cow.constants';
 import { isNativeToken } from '../../helpers/cow';
 import { CowProtocolRatesType, ProviderRatesParams, SwapProvider } from '../../types';
 import { getAppDataForQuote } from './adapters.helpers';
@@ -56,7 +56,6 @@ export async function getCowProtocolSellRates({
   isInputTokenCustom,
   isOutputTokenCustom,
   appCode,
-  market,
   setError,
   side = 'sell',
   invertedQuoteRoute = false,
@@ -104,7 +103,6 @@ export async function getCowProtocolSellRates({
             buyTokenDecimals: destDecimals,
             signer,
             appCode: appCode,
-            partnerFee: COW_PARTNER_FEE(inputSymbol, outputSymbol, swapType, market),
           },
           {
             // Price Quality is set to OPTIMAL by default

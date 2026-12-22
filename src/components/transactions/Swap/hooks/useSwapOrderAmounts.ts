@@ -4,6 +4,7 @@ import { Dispatch, useEffect } from 'react';
 import { useRootStore } from 'src/store/root';
 
 import { COW_PARTNER_FEE } from '../constants/cow.constants';
+import { PARASWAP_PARTNER_FEE_BPS } from '../constants/paraswapFee.constants';
 import {
   isCowProtocolRates,
   OrderType,
@@ -90,6 +91,8 @@ export const useSwapOrderAmounts = ({
             state.swapType,
             currentMarket
           ).volumeBps
+        : state.provider === SwapProvider.PARASWAP
+        ? PARASWAP_PARTNER_FEE_BPS
         : 0;
     const partnerFeeAmount =
       state.side === 'sell'

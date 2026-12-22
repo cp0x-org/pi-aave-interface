@@ -1,17 +1,6 @@
 import { ChainId, valueToWei } from '@aave/contract-helpers';
 import { normalize, normalizeBN, valueToBigNumber } from '@aave/math-utils';
 import {
-  AaveV3Arbitrum,
-  AaveV3Avalanche,
-  AaveV3Base,
-  AaveV3BNB,
-  AaveV3Ethereum,
-  AaveV3Gnosis,
-  AaveV3Optimism,
-  AaveV3Polygon,
-  AaveV3Sonic,
-} from '@aave-dao/aave-address-book';
-import {
   BuildTxFunctions,
   constructBuildTx,
   constructFetchFetcher,
@@ -24,6 +13,11 @@ import {
 } from '@paraswap/sdk';
 import { GetRateFunctions, RateOptions } from '@paraswap/sdk/dist/methods/swap/rates';
 import { BigNumber } from 'bignumber.js';
+import {
+  PARASWAP_FEE_RECIPIENT,
+  PARASWAP_PARTNER,
+  PARASWAP_PARTNER_FEE_BPS,
+} from 'src/components/transactions/Swap/constants/paraswapFee.constants';
 
 import { ComputedReserveData } from '../app-data-provider/useAppDataProvider';
 
@@ -78,28 +72,28 @@ type ParaswapChainMap = {
 const paraswapNetworks: ParaswapChainMap = {
   [ChainId.mainnet]: {
     paraswap: ParaSwap(ChainId.mainnet),
-    feeTarget: AaveV3Ethereum.COLLECTOR,
+    feeTarget: PARASWAP_FEE_RECIPIENT,
   },
   [ChainId.polygon]: {
     paraswap: ParaSwap(ChainId.polygon),
-    feeTarget: AaveV3Polygon.COLLECTOR,
+    feeTarget: PARASWAP_FEE_RECIPIENT,
   },
   [ChainId.avalanche]: {
     paraswap: ParaSwap(ChainId.avalanche),
-    feeTarget: AaveV3Avalanche.COLLECTOR,
+    feeTarget: PARASWAP_FEE_RECIPIENT,
   },
   [ChainId.arbitrum_one]: {
     paraswap: ParaSwap(ChainId.arbitrum_one),
-    feeTarget: AaveV3Arbitrum.COLLECTOR,
+    feeTarget: PARASWAP_FEE_RECIPIENT,
   },
   [ChainId.optimism]: {
     paraswap: ParaSwap(ChainId.optimism),
-    feeTarget: AaveV3Optimism.COLLECTOR,
+    feeTarget: PARASWAP_FEE_RECIPIENT,
   },
-  [ChainId.base]: { paraswap: ParaSwap(ChainId.base), feeTarget: AaveV3Base.COLLECTOR },
-  [ChainId.bnb]: { paraswap: ParaSwap(ChainId.bnb), feeTarget: AaveV3BNB.COLLECTOR },
-  [ChainId.xdai]: { paraswap: ParaSwap(ChainId.xdai), feeTarget: AaveV3Gnosis.COLLECTOR },
-  [ChainId.sonic]: { paraswap: ParaSwap(ChainId.sonic), feeTarget: AaveV3Sonic.COLLECTOR },
+  [ChainId.base]: { paraswap: ParaSwap(ChainId.base), feeTarget: PARASWAP_FEE_RECIPIENT },
+  [ChainId.bnb]: { paraswap: ParaSwap(ChainId.bnb), feeTarget: PARASWAP_FEE_RECIPIENT },
+  [ChainId.xdai]: { paraswap: ParaSwap(ChainId.xdai), feeTarget: PARASWAP_FEE_RECIPIENT },
+  [ChainId.sonic]: { paraswap: ParaSwap(ChainId.sonic), feeTarget: PARASWAP_FEE_RECIPIENT },
 };
 
 export const getParaswap = (chainId: ChainId) => {
@@ -207,7 +201,7 @@ export async function fetchExactInRate(
   const amount = normalizeBN(swapInAmount, swapIn.decimals * -1);
 
   const options: RateOptions = {
-    partner: 'aave',
+    partner: 'cp0x',
   };
 
   if (max) {
@@ -288,7 +282,7 @@ export async function fetchExactOutRate(
   const amount = normalizeBN(swapOutAmount, swapOut.decimals * -1);
 
   const options: RateOptions = {
-    partner: 'aave',
+    partner: 'cp0x',
   };
 
   if (max) {
@@ -354,8 +348,9 @@ export const ExactInSwapper = (chainId: ChainId) => {
           slippage: maxSlippage * 100,
           priceRoute: route,
           userAddress: user,
+          partner: PARASWAP_PARTNER,
           partnerAddress: feeTarget,
-          takeSurplus: true,
+          partnerFeeBps: PARASWAP_PARTNER_FEE_BPS,
           isDirectFeeTransfer: true,
         },
         { ignoreChecks: true }
@@ -429,8 +424,9 @@ export const ExactOutSwapper = (chainId: ChainId) => {
           slippage: maxSlippage * 100,
           priceRoute: route,
           userAddress: user,
+          partner: PARASWAP_PARTNER,
           partnerAddress: feeTarget,
-          takeSurplus: true,
+          partnerFeeBps: PARASWAP_PARTNER_FEE_BPS,
           srcDecimals,
           destDecimals,
           isDirectFeeTransfer: true,

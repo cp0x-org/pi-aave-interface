@@ -1,8 +1,154 @@
 diff --git a/build/index.es.js b/build/index.es.js
-index 5108586ac4d353e0a35ded139a65d464ceef29c8..d0cd8737204d897209507ed7c7f30eca41af183c 100644
+index 5108586ac4d353e0a35ded139a65d464ceef29c8..b73f6934554ae136f0c278143a1e5151babe7a66 100644
 --- a/build/index.es.js
 +++ b/build/index.es.js
-@@ -8558,7 +8558,7 @@ const Avatar = ({ address, name, size = 96, radius = 96 }) => {
+@@ -327,7 +327,6 @@ const walletConfigs = {
+         name: 'Argent',
+         icon: jsx(Logos.Argent, {}),
+         downloadUrls: {
+-            download: 'https://connect.family.co/v0/download/argent',
+             android: 'https://play.google.com/store/apps/details?id=im.argent.contractwalletclient',
+             ios: 'https://apps.apple.com/app/argent/id1358741926',
+         },
+@@ -343,7 +342,6 @@ const walletConfigs = {
+         icon: jsx(Logos.Coinbase, { background: true }),
+         iconShape: 'squircle',
+         downloadUrls: {
+-            download: 'https://connect.family.co/v0/download/coinbasewallet',
+             website: 'https://www.coinbase.com/wallet/getting-started-extension',
+             android: 'https://play.google.com/store/apps/details?id=org.toshi',
+             ios: 'https://apps.apple.com/app/coinbase-wallet-store-crypto/id1278383455',
+@@ -359,7 +357,6 @@ const walletConfigs = {
+         icon: jsx(Logos.Coinbase, { background: true }),
+         iconShape: 'circle',
+         downloadUrls: {
+-            download: 'https://connect.family.co/v0/download/coinbasewallet',
+             website: 'https://www.coinbase.com/wallet/getting-started-extension',
+             android: 'https://play.google.com/store/apps/details?id=org.toshi',
+             ios: 'https://apps.apple.com/app/coinbase-wallet-store-crypto/id1278383455',
+@@ -387,7 +384,6 @@ const walletConfigs = {
+         icon: jsx(Logos.Frame, {}),
+         iconShouldShrink: true,
+         downloadUrls: {
+-            download: 'https://connect.family.co/v0/download/frame',
+             website: 'https://frame.sh',
+             chrome: 'https://chrome.google.com/webstore/detail/frame-companion/ldcoohedfbjoobcadoglnnmmfbdlmmhf',
+             firefox: 'https://addons.mozilla.org/en-US/firefox/addon/frame-extension',
+@@ -400,7 +396,6 @@ const walletConfigs = {
+         shortName: 'Frontier',
+         icon: jsx(Logos.Frontier, {}),
+         downloadUrls: {
+-            download: 'https://connect.family.co/v0/download/frontier',
+             ios: 'https://apps.apple.com/app/frontier-crypto-defi-wallet/id1482380988',
+             android: 'https://play.google.com/store/apps/details?id=com.frontierwallet',
+             website: 'https://frontier.xyz/',
+@@ -421,7 +416,6 @@ const walletConfigs = {
+         iconConnector: jsx(Logos.MetaMask, {}),
+         iconShouldShrink: true,
+         downloadUrls: {
+-            download: 'https://connect.family.co/v0/download/metamask',
+             website: 'https://metamask.io/download/',
+             android: 'https://play.google.com/store/apps/details?id=io.metamask',
+             ios: 'https://apps.apple.com/app/metamask/id1438144202',
+@@ -446,7 +440,6 @@ const walletConfigs = {
+         icon: jsx(Logos.Rainbow, {}),
+         iconShape: 'squircle',
+         downloadUrls: {
+-            download: 'https://connect.family.co/v0/download/rainbow',
+             website: 'https://rainbow.me/?utm_source=connectkit',
+             android: 'https://play.google.com/store/apps/details?id=me.rainbow&referrer=utm_source%3Dconnectkit&utm_source=connectkit',
+             ios: 'https://apps.apple.com/app/rainbow-ethereum-wallet/id1457119021?pt=119997837&ct=connectkit&mt=8',
+@@ -472,7 +465,6 @@ const walletConfigs = {
+         name: 'Safe',
+         icon: jsx(Logos.Safe, {}),
+         downloadUrls: {
+-            download: 'https://connect.family.co/v0/download/safe',
+             website: 'https://safe.global/',
+             ios: 'https://apps.apple.com/app/id1515759131',
+             android: 'https://play.google.com/store/apps/details?id=io.gnosis.safe',
+@@ -500,7 +492,6 @@ const walletConfigs = {
+         icon: jsx(Logos.Trust, {}),
+         iconShouldShrink: true,
+         downloadUrls: {
+-            download: 'https://connect.family.co/v0/download/trust',
+             android: 'https://play.google.com/store/apps/details?id=com.wallet.crypto.trustapp',
+             ios: 'https://apps.apple.com/app/trust-crypto-bitcoin-wallet/id1288339409',
+         },
+@@ -514,7 +505,6 @@ const walletConfigs = {
+         name: 'Infinity Wallet',
+         icon: jsx(Logos.InfinityWallet, {}),
+         downloadUrls: {
+-            download: 'https://connect.family.co/v0/download/infinityWallet',
+             website: 'https://infinitywallet.io/download',
+             chrome: 'https://infinitywallet.io/download',
+             firefox: 'https://infinitywallet.io/download',
+@@ -527,7 +517,6 @@ const walletConfigs = {
+         icon: jsx(Logos.ImToken, {}),
+         downloadUrls: {
+             //website: 'https://support.token.im/hc/en-us/categories/360000925393',
+-            download: 'https://connect.family.co/v0/download/imToken',
+             android: 'https://play.google.com/store/apps/details?id=im.token.app',
+             ios: 'https://itunes.apple.com/us/app/imtoken2/id1384798940',
+         },
+@@ -539,7 +528,6 @@ const walletConfigs = {
+         name: 'Unstoppable',
+         icon: jsx(Logos.Unstoppable, {}),
+         downloadUrls: {
+-            download: 'https://connect.family.co/v0/download/unstoppable',
+             ios: 'https://apps.apple.com/app/bank-bitcoin-wallet/id1447619907',
+             android: 'https://play.google.com/store/apps/details?id=io.horizontalsystems.bankwallet',
+         },
+@@ -553,7 +541,6 @@ const walletConfigs = {
+         name: 'ONTO',
+         icon: jsx(Logos.ONTO, {}),
+         downloadUrls: {
+-            download: 'https://connect.family.co/v0/download/onto',
+             ios: 'https://apps.apple.com/app/onto-an-ontology-dapp/id1436009823',
+             android: 'https://play.google.com/store/apps/details?id=com.github.ontio.onto',
+             website: 'https://onto.app/en/download/',
+@@ -568,7 +555,6 @@ const walletConfigs = {
+         name: 'Steak',
+         icon: jsx(Logos.Steak, {}),
+         downloadUrls: {
+-            download: 'https://connect.family.co/v0/download/steak',
+             android: 'https://play.google.com/store/apps/details?id=fi.steakwallet.app',
+             ios: 'https://apps.apple.com/app/steakwallet/id1569375204',
+             website: 'https://steakwallet.fi/download',
+@@ -584,7 +570,6 @@ const walletConfigs = {
+         shortName: 'Ledger',
+         icon: jsx(Logos.Ledger, {}),
+         downloadUrls: {
+-            download: 'https://connect.family.co/v0/download/ledger',
+             website: 'https://www.ledger.com/ledger-live/download#download-device-2',
+             android: 'https://play.google.com/store/apps/details?id=com.ledger.live',
+             ios: 'https://apps.apple.com/app/ledger-live-web3-wallet/id1361671700',
+@@ -600,7 +585,6 @@ const walletConfigs = {
+         name: 'Zerion',
+         icon: jsx(Logos.Zerion, {}),
+         downloadUrls: {
+-            download: 'https://connect.family.co/v0/download/zerion',
+             ios: 'https://apps.apple.com/app/apple-store/id1456732565',
+             android: 'https://play.google.com/store/apps/details?id=io.zerion.android',
+             website: 'https://zerion.io/',
+@@ -615,7 +599,6 @@ const walletConfigs = {
+         name: 'Slope',
+         icon: jsx(Logos.Slope, {}),
+         downloadUrls: {
+-            download: 'https://connect.family.co/v0/download/slope',
+             ios: 'https://apps.apple.com/app/slope-wallet/id1574624530',
+             android: 'https://play.google.com/store/apps/details?id=com.wd.wallet',
+             chrome: 'https://chrome.google.com/webstore/detail/slope-wallet/pocmplpaccanhmnllbbkpgfliimjljgo',
+@@ -8328,7 +8311,8 @@ const ConnectWithQRCode = ({ switchConnectMethod }) => {
+         safari: downloads === null || downloads === void 0 ? void 0 : downloads.safari,
+     };
+     detectBrowser();
+-    const hasApps = downloads && Object.keys(downloads).length !== 0;
++    // cp0x: the download screen shows only the download redirect links, which this build removes; no redirect, no button.
++    const hasApps = !!(downloads && downloads.download);
+     extensions
+         ? {
+             name: Object.keys(extensions)[0],
+@@ -8558,7 +8542,7 @@ const Avatar = ({ address, name, size = 96, radius = 96 }) => {
      });
      const { data: ensAvatar } = useEnsAvatar({
          chainId: 1,

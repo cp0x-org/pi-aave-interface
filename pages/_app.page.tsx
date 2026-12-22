@@ -62,9 +62,6 @@ const CollateralChangeModal = dynamic(() =>
 const EmodeModal = dynamic(() =>
   import('src/components/transactions/Emode/EmodeModal').then((module) => module.EmodeModal)
 );
-const FaucetModal = dynamic(() =>
-  import('src/components/transactions/Faucet/FaucetModal').then((module) => module.FaucetModal)
-);
 const RepayModal = dynamic(() =>
   import('src/components/transactions/Repay/RepayModal').then((module) => module.RepayModal)
 );
@@ -77,11 +74,6 @@ const SwapModal = dynamic(() =>
 const WithdrawModal = dynamic(() =>
   import('src/components/transactions/Withdraw/WithdrawModal').then(
     (module) => module.WithdrawModal
-  )
-);
-const StakingMigrateModal = dynamic(() =>
-  import('src/components/transactions/StakingMigrate/StakingMigrateModal').then(
-    (module) => module.StakingMigrateModal
   )
 );
 const ReadOnlyModal = dynamic(() =>
@@ -144,7 +136,7 @@ export default function MyApp(props: MyAppProps) {
             <WagmiProvider config={wagmiConfig}>
               <QueryClientProvider client={queryClient}>
                 {/* prettier-ignore */}
-                <ConnectKitProvider onDisconnect={cleanLocalStorage} mode="dark" customTheme={piConnectKitTheme}>
+                <ConnectKitProvider onDisconnect={cleanLocalStorage} mode="dark" customTheme={piConnectKitTheme} options={{ hideNoWalletCTA: true }}>
                   <Web3ContextProvider>
                     <AppGlobalStyles>
                       <ModalContextProvider>
@@ -162,9 +154,7 @@ export default function MyApp(props: MyAppProps) {
                                 <ClaimRewardsModal />
                                 <EmodeModal />
                                 <SwapModal />
-                                <FaucetModal />
                                 <TransactionEventHandler />
-                                <StakingMigrateModal />
                                 <BridgeModal />
                                 <ReadOnlyModal />
                               </GasStationProvider>

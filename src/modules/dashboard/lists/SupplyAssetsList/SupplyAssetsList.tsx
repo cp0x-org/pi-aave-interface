@@ -8,6 +8,7 @@ import { AssetCategoryMultiSelect } from 'src/components/AssetCategoryMultiselec
 import { ListColumn } from 'src/components/lists/ListColumn';
 import { ListHeaderTitle } from 'src/components/lists/ListHeaderTitle';
 import { ListHeaderWrapper } from 'src/components/lists/ListHeaderWrapper';
+import { Link } from 'src/components/primitives/Link';
 import { Warning } from 'src/components/primitives/Warning';
 import { isFunSupplyAsset } from 'src/components/transactions/FunCheckout/funSupplyAssets';
 import { AssetCapsProvider } from 'src/hooks/useAssetCaps';
@@ -18,10 +19,8 @@ import { useRootStore } from 'src/store/root';
 import { fetchIconSymbolAndName } from 'src/ui-config/reservePatches';
 import { DASHBOARD } from 'src/utils/events';
 import { displayGhoForMintableMarket } from 'src/utils/ghoUtilities';
-import { ENABLE_TESTNET, STAGING_ENV } from 'src/utils/marketsAndNetworksConfig';
 
 import { ListWrapper } from '../../../../components/lists/ListWrapper';
-import { Link, ROUTES } from '../../../../components/primitives/Link';
 import {
   ComputedReserveData,
   useAppDataContext,
@@ -71,7 +70,7 @@ export const SupplyAssetsList = () => {
   const [sortName, setSortName] = useState('');
   const [sortDesc, setSortDesc] = useState(false);
 
-  const { bridge, isTestnet, baseAssetSymbol, name: networkName } = currentNetworkConfig;
+  const { baseAssetSymbol, name: networkName } = currentNetworkConfig;
 
   const localStorageName = 'showSupplyZeroAssets';
   const [isShowZeroAssets, setIsShowZeroAssets] = useState(
@@ -332,24 +331,14 @@ export const SupplyAssetsList = () => {
               <Warning severity="warning">
                 <Trans>
                   Collateral usage is limited because of isolation mode.{' '}
-                  <Link href="https://docs.aave.com/faq/" target="_blank" rel="noopener">
+                  <Link href="/help" target="_blank" rel="noopener">
                     Learn More
                   </Link>
                 </Trans>
               </Warning>
             ) : (
               filteredSupplyReserves.length === 0 &&
-              !supplyDisabled &&
-              (isTestnet ? (
-                <Warning severity="info">
-                  <Trans>Your {networkName} wallet is empty. Get free test assets at </Trans>{' '}
-                  <Link href={ROUTES.faucet} style={{ fontWeight: 400 }}>
-                    <Trans>{networkName} Faucet</Trans>
-                  </Link>
-                </Warning>
-              ) : (
-                <WalletEmptyInfo name={networkName} bridge={bridge} chainId={currentChainId} />
-              ))
+              !supplyDisabled && <WalletEmptyInfo name={networkName} chainId={currentChainId} />
             )}
             {supplyDisabled && (
               <Warning severity="info">
@@ -367,11 +356,8 @@ export const SupplyAssetsList = () => {
                 value={isShowZeroAssets}
                 onClick={setIsShowZeroAssets}
                 localStorageName={localStorageName}
-                bridge={bridge}
                 eventName={DASHBOARD.SHOW_ASSETS_0_BALANCE}
                 label={<Trans>Show assets with 0 balance</Trans>}
-                showFaucet={STAGING_ENV || ENABLE_TESTNET}
-                showBridge={!ENABLE_TESTNET}
               />
             </>
           )}

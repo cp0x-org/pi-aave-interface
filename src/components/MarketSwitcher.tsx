@@ -1,6 +1,6 @@
 import { colors } from '@cp0x/pi-ui/tokens';
 import { ChevronDownIcon, SearchIcon, XIcon } from '@heroicons/react/outline';
-import { ExternalLinkIcon, StarIcon } from '@heroicons/react/solid';
+import { StarIcon } from '@heroicons/react/solid';
 import { t, Trans } from '@lingui/macro';
 import {
   Box,
@@ -137,7 +137,6 @@ const MARKET_CATEGORY: Record<string, MarketCategory> = {
   'BNB Chain': 'other',
   Gnosis: 'other',
   Sonic: 'other',
-  Aptos: 'other',
   // Legacy markets
   EtherFi: 'legacy',
   ZKsync: 'legacy',
@@ -166,7 +165,6 @@ const MARKET_ORDER_BY_TITLE: { [title: string]: number } = {
   'X Layer': 10,
   Polygon: 11,
   Gnosis: 12,
-  Aptos: 13,
   Linea: 14,
   OP: 15,
   MegaETH: 16,
@@ -183,34 +181,6 @@ const getMarketOrder = (marketId: CustomMarket): number => {
   const { market } = getMarketInfoById(marketId);
   return MARKET_ORDER_BY_TITLE[market.marketTitle] ?? 999;
 };
-
-export const AAVE_PRO_URL = 'https://pro.aave.com/';
-
-type V4Link = {
-  id: string;
-  label: string;
-  logo: string;
-  url: string;
-  section: Extract<MarketCategory, 'ethereum' | 'other'>;
-};
-
-// External links to V4 instances, rendered alongside the V3 markets of the same section.
-const V4_LINKS: V4Link[] = [
-  {
-    id: 'aave_pro_v4',
-    label: 'Aave Pro',
-    logo: '/icons/markets/aave-pro.png',
-    url: AAVE_PRO_URL,
-    section: 'ethereum',
-  },
-  {
-    id: 'aave_pro_avalanche_v4',
-    label: 'Avalanche',
-    logo: '/icons/networks/avalanche.svg',
-    url: AAVE_PRO_URL,
-    section: 'other',
-  },
-];
 
 export const MarketSwitcher = () => {
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -240,13 +210,7 @@ export const MarketSwitcher = () => {
   };
 
   const handleSelectMarket = (marketId: CustomMarket) => {
-    const market = marketsData[marketId];
     trackEvent(DASHBOARD.CHANGE_MARKET, { market: marketId });
-
-    if (market.externalUrl) {
-      window.open(market.externalUrl, '_blank');
-      return;
-    }
 
     setCurrentMarket(marketId);
     handleClose();
@@ -275,7 +239,7 @@ export const MarketSwitcher = () => {
   // Filter to V3 markets only
   const v3Markets = useMemo(() => availableMarkets.filter((id) => marketsData[id].v3), []);
 
-  const { pinned, ethereum, l2, other, legacy, v4Ethereum, v4Other } = useMemo(() => {
+  const { pinned, ethereum, l2, other, legacy } = useMemo(() => {
     const query = searchQuery.toLowerCase();
     const filtered = v3Markets.filter((id) => {
       const { market } = getMarketInfoById(id);
@@ -287,16 +251,12 @@ export const MarketSwitcher = () => {
     const pinnedSet = new Set(pinned);
     const unpinned = sorted.filter((id) => !pinnedSet.has(id));
 
-    const v4Links = V4_LINKS.filter((link) => link.label.toLowerCase().includes(query));
-
     return {
       pinned,
       ethereum: unpinned.filter((id) => getMarketCategory(id) === 'ethereum'),
       l2: unpinned.filter((id) => getMarketCategory(id) === 'l2'),
       other: unpinned.filter((id) => getMarketCategory(id) === 'other'),
       legacy: unpinned.filter((id) => getMarketCategory(id) === 'legacy'),
-      v4Ethereum: v4Links.filter((link) => link.section === 'ethereum'),
-      v4Other: v4Links.filter((link) => link.section === 'other'),
     };
   }, [v3Markets, searchQuery, favoriteMarkets, isFavoriteMarket]);
 
@@ -430,11 +390,6 @@ export const MarketSwitcher = () => {
         >
           {marketNaming.name} {market.isFork ? 'Fork' : ''}
         </Typography>
-        {market.externalUrl && (
-          <SvgIcon sx={{ fontSize: '14px', color: 'text.muted', ml: 0.5, flexShrink: 0 }}>
-            <ExternalLinkIcon />
-          </SvgIcon>
-        )}
         <IconButton
           className="grid-fav-btn"
           size="small"
@@ -454,93 +409,6 @@ export const MarketSwitcher = () => {
     );
   };
 
-  const handleSelectV4Link = (link: V4Link) => {
-    trackEvent(DASHBOARD.CHANGE_MARKET, { market: link.id });
-    window.open(link.url, '_blank');
-  };
-
-  const renderV4Link = (link: V4Link, isMobile?: boolean, width = '33.33%') => (
-    <Box
-      key={link.id}
-      role="button"
-      tabIndex={0}
-      data-cy={`marketSelector_${link.id}`}
-      onClick={() => handleSelectV4Link(link)}
-      onKeyDown={(e: React.KeyboardEvent) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          handleSelectV4Link(link);
-        }
-      }}
-      sx={{
-        display: 'flex',
-        alignItems: 'center',
-        py: '10px',
-        px: '12px',
-        width: isMobile ? '50%' : width,
-        boxSizing: 'border-box',
-        borderRadius: '8px',
-        cursor: 'pointer',
-        '&:hover': { bgcolor: 'action.hover' },
-      }}
-    >
-      <Box sx={{ width: 20, height: 20, mr: 1, flexShrink: 0 }}>
-        <img
-          src={link.logo}
-          alt=""
-          width="100%"
-          height="100%"
-          style={{ display: 'block', objectFit: 'contain' }}
-        />
-      </Box>
-      <Box
-        sx={{
-          flex: '1 1 0',
-          minWidth: 0,
-          display: 'flex',
-          alignItems: 'center',
-          gap: '6px',
-        }}
-      >
-        <Typography
-          noWrap
-          sx={{
-            minWidth: 0,
-            fontSize: '14px',
-            fontWeight: 600,
-            letterSpacing: '0.15px',
-            lineHeight: '20px',
-          }}
-        >
-          {link.label}
-        </Typography>
-        <Box
-          component="span"
-          sx={{
-            width: 26,
-            height: 16,
-            borderRadius: '50px',
-            bgcolor: 'rgba(151, 142, 255, 0.1)',
-            color: '#978eff',
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            flexShrink: 0,
-            fontSize: '10px',
-            fontWeight: 700,
-            lineHeight: 1,
-            letterSpacing: 0,
-          }}
-        >
-          V4
-        </Box>
-      </Box>
-      <SvgIcon sx={{ fontSize: '14px', color: 'text.muted', ml: 0.5, flexShrink: 0 }}>
-        <ExternalLinkIcon />
-      </SvgIcon>
-    </Box>
-  );
-
   const sectionHeader = (label: React.ReactNode) => (
     <Typography
       variant="secondary12"
@@ -557,12 +425,7 @@ export const MarketSwitcher = () => {
   );
 
   const noResults =
-    pinned.length === 0 &&
-    ethereum.length === 0 &&
-    l2.length === 0 &&
-    other.length === 0 &&
-    v4Ethereum.length === 0 &&
-    v4Other.length === 0;
+    pinned.length === 0 && ethereum.length === 0 && l2.length === 0 && other.length === 0;
 
   const renderSelectorContent = (mobile: boolean) => (
     <>
@@ -651,27 +514,24 @@ export const MarketSwitcher = () => {
         )}
 
         {/* Ethereum */}
-        {(ethereum.length > 0 || v4Ethereum.length > 0) && (
+        {ethereum.length > 0 && (
           <Box>
             {sectionHeader(<Trans>Ethereum</Trans>)}
             <Box sx={{ display: 'flex', flexWrap: 'wrap', px: 1.5 }}>
               {ethereum.map((id) => renderGridItem(id, mobile, '33%'))}
-              {v4Ethereum.map((link) => renderV4Link(link, mobile, '33%'))}
             </Box>
-            {(other.length > 0 ||
-              v4Other.length > 0 ||
-              l2.length > 0 ||
-              (showLegacy && legacy.length > 0)) && <Divider sx={{ my: 1 }} />}
+            {(other.length > 0 || l2.length > 0 || (showLegacy && legacy.length > 0)) && (
+              <Divider sx={{ my: 1 }} />
+            )}
           </Box>
         )}
 
         {/* L1 Networks */}
-        {(other.length > 0 || v4Other.length > 0) && (
+        {other.length > 0 && (
           <Box>
             {sectionHeader(<Trans>L1 Networks</Trans>)}
             <Box sx={{ display: 'flex', flexWrap: 'wrap', px: 1.5 }}>
               {other.map((id) => renderGridItem(id, mobile))}
-              {v4Other.map((link) => renderV4Link(link, mobile))}
             </Box>
             {(l2.length > 0 || showLegacy) && <Divider sx={{ my: 1 }} />}
           </Box>
@@ -694,55 +554,6 @@ export const MarketSwitcher = () => {
             {sectionHeader(<Trans>Legacy</Trans>)}
             <Box sx={{ display: 'flex', flexWrap: 'wrap', px: 1.5 }}>
               {legacy.map((id) => renderGridItem(id, mobile))}
-              {/* V2 markets external link */}
-              <Box
-                role="button"
-                tabIndex={0}
-                onClick={() => window.open('https://v2-market.aave.com/', '_blank')}
-                onKeyDown={(e: React.KeyboardEvent) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    window.open('https://v2-market.aave.com/', '_blank');
-                  }
-                }}
-                sx={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  py: '10px',
-                  px: '12px',
-                  width: mobile ? '50%' : '33.33%',
-                  boxSizing: 'border-box',
-                  borderRadius: '8px',
-                  cursor: 'pointer',
-                  '&:hover': { bgcolor: 'action.hover' },
-                }}
-              >
-                <Box sx={{ width: 20, height: 20, mr: 1, flexShrink: 0 }}>
-                  <img
-                    src="/favicon.ico"
-                    alt=""
-                    width="100%"
-                    height="100%"
-                    style={{ display: 'block', objectFit: 'contain' }}
-                  />
-                </Box>
-                <Typography
-                  noWrap
-                  sx={{
-                    flex: '1 1 0',
-                    minWidth: 0,
-                    fontSize: '14px',
-                    fontWeight: 600,
-                    letterSpacing: '0.15px',
-                    lineHeight: '20px',
-                  }}
-                >
-                  <Trans>V2 Markets</Trans>
-                </Typography>
-                <SvgIcon sx={{ fontSize: '14px', color: 'text.muted', ml: 0.5, flexShrink: 0 }}>
-                  <ExternalLinkIcon />
-                </SvgIcon>
-              </Box>
             </Box>
           </Box>
         )}

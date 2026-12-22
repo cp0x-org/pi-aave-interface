@@ -183,11 +183,8 @@ export const SuppliedPositionsList = () => {
               value={isShowSmallBalanceAssets}
               onClick={setIsShowSmallBalanceAssets}
               localStorageName={localStorageName}
-              bridge={currentNetworkConfig.bridge}
               eventName={DASHBOARD.SHOW_ASSETS_SMALL_BALANCE}
               label={<Trans>Show assets with small balance</Trans>}
-              showFaucet={false}
-              showBridge={false}
             />
           </Box>
         )

@@ -11,6 +11,8 @@ export const DarkTooltip = ({
     <div>
       <Tooltip
         placement="top"
+        enterDelay={300}
+        enterNextDelay={300}
         enterTouchDelay={enterTouchDelay}
         leaveTouchDelay={leaveTouchDelay}
         componentsProps={{

@@ -71,14 +71,12 @@ export const ListMobileItemWrapper = ({
         {showExternalIncentivesTooltips.superFestRewards && <SuperFestTooltip />}
         {showExternalIncentivesTooltips.spkAirdrop && <SpkAirdropTooltip />}
         {showExternalIncentivesTooltips.kernelPoints && <KernelAirdropTooltip />}
-        {showFrozenTooltip && <FrozenTooltip symbol={symbol} currentMarket={currentMarket} />}
+        {showFrozenTooltip && <FrozenTooltip />}
         {showRenFilTooltip && <RenFILToolTip />}
         {showAmplTooltip && <AMPLToolTip />}
         {showstETHTooltip && <StETHCollateralToolTip />}
-        {offboardingDiscussion && <OffboardingTooltip discussionLink={offboardingDiscussion} />}
-        {showBorrowDisabledTooltip && symbol && currentMarket && (
-          <BorrowDisabledToolTip symbol={symbol} currentMarket={currentMarket} />
-        )}
+        {offboardingDiscussion && <OffboardingTooltip />}
+        {showBorrowDisabledTooltip && symbol && currentMarket && <BorrowDisabledToolTip />}
       </>
     );
   };

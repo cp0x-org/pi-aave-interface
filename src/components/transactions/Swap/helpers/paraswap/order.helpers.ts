@@ -4,6 +4,7 @@ import { OptimalRate, TransactionParams } from '@paraswap/sdk';
 import { ComputedReserveData } from 'src/hooks/app-data-provider/useAppDataProvider';
 import { getParaswap } from 'src/hooks/paraswap/common';
 
+import { PARASWAP_PARTNER, PARASWAP_PARTNER_FEE_BPS } from '../../constants/paraswapFee.constants';
 import { SwapKind } from '../../types';
 
 export const getTransactionParams = async (
@@ -28,11 +29,12 @@ export const getTransactionParams = async (
         slippage: maxSlippage * 100,
         priceRoute: route,
         userAddress: user,
+        partner: PARASWAP_PARTNER,
         partnerAddress: feeTarget,
+        partnerFeeBps: PARASWAP_PARTNER_FEE_BPS,
         srcDecimals,
         destDecimals,
         isDirectFeeTransfer: true,
-        takeSurplus: true,
       },
       { ignoreChecks: true }
     );
@@ -49,7 +51,6 @@ export const getTransactionParams = async (
       priceRoute: route,
       userAddress: user,
       partnerAddress: feeTarget,
-      takeSurplus: true,
       slippage: maxSlippage * 100,
       srcDecimals,
     });

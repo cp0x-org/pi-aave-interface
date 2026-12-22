@@ -2,6 +2,7 @@ import { OptimalRate, SwapSide } from '@paraswap/sdk';
 import { RateOptions } from '@paraswap/sdk/dist/methods/swap/rates';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { BigNumber, constants, PopulatedTransaction } from 'ethers';
+import { PARASWAP_PARTNER_FEE_BPS } from 'src/components/transactions/Swap/constants/paraswapFee.constants';
 import { SwapProvider } from 'src/components/transactions/Swap/types';
 import { queryKeysFactory } from 'src/ui-config/queries';
 
@@ -105,9 +106,9 @@ export const useParaswapSellTxParams = (chainId: number) => {
           userAddress: user,
           priceRoute: route,
           slippage: maxSlippage,
-          takeSurplus: true,
           partner,
           partnerAddress: feeTarget,
+          partnerFeeBps: PARASWAP_PARTNER_FEE_BPS,
           permit,
           deadline,
           isDirectFeeTransfer: true,

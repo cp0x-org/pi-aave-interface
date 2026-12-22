@@ -1,3 +1,4 @@
+import { t, Trans } from '@lingui/macro';
 import { Box } from '@mui/material';
 import { blo } from 'blo';
 import { useMemo } from 'react';
@@ -8,6 +9,7 @@ import { useShallow } from 'zustand/shallow';
 
 import { Avatar, AvatarProps } from './Avatar';
 import { BadgeSize, ExclamationBadge } from './badges/ExclamationBadge';
+import { ContentWithTooltip } from './ContentWithTooltip';
 import { UserNameText, UserNameTextProps } from './UserNameText';
 
 type UserDisplayProps = {
@@ -44,7 +46,22 @@ export const UserDisplay: React.FC<UserDisplayProps> = ({
         fallbackImage={fallbackImage}
         image={defaultDomain?.avatar}
         loading={loading}
-        badge={<ExclamationBadge size={BadgeSize.SM} />}
+        badge={
+          readOnlyMode ? (
+            <ContentWithTooltip
+              placement="bottom"
+              ariaLabel={t`Watch-only address`}
+              tooltipContent={
+                <Trans>
+                  Watch-only: you are viewing this address without a connected wallet. Connect a
+                  wallet to send transactions.
+                </Trans>
+              }
+            >
+              <ExclamationBadge size={BadgeSize.SM} />
+            </ContentWithTooltip>
+          ) : undefined
+        }
         invisibleBadge={!readOnlyMode}
         {...avatarProps}
       />

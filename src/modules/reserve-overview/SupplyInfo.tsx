@@ -21,14 +21,12 @@ import { GENERAL } from 'src/utils/events';
 import { MarketDataType } from 'src/utils/marketsAndNetworksConfig';
 import { replaceUnderscoresWithSpaces } from 'src/utils/utils';
 
-import { SupplyApyGraph } from './graphs/ApyGraphContainer';
 import { ConfigStatus } from './ReserveEModePanel';
 import { PanelItem } from './ReservePanels';
 
 interface SupplyInfoProps {
   reserve: ReserveWithId;
   currentMarketData: MarketDataType;
-  renderCharts: boolean;
   showSupplyCapStatus: boolean;
   supplyCap: AssetCapHookData;
   debtCeiling: AssetCapHookData;
@@ -37,7 +35,6 @@ interface SupplyInfoProps {
 export const SupplyInfo = ({
   reserve,
   currentMarketData,
-  renderCharts,
   showSupplyCapStatus,
   supplyCap,
   debtCeiling,
@@ -102,10 +99,7 @@ export const SupplyInfo = ({
                         Asset supply is limited to a certain amount to reduce protocol exposure to
                         the asset and to help manage risks involved.
                       </Trans>{' '}
-                      <Link
-                        href="https://docs.aave.com/developers/whats-new/supply-borrow-caps"
-                        underline="always"
-                      >
+                      <Link href="/help#caps" target="_blank" underline="always">
                         <Trans>Learn more</Trans>
                       </Link>
                     </>
@@ -168,16 +162,6 @@ export const SupplyInfo = ({
           />
         </PanelItem>
       </Box>
-      {renderCharts &&
-        (reserve.borrowInfo?.borrowingState === 'ENABLED' ||
-          Number(reserve.borrowInfo?.total.amount.value) > 0 ||
-          reserve.eModeInfo?.some((eMode) => eMode.canBeBorrowed)) && (
-          <SupplyApyGraph
-            chain={currentMarketData.chainId}
-            underlyingToken={reserve.underlyingToken.address}
-            market={currentMarketData.addresses.LENDING_POOL}
-          />
-        )}
       <div>
         {reserve.isolationModeConfig?.canBeCollateral ? (
           <Box sx={{ pt: '42px', pb: '12px' }}>
@@ -192,7 +176,7 @@ export const SupplyInfo = ({
                 In Isolation mode you cannot supply other assets as collateral for borrowing. Assets
                 used as collateral in Isolation mode can only be borrowed to a specific debt
                 ceiling.{' '}
-                <Link href="https://docs.aave.com/faq/aave-v3-features#isolation-mode">
+                <Link href="/help#isolation-mode" target="_blank">
                   Learn more
                 </Link>
               </Typography>

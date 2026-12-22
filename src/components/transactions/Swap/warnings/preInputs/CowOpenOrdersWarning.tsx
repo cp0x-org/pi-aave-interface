@@ -1,11 +1,10 @@
 import { normalize } from '@aave/math-utils';
 import { OrderStatus } from '@cowprotocol/cow-sdk';
-import { Link, Typography } from '@mui/material';
+import { Typography } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { Warning } from 'src/components/primitives/Warning';
 import { useSwapOrdersTracking } from 'src/hooks/useSwapOrdersTracking';
 import { useRootStore } from 'src/store/root';
-import { findByChainId } from 'src/ui-config/marketsConfig';
 
 import { getOrders } from '../../helpers/cow/orders.helpers';
 import { SwapState } from '../../types';
@@ -72,10 +71,6 @@ export function CowOpenOrdersWarning({ state }: { state: SwapState }) {
         ) : (
           <>You have in-progress swaps for {state.sourceToken.symbol}. </>
         )}
-        <br /> Track them in your{' '}
-        <Link target="_blank" href={`/history?marketName=${findByChainId(state.chainId)?.market}`}>
-          transaction history
-        </Link>
       </Typography>
     </Warning>
   );
