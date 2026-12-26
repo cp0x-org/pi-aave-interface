@@ -104,6 +104,8 @@ export const MobileMenu = ({ open, setOpen, headerHeight }: MobileMenuProps) => 
                   <ListItem
                     component={Link}
                     href={moreItemHref(item, walletAddress, readOnlyMode)}
+                    target="_blank"
+                    rel="noopener"
                     sx={{ color: colors.ink }}
                     key={index}
                   >

@@ -1,4 +1,4 @@
-import { CreditCardIcon, LinkIcon } from '@heroicons/react/outline';
+import { CreditCardIcon, InformationCircleIcon, LinkIcon } from '@heroicons/react/outline';
 import { t } from '@lingui/macro';
 import { Telegram } from '@mui/icons-material';
 import { ReactNode } from 'react';
@@ -32,6 +32,13 @@ interface MoreMenuItem extends Navigation {
 }
 
 const moreMenuItems: MoreMenuItem[] = [
+  {
+    link: '/help/#about',
+    get title() {
+      return t`About this interface`;
+    },
+    icon: <InformationCircleIcon />,
+  },
   {
     link: 'https://pi.cp0x.com/',
     title: 'About cp0x',
