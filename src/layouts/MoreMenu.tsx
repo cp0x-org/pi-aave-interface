@@ -67,6 +67,8 @@ export function MoreMenu() {
           <MenuItem
             component={Link}
             href={moreItemHref(item, walletAddress, readOnlyMode)}
+            target="_blank"
+            rel="noopener"
             key={index}
             onClick={() => trackEvent(NAV_BAR.MORE_NAV, { nav_link: item.title })}
           >
