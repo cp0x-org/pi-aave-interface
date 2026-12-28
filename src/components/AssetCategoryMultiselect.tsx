@@ -49,7 +49,8 @@ export const AssetCategoryMultiSelect = ({
 
   useEffect(() => {
     onCategoriesChange([]);
-  }, [currentMarket, onCategoriesChange]);
+    if (disabled) setAnchorEl(null);
+  }, [currentMarket, disabled, onCategoriesChange]);
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(event.currentTarget);
