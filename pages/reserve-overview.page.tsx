@@ -3,6 +3,8 @@ import { Box, Typography } from '@mui/material';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
+import { Meta } from 'src/components/Meta';
+import { ROUTES } from 'src/components/primitives/Link';
 import StyledToggleButton from 'src/components/StyledToggleButton';
 import StyledToggleButtonGroup from 'src/components/StyledToggleButtonGroup';
 import {
@@ -18,6 +20,7 @@ import { ReserveActions } from 'src/modules/reserve-overview/ReserveActions';
 import { ReserveConfigurationWrapper } from 'src/modules/reserve-overview/ReserveConfigurationWrapper';
 import { ReserveTopDetailsWrapper } from 'src/modules/reserve-overview/ReserveTopDetailsWrapper';
 import { useRootStore } from 'src/store/root';
+import { reserveMetadata } from 'src/utils/pageMetadata';
 
 import { ContentContainer } from '../src/components/ContentContainer';
 
@@ -38,11 +41,13 @@ const UnStakeModal = dynamic(() =>
 export default function ReserveOverview() {
   const router = useRouter();
   const { supplyReserves, reserves } = useAppDataContext();
-  const underlyingAsset = (router.query.underlyingAsset as string)?.toLowerCase();
+  const asset = router.query.underlyingAsset;
+  const underlyingAsset = typeof asset === 'string' ? asset.toLowerCase() : '';
 
   const [mode, setMode] = useState<'overview' | 'actions' | ''>('overview');
   const trackEvent = useRootStore((store) => store.trackEvent);
   const currentMarket = useRootStore((store) => store.currentMarket);
+  const market = useRootStore((store) => store.currentMarketData);
 
   const reserveHidden = !!underlyingAsset && isAssetHidden(currentMarket, underlyingAsset);
 
@@ -82,6 +87,15 @@ export default function ReserveOverview() {
 
   return (
     <AssetCapsProviderSDK asset={reserve}>
+      {reserve && market.v3 && !market.isFork && router.query.marketName === currentMarket && (
+        <Meta
+          {...reserveMetadata(
+            reserve.underlyingToken.symbol,
+            market.marketTitle,
+            ROUTES.reserveOverview(reserve.underlyingToken.address.toLowerCase(), currentMarket)
+          )}
+        />
+      )}
       <ReserveTopDetailsWrapper underlyingAsset={underlyingAsset} />
 
       <ContentContainer>
