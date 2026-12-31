@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://aave.cp0x.com/</loc></url>
+  <url><loc>https://aave.cp0x.com/dashboard/</loc></url>
+  <url><loc>https://aave.cp0x.com/markets/</loc></url>
+  <url><loc>https://aave.cp0x.com/staking/</loc></url>
+  <url><loc>https://aave.cp0x.com/safety-module/</loc></url>
+  <url><loc>https://aave.cp0x.com/get-abpt/</loc></url>
+  <url><loc>https://aave.cp0x.com/help/</loc></url>
 </urlset>

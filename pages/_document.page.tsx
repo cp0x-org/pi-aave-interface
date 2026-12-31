@@ -18,9 +18,7 @@ export default class MyDocument extends Document {
           <link rel="apple-touch-icon" sizes="64x64" href="/favicon64.png" />
           <link rel="apple-touch-icon" sizes="180x180" href="/aave_icon180.png" /> */}
 
-          <link rel="canonical" href="https://aave.cp0x.com/" />
           <meta property="og:type" content="website" />
-          <meta property="og:url" content="https://aave.cp0x.com/" />
           <script
             type="application/ld+json"
             // eslint-disable-next-line react/no-danger

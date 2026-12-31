@@ -26,6 +26,7 @@ import { useRootStore } from 'src/store/root';
 import { SharedDependenciesProvider } from 'src/ui-config/SharedDependenciesProvider';
 import { wagmiConfig } from 'src/ui-config/wagmiConfig';
 import { piConnectKitTheme } from 'src/utils/connectKitTheme';
+import { pageMetadata } from 'src/utils/pageMetadata';
 import { WagmiProvider } from 'wagmi';
 
 import createEmotionCache from '../src/createEmotionCache';
@@ -124,12 +125,7 @@ export default function MyApp(props: MyAppProps) {
       <Head>
         <meta name="viewport" content="initial-scale=1, width=device-width" />
       </Head>
-      <Meta
-        title={'Permissionless Interface by cp0x'}
-        description={
-          'Open-source, permissionless alternative frontend for the Aave protocol hosted by cp0x at aave.cp0x.com. Direct on-chain lending and borrowing with no geo-restrictions and no tracking.'
-        }
-      />
+      <Meta {...pageMetadata(props.router.pathname)} />
       <NoSsr>
         <AaveProvider client={client}>
           <LanguageProvider>
